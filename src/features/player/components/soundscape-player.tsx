@@ -36,7 +36,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
             <h1 className="m-0 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               {soundscape.title}
             </h1>
-            <p className="mt-4 mb-0 text-base leading-7 text-[#bac2de]">
+            <p className="mt-4 mb-0 leading-7 text-[#bac2de]">
               {soundscape.description}
             </p>
           </div>
@@ -58,8 +58,34 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <section className="border-border bg-card shadow-card rounded-2xl border p-6">
+      <div className="grid max-w-md gap-4">
+        <section className="border-border bg-card shadow-card rounded-2xl border px-5 py-4">
+          <Slider
+            label="Volume"
+            value={masterLevel}
+            onChange={player.setMasterLevel}
+          />
+        </section>
+        <section className="border-border bg-card shadow-card rounded-2xl border px-5 py-4">
+          <SleepTimer />
+        </section>
+      </div>
+
+      <details className="group border-border bg-card shadow-card rounded-2xl border">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
+          Advanced
+          <svg
+            className="text-subtext h-5 w-5 transition group-open:rotate-180"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <div className="border-border border-t px-6 pt-4 pb-6">
           <div className="flex items-center justify-between gap-4">
             <h2 className="m-0 text-lg font-bold">Mix</h2>
             <Button variant="secondary" onClick={reset}>
@@ -78,17 +104,8 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
             mix={mix}
             onChange={changeLevel}
           />
-        </section>
-
-        <section className="border-border bg-card shadow-card grid content-start gap-6 rounded-2xl border p-6">
-          <Slider
-            label="Volume"
-            value={masterLevel}
-            onChange={player.setMasterLevel}
-          />
-          <SleepTimer />
-        </section>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }
