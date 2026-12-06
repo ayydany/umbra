@@ -14,9 +14,7 @@ export const lovecraftianDredge: SoundscapeInput = {
       label: "Lapping water",
       level: 0.6,
       gain: 0,
-      sound: {
-        synth: { type: "lapping", rate: 3, tone: 520, swell: 4, body: 0.5 },
-      },
+      sound: { file: "lovecraftian-dredge/water.webm" },
     },
     {
       id: "the-hum-below",
@@ -39,12 +37,11 @@ export const lovecraftianDredge: SoundscapeInput = {
       id: "hull-creaks",
       label: "Hull creaks",
       level: 0.55,
-      variations: [
-        { synth: { type: "creak", frequency: 38, tone: 520, duration: 1.4 } },
-        { synth: { type: "creak", frequency: 55, tone: 780, duration: 0.9 } },
-        { synth: { type: "creak", frequency: 30, tone: 420, duration: 2.2 } },
-      ],
-      gap: [5, 18],
+      // Each recording holds several creaks, so they come less often.
+      variations: [1, 2, 3].map((n) => ({
+        file: `lovecraftian-dredge/creak-${n}.webm`,
+      })),
+      gap: [10, 30],
       gain: [-18, -9],
       pitch: [0.85, 1.15],
       pan: [-0.6, 0.6],
@@ -53,10 +50,9 @@ export const lovecraftianDredge: SoundscapeInput = {
       id: "water-slaps",
       label: "Water slapping the hull",
       level: 0.5,
-      variations: [
-        { synth: { type: "splash", tone: 900, duration: 0.5 } },
-        { synth: { type: "splash", tone: 650, duration: 0.8 } },
-      ],
+      variations: [1, 2, 3, 4].map((n) => ({
+        file: `lovecraftian-dredge/slap-${n}.webm`,
+      })),
       gap: [2.5, 9],
       gain: [-22, -12],
       pitch: [0.8, 1.2],
@@ -66,9 +62,11 @@ export const lovecraftianDredge: SoundscapeInput = {
       id: "rope-and-chain",
       label: "Rope and chain",
       level: 0.4,
-      variations: [3, 5, 8].map((count) => ({
-        synth: { type: "chain", count },
-      })),
+      variations: [
+        { file: "lovecraftian-dredge/chain-1.webm" },
+        { file: "lovecraftian-dredge/chain-2.webm" },
+        { file: "lovecraftian-dredge/rope-1.webm" },
+      ],
       gap: [15, 50],
       gain: [-20, -11],
       pitch: [0.85, 1.1],
