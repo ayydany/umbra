@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Umbra</title>
+  <defs>
+    <!-- The corona: mauve light spilling out from behind the dark disc. -->
+    <radialGradient id="corona" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.52" stop-color="#cba6f7" stop-opacity="0.95"/>
+      <stop offset="0.62" stop-color="#cba6f7" stop-opacity="0.45"/>
+      <stop offset="0.8" stop-color="#b4befe" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#b4befe" stop-opacity="0"/>
+    </radialGradient>
+    <!-- A faint glow lighting the sky behind the eclipse. -->
+    <radialGradient id="sky" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#313244"/>
+      <stop offset="1" stop-color="#11111b"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <circle cx="256" cy="256" r="190" fill="url(#corona)"/>
+  <!-- The bright edge where the light just escapes, thickest at lower left. -->
+  <circle cx="256" cy="256" r="104" fill="#f5e0dc"/>
+  <!-- The umbra: the disc in front, nudged up and right. -->
+  <circle cx="264" cy="248" r="104" fill="#11111b"/>
+</svg>
