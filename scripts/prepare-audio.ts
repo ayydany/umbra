@@ -1,0 +1,95 @@
+/**
+ * Turns raw downloads in `audio-src/<soundscape>/` into the files the site
+ * serves from `public/audio/<soundscape>/`: trimmed, brought to a common
+ * loudness, and encoded as stereo Opus in WebM (decoded by every current
+ * browser, Safari from 17.4). Then checks each Soundscape's 5 MB budget.
+ *
+ * Usage: pnpm prepare-audio [soundscape-dir ...]
+ * Needs ffmpeg on the PATH. `audio-src/` is git-ignored: only the prepared
+ * files are committed, each credited in `src/data/credits.json`.
+ */
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { basename, extname, join } from "node:path";
+
+const SOURCE = "audio-src";
+const TARGET = "public/audio";
+const BUDGET = 5 * 1024 * 1024;
+const INPUT = new Set([".wav", ".flac", ".mp3", ".ogg", ".aiff", ".m4a"]);
+
+/** Integrated loudness to aim for; a Soundscape's dB settings balance it. */
+const LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
+/** Drop leading and trailing silence below -60 dB. */
+const TRIM =
+  "silenceremove=start_periods=1:start_threshold=-60dB," +
+  "areverse,silenceremove=start_periods=1:start_threshold=-60dB,areverse";
+
+function outputName(input: string): string {
+  return `${basename(input, extname(input))
+    .toLowerCase()
+    .replace(/[^a-z0-9.-]+/g, "-")}.webm`;
+}
+
+function prepare(dir: string) {
+  const from = join(SOURCE, dir);
+  const to = join(TARGET, dir);
+  mkdirSync(to, { recursive: true });
+  for (const file of readdirSync(from)) {
+    if (!INPUT.has(extname(file).toLowerCase())) continue;
+    const out = join(to, outputName(file));
+    execFileSync(
+      "ffmpeg",
+      [
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        join(from, file),
+        "-af",
+        `${TRIM},${LOUDNESS}`,
+        "-ac",
+        "2",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libopus",
+        "-b:a",
+        "96k",
+        out,
+      ],
+      { stdio: "inherit" },
+    );
+    console.log(`${join(from, file)} -> ${out}`);
+  }
+}
+
+function size(dir: string): number {
+  return readdirSync(dir).reduce(
+    (total, file) => total + statSync(join(dir, file)).size,
+    0,
+  );
+}
+
+function main() {
+  const dirs = process.argv.slice(2);
+  const all = readdirSync(SOURCE, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  for (const dir of dirs.length ? dirs : all) prepare(dir);
+
+  let over = false;
+  for (const dir of readdirSync(TARGET, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const bytes = size(join(TARGET, dir.name));
+    const mb = (bytes / 1024 / 1024).toFixed(2);
+    console.log(`${dir.name}: ${mb} MB of 5 MB`);
+    if (bytes > BUDGET) over = true;
+  }
+  if (over) {
+    console.error("A Soundscape is over its 5 MB budget.");
+    process.exit(1);
+  }
+}
+
+if (import.meta.main) main();
