@@ -1,0 +1,6 @@
+node_modules/
+build/
+.react-router/
+.wrangler/
+# Raw audio downloads; only prepared files in public/audio are committed.
+audio-src/
