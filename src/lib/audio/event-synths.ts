@@ -17,7 +17,7 @@ const CALIBRATION: Record<EventSynth["type"], number> = {
   whisper: 3,
   rustle: 1.3,
   chain: 2,
-  splash: 3,
+  splash: 1.3,
 };
 
 /**
@@ -373,7 +373,11 @@ function chain(
   return at + 0.15;
 }
 
-/** Water slapping against wood: a soft, darkening burst of noise. */
+/**
+ * Water slapping a wooden hull: a hollow thunk through the planks, the
+ * slosh of the water itself rung through a sweeping resonance, then a few
+ * drops falling back.
+ */
 function splash(
   ctx: BaseAudioContext,
   out: AudioNode,
@@ -381,13 +385,33 @@ function splash(
   f: number,
   duration: number,
 ) {
-  const source = noise(ctx, "pink", t, duration);
-  const filter = new BiquadFilterNode(ctx, { type: "bandpass", Q: 0.9 });
-  filter.frequency.setValueAtTime(f, t);
-  filter.frequency.exponentialRampToValueAtTime(f * 0.4, t + duration);
+  // The hull: a low, quickly damped knock.
+  const hull = tone(ctx, "sine", rand(95, 150), t, 0.35);
+  hull.frequency.exponentialRampToValueAtTime(70, t + 0.3);
+  hull.connect(envelope(ctx, t, 0.004, 0.55, 0.16)).connect(out);
+
+  // The slosh: noise through a narrow band that falls as the water drains.
+  const source = noise(ctx, "white", t, duration + 0.1);
+  const filter = new BiquadFilterNode(ctx, { type: "bandpass", Q: 4 });
+  filter.frequency.setValueAtTime(f * 1.3, t);
+  filter.frequency.exponentialRampToValueAtTime(f * 0.45, t + duration);
+  const wash = new BiquadFilterNode(ctx, { type: "lowpass", frequency: f * 3 });
   source
     .connect(filter)
-    .connect(envelope(ctx, t, 0.02, 1, duration * 0.8))
+    .connect(wash)
+    .connect(envelope(ctx, t, 0.03, 1, duration * 0.9))
     .connect(out);
-  return t + duration;
+
+  // Drops falling back onto the surface.
+  let end = t + duration;
+  const drops = Math.floor(rand(1, 4));
+  for (let i = 0; i < drops; i++) {
+    const at = t + duration * rand(0.4, 1.3);
+    const pitch = rand(1100, 2300);
+    const drop = tone(ctx, "sine", pitch, at, 0.12);
+    drop.frequency.exponentialRampToValueAtTime(pitch * 1.8, at + 0.04);
+    drop.connect(envelope(ctx, at, 0.002, rand(0.05, 0.15), 0.06)).connect(out);
+    end = Math.max(end, at + 0.12);
+  }
+  return end;
 }

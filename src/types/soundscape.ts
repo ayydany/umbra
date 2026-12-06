@@ -53,6 +53,17 @@ const bedSynth = z.discriminatedUnion("type", [
     /** 0..1: how much low, steady rush sits under the pops. */
     body: z.number().min(0).max(1),
   }),
+  z.object({
+    type: z.literal("lapping"),
+    /** Laps per second on average; they bunch up as each swell passes. */
+    rate: z.number().positive(),
+    /** Hz the hollow ring of each lap centres on. */
+    tone: z.number().positive(),
+    /** Seconds between swells. */
+    swell: z.number().positive(),
+    /** 0..1: how much low, slow wash sits under the laps. */
+    body: z.number().min(0).max(1),
+  }),
 ]);
 
 /** Synths that make one short sound, for Event Variations. */

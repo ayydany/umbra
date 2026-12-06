@@ -1,6 +1,6 @@
 import type { BedSynth } from "@/types/soundscape";
 
-import { crackleBuffer, noiseBuffer } from "./buffers";
+import { crackleBuffer, lappingBuffer, noiseBuffer } from "./buffers";
 
 /** Something playing that can be stopped at an audio-clock time. */
 export type Voice = { stop(at: number): void };
@@ -19,6 +19,8 @@ export function startBedSynth(
       return startDrone(ctx, synth, out, at);
     case "crackle":
       return startCrackle(ctx, synth, out, at);
+    case "lapping":
+      return startLapping(ctx, synth, out, at);
   }
 }
 
@@ -168,6 +170,44 @@ function startCrackle(
       pops.stop(time);
       rush.stop(time);
       flicker.forEach((lfo) => lfo.stop(time));
+    },
+  };
+}
+
+function startLapping(
+  ctx: BaseAudioContext,
+  synth: Extract<BedSynth, { type: "lapping" }>,
+  out: AudioNode,
+  at: number,
+): Voice {
+  const laps = loop(
+    ctx,
+    lappingBuffer(ctx, synth.rate, synth.tone, synth.swell),
+    at,
+  );
+  // Calibrated offline to sit near the other Beds' loudness.
+  laps.connect(new GainNode(ctx, { gain: 2 })).connect(out);
+
+  // The wash: the low hiss of the whole surface moving, rising with each
+  // swell, and filtered so it never turns into surf.
+  const wash = loop(ctx, noiseBuffer(ctx, "brown"), at);
+  const filter = new BiquadFilterNode(ctx, { type: "lowpass", frequency: 380 });
+  const level = ctx.createGain();
+  wash.connect(filter).connect(level).connect(out);
+  const swells = swell(
+    ctx,
+    level.gain,
+    synth.body * 0.5,
+    1 / synth.swell,
+    0.6,
+    at,
+  );
+
+  return {
+    stop(time) {
+      laps.stop(time);
+      wash.stop(time);
+      swells.forEach((lfo) => lfo.stop(time));
     },
   };
 }

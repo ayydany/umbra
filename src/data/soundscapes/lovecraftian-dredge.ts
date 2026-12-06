@@ -11,16 +11,11 @@ export const lovecraftianDredge: SoundscapeInput = {
   beds: [
     {
       id: "black-water",
-      label: "Black water",
+      label: "Lapping water",
       level: 0.6,
-      gain: -4,
+      gain: 0,
       sound: {
-        synth: {
-          type: "noise",
-          color: "brown",
-          filter: { type: "lowpass", frequency: 520, q: 0.8 },
-          swell: { rate: 0.11, depth: 0.7 },
-        },
+        synth: { type: "lapping", rate: 3, tone: 520, swell: 4, body: 0.5 },
       },
     },
     {
