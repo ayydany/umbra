@@ -35,12 +35,17 @@ export const lovecraftianDredge: SoundscapeInput = {
   events: [
     {
       id: "hull-creaks",
-      label: "Hull creaks",
+      label: "Creaks and chains",
       level: 0.55,
-      // Each recording holds several creaks, so they come less often.
-      variations: [1, 2, 3].map((n) => ({
-        file: `lovecraftian-dredge/creak-${n}.webm`,
-      })),
+      // Each creak recording holds several creaks, so they come less often.
+      variations: [
+        ...[1, 2, 3].map((n) => ({
+          file: `lovecraftian-dredge/creak-${n}.webm`,
+        })),
+        { file: "lovecraftian-dredge/chain-1.webm" },
+        { file: "lovecraftian-dredge/chain-2.webm" },
+        { file: "lovecraftian-dredge/rope-1.webm" },
+      ],
       gap: [10, 30],
       gain: [-18, -9],
       pitch: [0.85, 1.15],
@@ -57,20 +62,6 @@ export const lovecraftianDredge: SoundscapeInput = {
       gain: [-22, -12],
       pitch: [0.8, 1.2],
       pan: [-0.8, 0.8],
-    },
-    {
-      id: "rope-and-chain",
-      label: "Rope and chain",
-      level: 0.4,
-      variations: [
-        { file: "lovecraftian-dredge/chain-1.webm" },
-        { file: "lovecraftian-dredge/chain-2.webm" },
-        { file: "lovecraftian-dredge/rope-1.webm" },
-      ],
-      gap: [15, 50],
-      gain: [-20, -11],
-      pitch: [0.85, 1.1],
-      pan: [-0.5, 0.5],
     },
     {
       id: "foghorn",
@@ -108,6 +99,18 @@ export const lovecraftianDredge: SoundscapeInput = {
       gain: [-14, -8],
       pitch: [0.4, 0.6],
       pan: [-0.4, 0.4],
+    },
+    {
+      id: "it-rises",
+      label: "It rises",
+      level: 0.5,
+      // A rare crescendo: a rumble builds for about 15 s, the water churns
+      // and the hull strains, then something breaches right beside the boat.
+      variations: [{ file: "lovecraftian-dredge/beast.webm" }],
+      gap: [480, 1200],
+      gain: [-6, -2],
+      pitch: [0.92, 1.05],
+      pan: [-0.2, 0.2],
     },
   ],
 };
