@@ -36,7 +36,7 @@ const BED_LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
 const EVENT_PEAK_DB = -3;
 /**
  * Tone shaping for particular files, keyed `<soundscape>/<name>` without the
- * extension, applied before normalizing. Kept here rather than baked into the
+ * extension, applied after trimming and before normalizing. Kept here rather than baked into the
  * download so it stays reproducible and easy to retune.
  */
 const EQ: Record<string, string> = {
@@ -46,6 +46,9 @@ const EQ: Record<string, string> = {
   "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
   // Far off across the clearing: the highs fall away with distance.
   "the-wayfarers-glade/brook": "lowpass=f=2000:p=1,highshelf=f=1000:g=-4",
+  // Gusts swell in rather than arrive: the recordings start abruptly.
+  "the-wayfarers-glade/gust-1": "afade=t=in:d=3:curve=qsin",
+  "the-wayfarers-glade/gust-2": "afade=t=in:d=3:curve=qsin",
 };
 
 /**
@@ -55,8 +58,8 @@ const EQ: Record<string, string> = {
  */
 const OFFSET_DB: Record<string, number> = {
   // Gusts share a slider with the wind chimes but should only just be heard.
-  "the-wayfarers-glade/gust-1": -10,
-  "the-wayfarers-glade/gust-2": -10,
+  "the-wayfarers-glade/gust-1": -16,
+  "the-wayfarers-glade/gust-2": -16,
 };
 
 /** Drop leading and trailing silence below -60 dB. */
@@ -84,8 +87,8 @@ function duration(file: string): number {
   );
 }
 
-/** The loudest sample after trimming and `pre`, in dBFS. */
-function peak(file: string, pre: string): number {
+/** The loudest sample after trimming and `post`, in dBFS. */
+function peak(file: string, post: string): number {
   // ffmpeg reports the measurement on stderr.
   const log = spawnSync(
     "ffmpeg",
@@ -94,7 +97,7 @@ function peak(file: string, pre: string): number {
       "-i",
       file,
       "-af",
-      `${pre}${TRIM},volumedetect`,
+      `${TRIM}${post},volumedetect`,
       "-f",
       "null",
       "-",
@@ -108,12 +111,13 @@ function peak(file: string, pre: string): number {
 
 function filters(file: string): string {
   const key = relative(SOURCE, file).replace(/\.[^.]+$/, "");
-  const pre = EQ[key] ? `${EQ[key]},` : "";
+  // After trimming, so a fade-in isn't cut away as leading silence.
+  const post = EQ[key] ? `,${EQ[key]}` : "";
   if (duration(file) < EVENT_MAX_SECONDS) {
-    const gain = EVENT_PEAK_DB + (OFFSET_DB[key] ?? 0) - peak(file, pre);
-    return `${pre}${TRIM},volume=${gain.toFixed(2)}dB`;
+    const gain = EVENT_PEAK_DB + (OFFSET_DB[key] ?? 0) - peak(file, post);
+    return `${TRIM}${post},volume=${gain.toFixed(2)}dB`;
   }
-  return `${pre}${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
+  return `${TRIM}${post},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
 }
 
 function upToDate(input: string, output: string): boolean {
