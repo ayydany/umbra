@@ -74,7 +74,7 @@ export const theWayfarersGlade: SoundscapeInput = {
       id: "breeze-and-chimes",
       label: "Breeze and chimes",
       level: 0.35,
-      // The gusts are prepared 10 dB under the chimes: barely-there wind.
+      // The gusts are prepared 16 dB under the chimes: barely-there wind.
       variations: [
         file("chimes-1"),
         file("chimes-2"),
