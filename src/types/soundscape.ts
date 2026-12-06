@@ -141,7 +141,7 @@ const event = z.object({
   pan: range.default([0, 0]),
 });
 
-export const ACCENTS = ["mauve", "teal", "peach"] as const;
+export const ACCENTS = ["mauve", "teal", "peach", "green"] as const;
 export const BACKDROPS = ["lava", "water"] as const;
 
 export const soundscapeSchema = z

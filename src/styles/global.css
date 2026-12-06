@@ -30,6 +30,7 @@
   --ctp-mauve: #8839ef;
   --ctp-teal: #13787d;
   --ctp-peach: #bc4a08;
+  --ctp-green: #2f7620;
   --ctp-red: #d20f39;
   --ctp-blue: #1d62eb;
   --ctp-text: #4c4f69;
@@ -50,6 +51,7 @@
     --ctp-mauve: #cba6f7;
     --ctp-teal: #94e2d5;
     --ctp-peach: #fab387;
+    --ctp-green: #a6e3a1;
     --ctp-red: #f38ba8;
     --ctp-blue: #89b4fa;
     --ctp-text: #cdd6f4;
@@ -76,6 +78,10 @@
 [data-accent="peach"] {
   --accent: var(--ctp-peach);
   --scene: #fab387;
+}
+[data-accent="green"] {
+  --accent: var(--ctp-green);
+  --scene: #a6e3a1;
 }
 
 @layer base {
