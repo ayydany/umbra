@@ -6,6 +6,7 @@
   --color-teal: var(--ctp-teal);
   --color-peach: var(--ctp-peach);
   --color-red: var(--ctp-red);
+  --color-blue: var(--ctp-blue);
   --color-text: var(--ctp-text);
   --color-subtext: var(--ctp-subtext);
   --color-overlay: var(--ctp-overlay);
@@ -30,6 +31,7 @@
   --ctp-teal: #13787d;
   --ctp-peach: #bc4a08;
   --ctp-red: #d20f39;
+  --ctp-blue: #1d62eb;
   --ctp-text: #4c4f69;
   --ctp-subtext: #6c6f85;
   --ctp-overlay: #9ca0b0;
@@ -49,6 +51,7 @@
     --ctp-teal: #94e2d5;
     --ctp-peach: #fab387;
     --ctp-red: #f38ba8;
+    --ctp-blue: #89b4fa;
     --ctp-text: #cdd6f4;
     --ctp-subtext: #bac2de;
     --ctp-overlay: #7f849c;
@@ -98,6 +101,42 @@
 
   input[type="range"] {
     accent-color: var(--accent);
+  }
+}
+
+/* The footer's wave: the hand waves when the author's name is hovered or
+   focused, as in kinpool. */
+.footer-wave {
+  transform-origin: 70% 70%;
+}
+
+.footer-author:hover .footer-wave,
+.footer-author:focus-visible .footer-wave {
+  animation: footer-wave 0.9s ease-in-out;
+}
+
+@keyframes footer-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+
+  20% {
+    transform: rotate(-8deg);
+  }
+
+  40% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
   }
 }
 
@@ -355,7 +394,8 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-glow,
   .lava span,
-  .water span {
+  .water span,
+  .footer-author .footer-wave {
     animation: none;
   }
 }
