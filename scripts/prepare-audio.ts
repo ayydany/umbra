@@ -44,6 +44,8 @@ const EQ: Record<string, string> = {
   "lovecraftian-dredge/water": "highshelf=f=2500:g=-6",
   // Takes the edge off the crackle so the torch sits back in the room.
   "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
+  // Far off across the clearing: the highs fall away with distance.
+  "the-wayfarers-glade/brook": "lowpass=f=2000:p=1,highshelf=f=1000:g=-4",
 };
 
 /**

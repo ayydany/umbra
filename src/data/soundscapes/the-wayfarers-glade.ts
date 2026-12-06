@@ -22,7 +22,7 @@ export const theWayfarersGlade: SoundscapeInput = {
       id: "the-brook",
       label: "The brook",
       level: 0.25,
-      gain: -8,
+      gain: -11,
       sound: file("brook"),
     },
     {
@@ -37,6 +37,8 @@ export const theWayfarersGlade: SoundscapeInput = {
           frequencies: [293.7, 370, 440, 587.3],
           waveform: "sine",
           cutoff: 2000,
+          // Steady, with only a faint shimmer: an enchantment, not a pulse.
+          motion: 0.1,
         },
       },
     },
