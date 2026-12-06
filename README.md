@@ -63,8 +63,10 @@ docs/               spec
 3. Credit each file in `src/data/credits.json`. The credits page is built from it.
 4. Name the file in the Soundscape, for example `{ file: "dungeon/drip-1.webm" }`.
 
-## Deploy
+## CI and releases
 
-```sh
-pnpm deploy
-```
+- **CI** (`.github/workflows/ci.yml`) runs `pnpm check` on every push to every branch.
+- **Release** (`.github/workflows/release.yml`) is how Umbra reaches production. Run it from the Actions tab on `main` and pick patch, minor or major. It runs `pnpm check`, deploys to Cloudflare, then tags `vX.Y.Z` and publishes a GitHub release listing the pull requests merged since the last one.
+- The deploy uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, stored as secrets in the `production` environment, which only `main` can use.
+
+To deploy by hand from your machine (Wrangler logged in): `pnpm run deploy`.

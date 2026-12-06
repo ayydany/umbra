@@ -1,13 +1,9 @@
 name: Release
 
-# Run it from the Actions tab: it checks main, then tags it and publishes a
-# GitHub release whose notes list the pull requests merged since the last
-# release.
-#
-# Deploying to Cloudflare is not wired up yet. When it is, add a
-# `pnpm run deploy` step before "Publish the release" (with
-# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID from a `production`
-# environment, as in kinpool), so a release is only tagged once it's live.
+# The only way Umbra reaches production. Run it from the Actions tab: it
+# checks main, deploys it to Cloudflare (umbra.ayydany.com), then tags it and
+# publishes a GitHub release whose notes list the pull requests merged since
+# the last release.
 
 on:
   workflow_dispatch:
@@ -21,7 +17,7 @@ on:
 permissions:
   contents: read
 
-# One release at a time, and never cancel one halfway through.
+# One release at a time, and never cancel one halfway through a deploy.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -30,6 +26,10 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # Holds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; limited to main.
+    environment:
+      name: production
+      url: https://umbra.ayydany.com
     permissions:
       contents: write
     steps:
@@ -53,6 +53,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
 
+      - run: pnpm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Tagged only after the deploy worked, so every release is what's live.
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
