@@ -46,6 +46,17 @@ const EQ: Record<string, string> = {
   "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
 };
 
+/**
+ * dB to sit particular Event files below the usual peak, keyed like `EQ`.
+ * For a Variation that must stay quieter than the others it shares an Event
+ * (and so a slider and a dB range) with.
+ */
+const OFFSET_DB: Record<string, number> = {
+  // Gusts share a slider with the wind chimes but should only just be heard.
+  "the-wayfarers-glade/gust-1": -10,
+  "the-wayfarers-glade/gust-2": -10,
+};
+
 /** Drop leading and trailing silence below -60 dB. */
 const TRIM =
   "silenceremove=start_periods=1:start_threshold=-60dB," +
@@ -97,7 +108,7 @@ function filters(file: string): string {
   const key = relative(SOURCE, file).replace(/\.[^.]+$/, "");
   const pre = EQ[key] ? `${EQ[key]},` : "";
   if (duration(file) < EVENT_MAX_SECONDS) {
-    const gain = EVENT_PEAK_DB - peak(file, pre);
+    const gain = EVENT_PEAK_DB + (OFFSET_DB[key] ?? 0) - peak(file, pre);
     return `${pre}${TRIM},volume=${gain.toFixed(2)}dB`;
   }
   return `${pre}${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
