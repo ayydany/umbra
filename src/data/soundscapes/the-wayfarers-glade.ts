@@ -15,14 +15,14 @@ export const theWayfarersGlade: SoundscapeInput = {
       id: "summer-forest",
       label: "Summer forest",
       level: 0.55,
-      gain: -4,
+      gain: -9,
       sound: file("forest"),
     },
     {
       id: "the-brook",
       label: "The brook",
       level: 0.5,
-      gain: -4,
+      gain: -8,
       sound: file("brook"),
     },
     {
@@ -45,9 +45,10 @@ export const theWayfarersGlade: SoundscapeInput = {
     {
       id: "songbirds",
       label: "Songbirds",
-      level: 0.5,
+      level: 0.4,
       variations: [1, 2, 3, 4, 5, 6].map((n) => file(`bird-${n}`)),
-      gap: [4, 14],
+      // The forest recording has its own birds: these only come forward now and then.
+      gap: [12, 35],
       gain: [-16, -6],
       pitch: [0.95, 1.05],
       pan: [-0.9, 0.9],
