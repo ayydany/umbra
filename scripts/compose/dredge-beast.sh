@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Composes the Dredge's "It rises" crescendo (~28 s) from the raw layers in
 # audio-src/_layers/beast (see the beast.webm entries in src/data/credits.json
-# for their sources). Run from the repo root, then `pnpm prepare-audio --force
-# lovecraftian-dredge`.
+# for their sources). Run from the repo root, then
+# `pnpm prepare-audio lovecraftian-dredge`.
 set -euo pipefail
 L=audio-src/_layers/beast
 OUT=audio-src/lovecraftian-dredge/beast.wav
