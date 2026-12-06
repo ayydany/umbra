@@ -9,17 +9,17 @@ export const wizardInADungeon: SoundscapeInput = {
   room: { decay: 4.5, wet: 0.4 },
   beds: [
     {
-      id: "cavern-air",
-      label: "Cavern air",
+      id: "dungeon-air",
+      label: "Dungeon air",
       level: 0.6,
       gain: -6,
-      sound: { file: "wizard-in-a-dungeon/cavern-air.webm" },
+      sound: { file: "wizard-in-a-dungeon/dungeon-air.webm" },
     },
     {
       id: "torch",
       label: "Torch",
       level: 0.55,
-      gain: -6,
+      gain: -10,
       sound: { file: "wizard-in-a-dungeon/torch.webm" },
     },
     {
@@ -63,16 +63,20 @@ export const wizardInADungeon: SoundscapeInput = {
       pan: [-0.3, 0.3],
     },
     {
-      id: "arcane-chime",
-      label: "Arcane chime",
-      level: 0.35,
-      variations: [523, 622, 784].map((frequency) => ({
-        synth: { type: "chime", frequency, decay: 4 },
-      })),
-      gap: [35, 100],
-      gain: [-18, -10],
-      pitch: [0.98, 1.02],
-      pan: [-0.6, 0.6],
+      id: "the-cells",
+      label: "Somewhere in the cells",
+      level: 0.4,
+      // A jailer's walk now and then, between chains shifting in the dark.
+      variations: [
+        ...[1, 2, 3, 4].map((n) => ({
+          file: `wizard-in-a-dungeon/chain-${n}.webm`,
+        })),
+        { file: "wizard-in-a-dungeon/footsteps.webm" },
+      ],
+      gap: [20, 60],
+      gain: [-22, -12],
+      pitch: [0.9, 1.05],
+      pan: [-0.8, 0.8],
     },
     {
       id: "distant-chanting",
