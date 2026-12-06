@@ -12,14 +12,14 @@ export const lovecraftianDredge: SoundscapeInput = {
     {
       id: "black-water",
       label: "Lapping water",
-      level: 0.5,
+      level: 0.45,
       gain: 0,
       sound: { file: "lovecraftian-dredge/water.webm" },
     },
     {
       id: "the-hum-below",
       label: "The hum below",
-      level: 0.6,
+      level: 0.8,
       gain: -4,
       sound: {
         synth: {
