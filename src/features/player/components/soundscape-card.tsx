@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { Lava } from "@/components/lava";
+import { SceneBackdrop } from "@/components/scene-backdrop";
 import type { Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
@@ -15,7 +15,7 @@ export function SoundscapeCard({ soundscape }: { soundscape: Soundscape }) {
       data-accent={soundscape.accent}
       className="scene shadow-card group relative flex min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-6 no-underline transition hover:-translate-y-0.5"
     >
-      <Lava />
+      <SceneBackdrop kind={soundscape.backdrop} />
       {isPlaying && (
         <span className="absolute top-5 right-5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
           Playing

@@ -6,6 +6,7 @@ export const lovecraftianDredge: SoundscapeInput = {
   description:
     "A small boat on black, windless water, nets out over a trench nobody has sounded. The hull complains. Something very large is turning over, far beneath.",
   accent: "teal",
+  backdrop: "water",
   room: { decay: 6, wet: 0.3 },
   beds: [
     {

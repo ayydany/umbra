@@ -131,6 +131,7 @@ const event = z.object({
 });
 
 export const ACCENTS = ["mauve", "teal", "peach"] as const;
+export const BACKDROPS = ["lava", "water"] as const;
 
 export const soundscapeSchema = z
   .object({
@@ -138,6 +139,8 @@ export const soundscapeSchema = z
     title: z.string().min(1),
     description: z.string().min(1),
     accent: z.enum(ACCENTS),
+    /** What moves behind its card: wax rising and sinking, or rolling water. */
+    backdrop: z.enum(BACKDROPS).default("lava"),
     /** The space everything sounds in. */
     room: z.object({
       /** Seconds of reverb tail. */
@@ -165,6 +168,7 @@ export type Variation = SoundEvent["variations"][number];
 export type BedSynth = z.infer<typeof bedSynth>;
 export type EventSynth = z.infer<typeof eventSynth>;
 export type Accent = (typeof ACCENTS)[number];
+export type Backdrop = (typeof BACKDROPS)[number];
 
 /** A Bed's or Event's sound kind, for code that handles both. */
 export function isFile(sound: object): sound is { file: string } {

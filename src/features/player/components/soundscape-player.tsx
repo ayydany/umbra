@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 import { Button } from "@/components/button";
-import { Lava } from "@/components/lava";
+import { SceneBackdrop } from "@/components/scene-backdrop";
 import { clearMix, defaultMix, saveMix, type Mix } from "@/lib/mix";
 import type { Soundscape } from "@/types/soundscape";
 
@@ -32,7 +32,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
   return (
     <div data-accent={soundscape.accent} className="grid gap-6">
       <section className="scene shadow-card relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-14">
-        <Lava />
+        <SceneBackdrop kind={soundscape.backdrop} />
         <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
             <h1 className="m-0 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">

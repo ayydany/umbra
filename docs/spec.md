@@ -56,6 +56,7 @@ Mirror wayfinder:
 - Catppuccin tokens as in wayfinder: Latte for light, Mocha for dark, following the device setting, with no picker.
 - Outfit font, bundled with the site (`@fontsource-variable/outfit`).
 - Each Soundscape's accent colours its card gradient and sliders.
+- Each Soundscape picks a moving backdrop for its cards: `lava` (lava-lamp blobs, the default) or `water` (rolling swells with glints of light). Each card starts at a random point in its cycle. Motion stops for listeners who ask for reduced motion.
 
 ## v1 Soundscapes
 
