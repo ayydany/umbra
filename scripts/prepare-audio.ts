@@ -42,6 +42,8 @@ const EVENT_PEAK_DB = -3;
 const EQ: Record<string, string> = {
   // Softens the gurgle right by the hull, keeping the surface sound.
   "lovecraftian-dredge/water": "highshelf=f=2500:g=-6",
+  // Takes the edge off the crackle so the torch sits back in the room.
+  "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
 };
 
 /** Drop leading and trailing silence below -60 dB. */
