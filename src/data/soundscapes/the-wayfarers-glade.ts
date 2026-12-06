@@ -29,7 +29,7 @@ export const theWayfarersGlade: SoundscapeInput = {
       id: "enchantment",
       label: "Enchantment",
       level: 0.3,
-      gain: -10,
+      gain: -13,
       sound: {
         synth: {
           type: "drone",
