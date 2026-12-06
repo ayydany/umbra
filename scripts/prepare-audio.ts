@@ -1,15 +1,19 @@
 /**
  * Turns raw downloads in `audio-src/<soundscape>/` into the files the site
  * serves from `public/audio/<soundscape>/`: trimmed, normalized (Events by
- * peak, Beds by loudness), and encoded as stereo Opus in WebM (decoded by every current
- * browser, Safari from 17.4). Then checks each Soundscape's 5 MB budget.
+ * peak, Beds by loudness), and encoded as stereo Opus in WebM (decoded by
+ * every current browser, Safari from 17.4). Then checks each Soundscape's
+ * 5 MB budget.
  *
- * Usage: pnpm prepare-audio [soundscape-dir ...]
+ * A file whose prepared copy is newer than its download is skipped: encoding
+ * isn't byte-for-byte repeatable, so re-encoding would churn committed audio.
+ *
+ * Usage: pnpm prepare-audio [--force] [soundscape-dir ...]
  * Needs ffmpeg on the PATH. `audio-src/` is git-ignored: only the prepared
  * files are committed, each credited in `src/data/credits.json`.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 
 const SOURCE = "audio-src";
@@ -84,13 +88,20 @@ function filters(file: string): string {
   return `${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
 }
 
-function prepare(dir: string) {
+function upToDate(input: string, output: string): boolean {
+  return (
+    existsSync(output) && statSync(output).mtimeMs >= statSync(input).mtimeMs
+  );
+}
+
+function prepare(dir: string, force: boolean) {
   const from = join(SOURCE, dir);
   const to = join(TARGET, dir);
   mkdirSync(to, { recursive: true });
   for (const file of readdirSync(from)) {
     if (!INPUT.has(extname(file).toLowerCase())) continue;
     const out = join(to, outputName(file));
+    if (!force && upToDate(join(from, file), out)) continue;
     execFileSync(
       "ffmpeg",
       [
@@ -126,11 +137,13 @@ function size(dir: string): number {
 }
 
 function main() {
-  const dirs = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const force = args.includes("--force");
+  const dirs = args.filter((arg) => arg !== "--force");
   const all = readdirSync(SOURCE, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
-  for (const dir of dirs.length ? dirs : all) prepare(dir);
+  for (const dir of dirs.length ? dirs : all) prepare(dir, force);
 
   let over = false;
   for (const dir of readdirSync(TARGET, { withFileTypes: true })) {
