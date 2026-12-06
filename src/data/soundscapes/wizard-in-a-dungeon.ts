@@ -9,27 +9,18 @@ export const wizardInADungeon: SoundscapeInput = {
   room: { decay: 4.5, wet: 0.4 },
   beds: [
     {
-      id: "cavern-air",
-      label: "Cavern air",
+      id: "dungeon-air",
+      label: "Dungeon air",
       level: 0.6,
       gain: -6,
-      sound: {
-        synth: {
-          type: "noise",
-          color: "brown",
-          filter: { type: "lowpass", frequency: 320, q: 0.7 },
-          swell: { rate: 0.05, depth: 0.35 },
-        },
-      },
+      sound: { file: "wizard-in-a-dungeon/dungeon-air.webm" },
     },
     {
       id: "torch",
       label: "Torch",
       level: 0.55,
-      gain: -2,
-      sound: {
-        synth: { type: "crackle", density: 14, tone: 1600, body: 0.35 },
-      },
+      gain: -5,
+      sound: { file: "wizard-in-a-dungeon/torch.webm" },
     },
     {
       id: "old-wards",
@@ -51,8 +42,8 @@ export const wizardInADungeon: SoundscapeInput = {
       id: "dripping-water",
       label: "Dripping water",
       level: 0.55,
-      variations: [700, 880, 1040, 1250].map((frequency) => ({
-        synth: { type: "drip", frequency },
+      variations: [1, 2, 3, 4].map((n) => ({
+        file: `wizard-in-a-dungeon/drip-${n}.webm`,
       })),
       gap: [2.5, 11],
       gain: [-18, -8],
@@ -63,8 +54,8 @@ export const wizardInADungeon: SoundscapeInput = {
       id: "turning-pages",
       label: "Turning pages",
       level: 0.45,
-      variations: [0.6, 0.9, 1.3].map((duration) => ({
-        synth: { type: "rustle", duration },
+      variations: [1, 2, 3].map((n) => ({
+        file: `wizard-in-a-dungeon/page-${n}.webm`,
       })),
       gap: [18, 55],
       gain: [-20, -13],
@@ -72,25 +63,28 @@ export const wizardInADungeon: SoundscapeInput = {
       pan: [-0.3, 0.3],
     },
     {
-      id: "arcane-chime",
-      label: "Arcane chime",
-      level: 0.35,
-      variations: [523, 622, 784].map((frequency) => ({
-        synth: { type: "chime", frequency, decay: 4 },
-      })),
-      gap: [35, 100],
-      gain: [-18, -10],
-      pitch: [0.98, 1.02],
-      pan: [-0.6, 0.6],
+      id: "the-cells",
+      label: "Somewhere in the cells",
+      level: 0.4,
+      // A jailer's walk now and then, between chains shifting in the dark.
+      variations: [
+        ...[1, 2, 3, 4].map((n) => ({
+          file: `wizard-in-a-dungeon/chain-${n}.webm`,
+        })),
+        { file: "wizard-in-a-dungeon/footsteps.webm" },
+      ],
+      gap: [20, 60],
+      gain: [-22, -12],
+      pitch: [0.9, 1.05],
+      pan: [-0.8, 0.8],
     },
     {
       id: "distant-chanting",
       label: "Distant chanting",
       level: 0.35,
       variations: [
-        { synth: { type: "chant", frequency: 98, vowel: "ah", duration: 9 } },
-        { synth: { type: "chant", frequency: 87, vowel: "oo", duration: 12 } },
-        { synth: { type: "chant", frequency: 110, vowel: "eh", duration: 8 } },
+        { file: "wizard-in-a-dungeon/chant-1.webm" },
+        { file: "wizard-in-a-dungeon/chant-2.webm" },
       ],
       gap: [45, 130],
       gain: [-20, -12],
@@ -102,8 +96,8 @@ export const wizardInADungeon: SoundscapeInput = {
       label: "Something below",
       level: 0.3,
       variations: [
-        { synth: { type: "roar", frequency: 38, duration: 6 } },
-        { synth: { type: "roar", frequency: 45, duration: 4.5 } },
+        { file: "wizard-in-a-dungeon/roar-1.webm" },
+        { file: "wizard-in-a-dungeon/roar-2.webm" },
       ],
       gap: [120, 320],
       gain: [-14, -6],

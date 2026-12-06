@@ -43,6 +43,11 @@ const bedSynth = z.discriminatedUnion("type", [
     waveform: z.enum(["sine", "triangle", "sawtooth"]),
     /** Lowpass cutoff in Hz; it drifts slowly around this value. */
     cutoff: z.number().positive(),
+    /**
+     * 0..1: how much the drone beats, swells and drifts. 1 breathes like
+     * something alive; near 0 it holds still, with only a faint shimmer.
+     */
+    motion: z.number().min(0).max(1).default(1),
   }),
   z.object({
     type: z.literal("crackle"),
@@ -141,7 +146,7 @@ const event = z.object({
   pan: range.default([0, 0]),
 });
 
-export const ACCENTS = ["mauve", "teal", "peach"] as const;
+export const ACCENTS = ["mauve", "teal", "peach", "green"] as const;
 export const BACKDROPS = ["lava", "water"] as const;
 
 export const soundscapeSchema = z

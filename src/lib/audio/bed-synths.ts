@@ -105,13 +105,14 @@ function startDrone(
   const level = ctx.createGain();
   filter.connect(level).connect(out);
 
+  const { motion } = synth;
   // Each tone is a pair of slightly detuned oscillators, so it beats slowly.
   const oscillators = synth.frequencies.flatMap((frequency) =>
     [-4, 4].map((cents) => {
       const osc = new OscillatorNode(ctx, {
         type: synth.waveform,
         frequency,
-        detune: cents + (Math.random() - 0.5) * 3,
+        detune: (cents + (Math.random() - 0.5) * 3) * motion,
       });
       osc.connect(filter);
       osc.start(at);
@@ -125,13 +126,13 @@ function startDrone(
     // Calibrated offline to sit near the noise Beds' loudness.
     0.25 / synth.frequencies.length,
     0.031,
-    0.4,
+    0.4 * motion,
     at,
   );
   const cutoffDrift = ctx.createOscillator();
   cutoffDrift.frequency.value = 0.017;
   const cutoffAmount = ctx.createGain();
-  cutoffAmount.gain.value = synth.cutoff * 0.4;
+  cutoffAmount.gain.value = synth.cutoff * 0.4 * motion;
   cutoffDrift.connect(cutoffAmount).connect(filter.frequency);
   cutoffDrift.start(at);
 

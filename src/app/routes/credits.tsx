@@ -21,7 +21,7 @@ export default function Credits() {
           <ul className="mt-6 grid list-none gap-3 p-0">
             {credits.map((credit) => (
               <li
-                key={credit.file}
+                key={`${credit.file} ${credit.source}`}
                 className="border-border bg-card rounded-xl border px-4 py-3"
               >
                 <a

@@ -60,11 +60,12 @@ Mirror wayfinder:
 
 ## v1 Soundscapes
 
-| Soundscape                   | Accent | Idea                                                                                              |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------- |
-| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar     |
-| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath |
-| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks           |
+| Soundscape                   | Accent | Idea                                                                                                          |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar                 |
+| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath             |
+| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks                       |
+| The Wayfarer's Glade         | green  | A sunlit spring in an enchanted forest where travellers rest: birdsong, a brook, sprites, wind chimes, a lute |
 
 ## Audio assets
 
@@ -73,8 +74,8 @@ Mirror wayfinder:
 - `scripts/prepare-audio` uses ffmpeg to bring raw downloads to a consistent loudness, trim them, encode them, and check the budget.
 - Budget: ≤ 5 MB per Soundscape. Final files are committed to the repo; raw originals are not.
 - Format: stereo Opus in WebM at 96 kb/s. Safari decodes it consistently from 17.4; some versions refuse more than two channels, so files are always stereo.
-- v1 ships with every sound synthesized: Freesound needs an account and API key, so recordings get added by hand later. The engine already plays files for Beds and Event Variations.
-- Not yet done: `prepare-audio` doesn't make seamless loop points for Bed recordings. Add it with the first recorded Bed.
+- v1 shipped with every sound synthesized. Recordings are now being added per Soundscape, starting with Wizard in a Dungeon.
+- `prepare-audio` treats files under 30 s as Event Variations and peak-normalizes them to -3 dBFS, like the event Synths. Longer files are Beds: loudness-normalized and cut to 90 s. The engine crossfades a recorded Bed's loop seam over 2 s when it loads it.
 
 ## Testing
 

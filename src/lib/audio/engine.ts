@@ -1,6 +1,6 @@
 import { isFile, type Soundscape } from "@/types/soundscape";
 
-import { impulseResponse } from "./buffers";
+import { impulseResponse, seamless } from "./buffers";
 import { startBedSynth, type Voice } from "./bed-synths";
 import { playEventSynth } from "./event-synths";
 import { createOutput } from "./output";
@@ -9,6 +9,8 @@ import { EventSchedule, type Play } from "./schedule";
 const CROSSFADE = 3;
 const LOOKAHEAD = 2;
 const TICK_MS = 250;
+/** Seconds blended across a recorded Bed's loop seam. */
+const BED_LOOP_FADE = 2;
 
 /** Slider position 0..1 to gain: squared, so the travel feels even. */
 export const levelToGain = (level: number) => level * level;
@@ -194,7 +196,10 @@ class Session {
     });
     if (!buffer || this.stopped) return;
     const source = this.ctx.createBufferSource();
-    source.buffer = buffer;
+    // Recordings don't end where they start: crossfade the seam so the loop
+    // runs on without a click or a jump in the sound.
+    const fade = Math.min(BED_LOOP_FADE * buffer.sampleRate, buffer.length / 4);
+    source.buffer = seamless(this.ctx, buffer, Math.floor(fade));
     source.loop = true;
     source.connect(out);
     source.start(this.ctx.currentTime, Math.random() * buffer.duration);
