@@ -141,7 +141,8 @@ function main() {
   const force = args.includes("--force");
   const dirs = args.filter((arg) => arg !== "--force");
   const all = readdirSync(SOURCE, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    // `_`-prefixed folders hold ingredients for composed sounds, not a Soundscape.
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
     .map((entry) => entry.name);
   for (const dir of dirs.length ? dirs : all) prepare(dir, force);
 
