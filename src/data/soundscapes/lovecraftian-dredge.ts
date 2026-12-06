@@ -19,7 +19,7 @@ export const lovecraftianDredge: SoundscapeInput = {
     {
       id: "the-hum-below",
       label: "The hum below",
-      level: 0.65,
+      level: 0.6,
       gain: -4,
       sound: {
         synth: {
