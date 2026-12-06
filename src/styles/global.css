@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+
+@theme inline {
+  --color-mauve: var(--ctp-mauve);
+  --color-teal: var(--ctp-teal);
+  --color-peach: var(--ctp-peach);
+  --color-red: var(--ctp-red);
+  --color-text: var(--ctp-text);
+  --color-subtext: var(--ctp-subtext);
+  --color-overlay: var(--ctp-overlay);
+  --color-surface: var(--ctp-surface);
+  --color-base: var(--ctp-base);
+  --color-mantle: var(--ctp-mantle);
+  --color-crust: var(--ctp-crust);
+  --color-card: var(--ctp-card);
+  --color-border: var(--ctp-border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--ctp-base);
+  --shadow-card: var(--card-shadow);
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Catppuccin Latte for light and Mocha for dark, following the device.
+   Latte accents are nudged darker to read at WCAG AA as text, as in
+   kinpool. */
+:root {
+  color-scheme: light dark;
+  --ctp-mauve: #8839ef;
+  --ctp-teal: #13787d;
+  --ctp-peach: #bc4a08;
+  --ctp-red: #d20f39;
+  --ctp-text: #4c4f69;
+  --ctp-subtext: #6c6f85;
+  --ctp-overlay: #9ca0b0;
+  --ctp-surface: #e6e9ef;
+  --ctp-base: #eff1f5;
+  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #dce0e8;
+  --ctp-card: #ffffff;
+  --ctp-border: #ccd0da;
+  --card-shadow: 0 18px 45px rgb(76 79 105 / 10%);
+  --accent: var(--ctp-mauve);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ctp-mauve: #cba6f7;
+    --ctp-teal: #94e2d5;
+    --ctp-peach: #fab387;
+    --ctp-red: #f38ba8;
+    --ctp-text: #cdd6f4;
+    --ctp-subtext: #bac2de;
+    --ctp-overlay: #7f849c;
+    --ctp-surface: #313244;
+    --ctp-base: #1e1e2e;
+    --ctp-mantle: #181825;
+    --ctp-crust: #11111b;
+    --ctp-card: #242435;
+    --ctp-border: #45475a;
+    --card-shadow: 0 18px 45px rgb(0 0 0 / 24%);
+  }
+}
+
+[data-accent="mauve"] {
+  --accent: var(--ctp-mauve);
+  --scene: #cba6f7;
+}
+[data-accent="teal"] {
+  --accent: var(--ctp-teal);
+  --scene: #94e2d5;
+}
+[data-accent="peach"] {
+  --accent: var(--ctp-peach);
+  --scene: #fab387;
+}
+
+@layer base {
+  html {
+    @apply bg-base text-text scroll-smooth;
+  }
+
+  body {
+    @apply m-0 min-w-80 font-sans leading-6;
+    font-synthesis: none;
+  }
+
+  button,
+  input,
+  select,
+  a {
+    @apply outline-offset-3;
+  }
+
+  :focus-visible {
+    @apply outline-accent outline-3;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+}
+
+/* A Soundscape's card is always dark, whatever the theme: a Mocha night lit
+   from one corner by the Soundscape's own colour. */
+.scene {
+  color: #cdd6f4;
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      color-mix(in oklab, var(--scene) 38%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 100% 100%,
+      color-mix(in oklab, var(--scene) 14%, transparent),
+      transparent 70%
+    ),
+    #11111b;
+}
+
+.scene-glow {
+  animation: scene-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes scene-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-glow {
+    animation: none;
+  }
+}
