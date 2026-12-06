@@ -1,0 +1,66 @@
+name: Release
+
+# Run it from the Actions tab: it checks main, then tags it and publishes a
+# GitHub release whose notes list the pull requests merged since the last
+# release.
+#
+# Deploying to Cloudflare is not wired up yet. When it is, add a
+# `pnpm run deploy` step before "Publish the release" (with
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID from a `production`
+# environment, as in kinpool), so a release is only tagged once it's live.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump: patch for fixes, minor for features"
+        type: choice
+        options: [minor, patch, major]
+        default: minor
+
+permissions:
+  contents: read
+
+# One release at a time, and never cancel one halfway through.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - id: version
+        run: scripts/next-release.sh "${{ inputs.bump }}" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.18.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.version.outputs.next }}
+          LAST: ${{ steps.version.outputs.last }}
+        run: >-
+          gh release create "$NEXT"
+          --target "$GITHUB_SHA"
+          --title "$NEXT"
+          --generate-notes
+          ${LAST:+--notes-start-tag "$LAST"}
