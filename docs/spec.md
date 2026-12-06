@@ -60,11 +60,12 @@ Mirror wayfinder:
 
 ## v1 Soundscapes
 
-| Soundscape                   | Accent | Idea                                                                                              |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------- |
-| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar     |
-| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath |
-| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks           |
+| Soundscape                   | Accent | Idea                                                                                                          |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar                 |
+| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath             |
+| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks                       |
+| The Wayfarer's Glade         | green  | A sunlit spring in an enchanted forest where travellers rest: birdsong, a brook, sprites, wind chimes, a lute |
 
 ## Audio assets
 
