@@ -12,16 +12,16 @@ export const theWayfarersGlade: SoundscapeInput = {
   room: { decay: 1.6, wet: 0.12 },
   beds: [
     {
-      id: "summer-forest",
-      label: "Summer forest",
+      id: "forest-breeze",
+      label: "Forest breeze",
       level: 0.55,
-      gain: -9,
-      sound: file("forest"),
+      gain: -6,
+      sound: file("breeze"),
     },
     {
       id: "the-brook",
       label: "The brook",
-      level: 0.5,
+      level: 0.25,
       gain: -8,
       sound: file("brook"),
     },
@@ -47,7 +47,6 @@ export const theWayfarersGlade: SoundscapeInput = {
       label: "Songbirds",
       level: 0.4,
       variations: [1, 2, 3, 4, 5, 6].map((n) => file(`bird-${n}`)),
-      // The forest recording has its own birds: these only come forward now and then.
       gap: [12, 35],
       gain: [-16, -6],
       pitch: [0.95, 1.05],
