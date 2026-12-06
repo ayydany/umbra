@@ -12,11 +12,11 @@ export const theWayfarersGlade: SoundscapeInput = {
   room: { decay: 1.6, wet: 0.12 },
   beds: [
     {
-      id: "forest-breeze",
-      label: "Forest breeze",
+      id: "forest",
+      label: "Forest",
       level: 0.55,
       gain: -6,
-      sound: file("breeze"),
+      sound: file("forest"),
     },
     {
       id: "the-brook",
@@ -69,10 +69,16 @@ export const theWayfarersGlade: SoundscapeInput = {
       pan: [-1, 1],
     },
     {
-      id: "wind-chimes",
-      label: "Wind chimes",
+      id: "breeze-and-chimes",
+      label: "Breeze and chimes",
       level: 0.35,
-      variations: [file("chimes-1"), file("chimes-2")],
+      // The gusts are prepared 10 dB under the chimes: barely-there wind.
+      variations: [
+        file("chimes-1"),
+        file("chimes-2"),
+        file("gust-1"),
+        file("gust-2"),
+      ],
       gap: [40, 110],
       gain: [-20, -12],
       pitch: [0.97, 1.03],

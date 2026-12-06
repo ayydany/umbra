@@ -196,13 +196,6 @@
     "license": "CC0"
   },
   {
-    "file": "the-wayfarers-glade/breeze.webm",
-    "title": "Ambience: Quiet Windy Forest (Stereo)",
-    "author": "Sheyvan",
-    "source": "https://freesound.org/people/Sheyvan/sounds/479430/",
-    "license": "CC0"
-  },
-  {
     "file": "the-wayfarers-glade/brook.webm",
     "title": "Babbling Brook",
     "author": "deleted_user_2906614",
@@ -235,6 +228,27 @@
     "title": "Guardians Of Limbo: Magnus Choir VST, VST3, Audio Unit Preset by Syntheway",
     "author": "syntheway",
     "source": "https://freesound.org/people/syntheway/sounds/278903/",
+    "license": "CC0"
+  },
+  {
+    "file": "the-wayfarers-glade/forest.webm",
+    "title": "Forest quiet atmosphere with some birds",
+    "author": "felix.blume",
+    "source": "https://freesound.org/people/felix.blume/sounds/414098/",
+    "license": "CC0"
+  },
+  {
+    "file": "the-wayfarers-glade/gust-1.webm",
+    "title": "Wind Gust",
+    "author": "crashoverride6",
+    "source": "https://freesound.org/people/crashoverride6/sounds/146932/",
+    "license": "CC0"
+  },
+  {
+    "file": "the-wayfarers-glade/gust-2.webm",
+    "title": "26.07.17- Wind in Tree Leaves",
+    "author": "Valerie-Vivegnis",
+    "source": "https://freesound.org/people/Valerie-Vivegnis/sounds/865353/",
     "license": "CC0"
   },
   {
