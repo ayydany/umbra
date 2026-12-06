@@ -19,7 +19,7 @@ export const wizardInADungeon: SoundscapeInput = {
       id: "torch",
       label: "Torch",
       level: 0.55,
-      gain: -2,
+      gain: -6,
       sound: { file: "wizard-in-a-dungeon/torch.webm" },
     },
     {
