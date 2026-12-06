@@ -73,8 +73,8 @@ Mirror wayfinder:
 - `scripts/prepare-audio` uses ffmpeg to bring raw downloads to a consistent loudness, trim them, encode them, and check the budget.
 - Budget: ≤ 5 MB per Soundscape. Final files are committed to the repo; raw originals are not.
 - Format: stereo Opus in WebM at 96 kb/s. Safari decodes it consistently from 17.4; some versions refuse more than two channels, so files are always stereo.
-- v1 ships with every sound synthesized: Freesound needs an account and API key, so recordings get added by hand later. The engine already plays files for Beds and Event Variations.
-- Not yet done: `prepare-audio` doesn't make seamless loop points for Bed recordings. Add it with the first recorded Bed.
+- v1 shipped with every sound synthesized. Recordings are now being added per Soundscape, starting with Wizard in a Dungeon.
+- `prepare-audio` treats files under 30 s as Event Variations and peak-normalizes them to -3 dBFS, like the event Synths. Longer files are Beds: loudness-normalized and cut to 90 s. The engine crossfades a recorded Bed's loop seam over 2 s when it loads it.
 
 ## Testing
 

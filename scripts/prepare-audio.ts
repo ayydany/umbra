@@ -1,14 +1,14 @@
 /**
  * Turns raw downloads in `audio-src/<soundscape>/` into the files the site
- * serves from `public/audio/<soundscape>/`: trimmed, brought to a common
- * loudness, and encoded as stereo Opus in WebM (decoded by every current
+ * serves from `public/audio/<soundscape>/`: trimmed, normalized (Events by
+ * peak, Beds by loudness), and encoded as stereo Opus in WebM (decoded by every current
  * browser, Safari from 17.4). Then checks each Soundscape's 5 MB budget.
  *
  * Usage: pnpm prepare-audio [soundscape-dir ...]
  * Needs ffmpeg on the PATH. `audio-src/` is git-ignored: only the prepared
  * files are committed, each credited in `src/data/credits.json`.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 
@@ -17,8 +17,19 @@ const TARGET = "public/audio";
 const BUDGET = 5 * 1024 * 1024;
 const INPUT = new Set([".wav", ".flac", ".mp3", ".ogg", ".aiff", ".m4a"]);
 
-/** Integrated loudness to aim for; a Soundscape's dB settings balance it. */
-const LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
+/**
+ * Files shorter than this are Event Variations; longer ones are Beds.
+ * Events are peak-normalized like the event Synths, so an Event's dB range
+ * means the same whatever makes the sound. Beds are loudness-normalized and
+ * capped in length to keep within the budget; the engine crossfades their
+ * loop seam when it loads them.
+ */
+const EVENT_MAX_SECONDS = 30;
+const BED_MAX_SECONDS = 90;
+/** Integrated loudness for Beds; a Soundscape's dB settings balance it. */
+const BED_LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
+/** Event Synths are calibrated to peak here (see `event-synths.ts`). */
+const EVENT_PEAK_DB = -3;
 /** Drop leading and trailing silence below -60 dB. */
 const TRIM =
   "silenceremove=start_periods=1:start_threshold=-60dB," +
@@ -28,6 +39,49 @@ function outputName(input: string): string {
   return `${basename(input, extname(input))
     .toLowerCase()
     .replace(/[^a-z0-9.-]+/g, "-")}.webm`;
+}
+
+function duration(file: string): number {
+  return Number(
+    execFileSync("ffprobe", [
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration",
+      "-of",
+      "csv=p=0",
+      file,
+    ]).toString(),
+  );
+}
+
+/** The loudest sample after trimming, in dBFS. */
+function peak(file: string): number {
+  // ffmpeg reports the measurement on stderr.
+  const log = spawnSync(
+    "ffmpeg",
+    [
+      "-hide_banner",
+      "-i",
+      file,
+      "-af",
+      `${TRIM},volumedetect`,
+      "-f",
+      "null",
+      "-",
+    ],
+    { encoding: "utf8" },
+  ).stderr;
+  const match = /max_volume: (-?[\d.]+) dB/.exec(log);
+  if (!match) throw new Error(`${file}: could not measure peak`);
+  return Number(match[1]);
+}
+
+function filters(file: string): string {
+  if (duration(file) < EVENT_MAX_SECONDS) {
+    return `${TRIM},volume=${(EVENT_PEAK_DB - peak(file)).toFixed(2)}dB`;
+  }
+  return `${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
 }
 
 function prepare(dir: string) {
@@ -47,7 +101,7 @@ function prepare(dir: string) {
         "-i",
         join(from, file),
         "-af",
-        `${TRIM},${LOUDNESS}`,
+        filters(join(from, file)),
         "-ac",
         "2",
         "-ar",
