@@ -1,1 +1,72 @@
-# umbra
+# Umbra
+
+Endless, themed ambient Soundscapes that play entirely in your browser: a wizard working in a dungeon, a boat dredging black water above something vast, an alchemist's tower in a storm. They go beyond plain rain or white noise, and none of them loops the same way twice.
+
+There's no backend, no account and no third-party requests. The pages are pre-built and served as static files.
+
+| Setting             | Value                                         |
+| ------------------- | --------------------------------------------- |
+| Production hostname | `umbra.ayydany.com`                           |
+| Hosting             | Cloudflare Worker, static assets only         |
+| Stack               | React Router (pre-built), Tailwind, Web Audio |
+| Browsers            | Current Chrome, Firefox and Safari (17.4+)    |
+
+- Spec: [`docs/spec.md`](docs/spec.md)
+- Vocabulary: [`GLOSSARY.md`](GLOSSARY.md). Read this first: the code uses these terms throughout.
+
+## What it does
+
+- **Soundscapes** are made of **Beds**, which play continuously, and **Events**, which recur at random moments with a different loudness, pitch and stereo position each time.
+- Most sounds are synthesized live with Web Audio (drips, creaks, thunder, chanting, lapping water and more), so nothing repeats exactly. Recorded files can be mixed in too.
+- One slider per Bed and Event. Your **Mix** is saved in the browser, with a reset.
+- Master volume, a sleep timer that fades out, and lock-screen and media-key controls.
+- Light and dark themes (Catppuccin Latte and Mocha) follow your device. Each Soundscape's card has a moving backdrop: a lava lamp, or rolling water.
+
+## Requirements
+
+- Node 22+ and pnpm 11
+- ffmpeg, only for preparing recorded audio
+
+## Develop
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:5173
+pnpm check      # format, lint, typecheck, tests, deploy dry run
+```
+
+## Layout
+
+```
+src/
+├── app/            routes and the root layout
+├── components/     shared UI (header, footer, button, scene backdrop)
+├── data/           the Soundscapes and audio credits, as data
+├── features/player the player: state, Mix storage, controls
+├── lib/audio/      the Web Audio engine, Synths and Event scheduler
+├── lib/mix.ts      saving and loading a Mix
+└── types/          the Soundscape schema (zod)
+scripts/            prepare-audio
+docs/               spec
+```
+
+## Add a Soundscape
+
+1. Add a data file in `src/data/soundscapes/` and list it in `index.ts`.
+2. Give it 4–8 Beds and Events in total. Each makes its sound from a Synth or from audio files. The Synths are listed in `src/types/soundscape.ts`.
+3. `pnpm test` checks the data, that each audio file exists, and that each one is credited.
+
+## Add recordings
+
+1. Put raw downloads (CC0 or CC-BY) in `audio-src/<soundscape>/`. That folder is git-ignored.
+2. Run `pnpm prepare-audio`. It trims and loudness-normalizes the files and writes stereo Opus/WebM to `public/audio/<soundscape>/`, then checks the 5 MB budget.
+3. Credit each file in `src/data/credits.json`. The credits page is built from it.
+4. Name the file in the Soundscape, for example `{ file: "dungeon/drip-1.webm" }`.
+
+## CI and releases
+
+- **CI** (`.github/workflows/ci.yml`) runs `pnpm check` on every push to every branch.
+- **Release** (`.github/workflows/release.yml`) is how Umbra reaches production. Run it from the Actions tab on `main` and pick patch, minor or major. It runs `pnpm check`, deploys to Cloudflare, then tags `vX.Y.Z` and publishes a GitHub release listing the pull requests merged since the last one.
+- The deploy uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, stored as secrets in the `production` environment, which only `main` can use.
+
+To deploy by hand from your machine (Wrangler logged in): `pnpm run deploy`.

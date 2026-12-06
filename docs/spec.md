@@ -1,0 +1,96 @@
+# Umbra: v1 spec
+
+Umbra is a website that plays endless, themed ambient **Soundscapes** ("Wizard in a Dungeon", "Lovecraftian Dredge") instead of plain rain or white noise. Terms in bold are defined in [`GLOSSARY.md`](../GLOSSARY.md).
+
+## Constraints
+
+- **Client only.** No backend, no API calls, no accounts, no analytics. The site makes zero requests to third parties: fonts and audio come with the site.
+- **Public**, at `umbra.ayydany.com`, deployed like wayfinder.
+
+## Stack and deploy
+
+Mirror wayfinder:
+
+- React Router with `ssr: false`, every page pre-built at build time.
+- Tailwind v4, TypeScript, pnpm, zod.
+- A Cloudflare Worker that serves static assets only (`assets.directory: ./build/client`), with `umbra.ayydany.com` as its custom domain.
+- A `check` script: prettier, eslint, typecheck, vitest, and `wrangler deploy --dry-run`.
+- Copy from kinpool/wayfinder rather than sharing a package: the Catppuccin CSS tokens, `site-header`, `site-footer`, `button`.
+
+## Domain model
+
+- A **Soundscape** is pure data: a typed TypeScript module validated with zod. Adding one means adding data, not engine code.
+- It contains **Beds** (play continuously) and **Events** (recur at random moments).
+- Each Bed and Event makes its sound either from audio files or from a **Synth** picked from a small built-in set (v1: drone, filtered noise, rumble; extend as Soundscapes need).
+- An **Event** holds one or more **Variations**, and one is picked at random each time it plays. Each Event also has:
+  - a minimum and maximum gap; the next gap is picked at random between them;
+  - ranges for loudness, pitch and stereo position, from which each playback picks at random.
+- Each Soundscape has a slug, a title, a short description and a Catppuccin accent.
+
+## Audio engine
+
+- The browser's built-in Web Audio API, with no audio library (decided "for now"; revisit if synthesis needs grow).
+- Bed audio files loop seamlessly. Synth Beds run continuously.
+- Each Synth is calibrated (measured by rendering offline) so an Event peaks near -3 dBFS before its dB range applies. A Soundscape's dB settings therefore mean the same thing whatever makes the sound.
+- Output: master volume, then makeup gain and a limiter, then an `<audio>` element (so lock-screen controls and background playback work), falling back to the speakers directly.
+- The Event scheduler runs off the audio clock, picks the next gap within min/max, picks a Variation, and applies random loudness, pitch and stereo position.
+- **One Soundscape at a time.** Switching fades the old one out and the new one in over about 3 s.
+- Audio starts only after a user gesture. Direct links open with a big play button rather than autoplaying.
+
+## Listening controls
+
+- Play/pause and master volume.
+- One slider per Bed and per Event, for loudness only. An Event at zero is silent; how often it happens never changes. About 4–8 sliders per Soundscape.
+- **Mix**: slider positions are saved per Soundscape in localStorage, with "reset to default".
+- Sleep timer: fades out and stops after N minutes.
+- Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.
+
+## Pages
+
+- `/`: a grid of Soundscape cards, each a dark card with a gradient in that Soundscape's accent.
+- `/s/<slug>`: the player for one Soundscape, pre-built.
+- `/credits`: attribution, built from `credits.json`.
+
+## Look
+
+- Catppuccin tokens as in wayfinder: Latte for light, Mocha for dark, following the device setting, with no picker.
+- Outfit font, bundled with the site (`@fontsource-variable/outfit`).
+- Each Soundscape's accent colours its card gradient and sliders.
+- Each Soundscape picks a moving backdrop for its cards: `lava` (lava-lamp blobs, the default) or `water` (rolling swells with glints of light). Each card starts at a random point in its cycle. Motion stops for listeners who ask for reduced motion.
+
+## v1 Soundscapes
+
+| Soundscape                   | Accent | Idea                                                                                              |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------- |
+| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar     |
+| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath |
+| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks           |
+
+## Audio assets
+
+- Sources: Freesound and similar. CC0 preferred; CC-BY allowed with attribution.
+- `credits.json` holds each file's source URL, author and licence, and drives `/credits`.
+- `scripts/prepare-audio` uses ffmpeg to bring raw downloads to a consistent loudness, trim them, encode them, and check the budget.
+- Budget: ≤ 5 MB per Soundscape. Final files are committed to the repo; raw originals are not.
+- Format: stereo Opus in WebM at 96 kb/s. Safari decodes it consistently from 17.4; some versions refuse more than two channels, so files are always stereo.
+- v1 ships with every sound synthesized: Freesound needs an account and API key, so recordings get added by hand later. The engine already plays files for Beds and Event Variations.
+- Not yet done: `prepare-audio` doesn't make seamless loop points for Bed recordings. Add it with the first recorded Bed.
+
+## Testing
+
+Vitest:
+
+- Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
+- Every Soundscape's data file is valid, and every audio file it names exists.
+- Saving and loading the Mix.
+
+Real audio output gets checked by ear. No browser tests that drive the page in v1.
+
+## Out of scope for v1
+
+- Mixing several Soundscapes at once.
+- Timelines or story arcs within a Soundscape.
+- Event frequency controls.
+- Installable offline app (PWA).
+- Art or animation per Soundscape.
+- Theme or accent picker.

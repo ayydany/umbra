@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "umbra",
+  "compatibility_date": "2026-12-01",
+  // Client only: the Worker serves the pre-built pages and audio, nothing else.
+  "assets": {
+    "directory": "./build/client",
+  },
+  // Cloudflare creates the DNS record and certificate for this subdomain.
+  "routes": [{ "pattern": "umbra.ayydany.com", "custom_domain": true }],
+}

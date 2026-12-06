@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+
+@theme inline {
+  --color-mauve: var(--ctp-mauve);
+  --color-teal: var(--ctp-teal);
+  --color-peach: var(--ctp-peach);
+  --color-red: var(--ctp-red);
+  --color-blue: var(--ctp-blue);
+  --color-text: var(--ctp-text);
+  --color-subtext: var(--ctp-subtext);
+  --color-overlay: var(--ctp-overlay);
+  --color-surface: var(--ctp-surface);
+  --color-base: var(--ctp-base);
+  --color-mantle: var(--ctp-mantle);
+  --color-crust: var(--ctp-crust);
+  --color-card: var(--ctp-card);
+  --color-border: var(--ctp-border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--ctp-base);
+  --shadow-card: var(--card-shadow);
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Catppuccin Latte for light and Mocha for dark, following the device.
+   Latte accents are nudged darker to read at WCAG AA as text, as in
+   kinpool. */
+:root {
+  color-scheme: light dark;
+  --ctp-mauve: #8839ef;
+  --ctp-teal: #13787d;
+  --ctp-peach: #bc4a08;
+  --ctp-red: #d20f39;
+  --ctp-blue: #1d62eb;
+  --ctp-text: #4c4f69;
+  --ctp-subtext: #6c6f85;
+  --ctp-overlay: #9ca0b0;
+  --ctp-surface: #e6e9ef;
+  --ctp-base: #eff1f5;
+  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #dce0e8;
+  --ctp-card: #ffffff;
+  --ctp-border: #ccd0da;
+  --card-shadow: 0 18px 45px rgb(76 79 105 / 10%);
+  --accent: var(--ctp-mauve);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ctp-mauve: #cba6f7;
+    --ctp-teal: #94e2d5;
+    --ctp-peach: #fab387;
+    --ctp-red: #f38ba8;
+    --ctp-blue: #89b4fa;
+    --ctp-text: #cdd6f4;
+    --ctp-subtext: #bac2de;
+    --ctp-overlay: #7f849c;
+    --ctp-surface: #313244;
+    --ctp-base: #1e1e2e;
+    --ctp-mantle: #181825;
+    --ctp-crust: #11111b;
+    --ctp-card: #242435;
+    --ctp-border: #45475a;
+    --card-shadow: 0 18px 45px rgb(0 0 0 / 24%);
+  }
+}
+
+[data-accent="mauve"] {
+  --accent: var(--ctp-mauve);
+  --scene: #cba6f7;
+}
+[data-accent="teal"] {
+  --accent: var(--ctp-teal);
+  --scene: #94e2d5;
+}
+[data-accent="peach"] {
+  --accent: var(--ctp-peach);
+  --scene: #fab387;
+}
+
+@layer base {
+  html {
+    @apply bg-base text-text scroll-smooth;
+  }
+
+  body {
+    @apply m-0 min-w-80 font-sans leading-6;
+    font-synthesis: none;
+  }
+
+  button,
+  input,
+  select,
+  a {
+    @apply outline-offset-3;
+  }
+
+  :focus-visible {
+    @apply outline-accent outline-3;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+}
+
+/* The footer's wave: the hand waves when the author's name is hovered or
+   focused, as in kinpool. */
+.footer-wave {
+  transform-origin: 70% 70%;
+}
+
+.footer-author:hover .footer-wave,
+.footer-author:focus-visible .footer-wave {
+  animation: footer-wave 0.9s ease-in-out;
+}
+
+@keyframes footer-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+
+  20% {
+    transform: rotate(-8deg);
+  }
+
+  40% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* A Soundscape's card is always dark, whatever the theme: a Mocha night lit
+   from one corner by the Soundscape's own colour. */
+.scene {
+  color: #cdd6f4;
+  text-shadow: 0 1px 12px rgb(17 17 27 / 55%);
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      color-mix(in oklab, var(--scene) 38%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 100% 100%,
+      color-mix(in oklab, var(--scene) 14%, transparent),
+      transparent 70%
+    ),
+    #11111b;
+}
+
+.scene-glow {
+  animation: scene-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes scene-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Lava lamp: soft blobs of the Soundscape's colour that drift, swell and
+   change shape behind the card's content, each on its own slow cycle. */
+.lava {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(22px);
+}
+
+.lava span {
+  position: absolute;
+  display: block;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in oklab, var(--scene) 85%, white),
+    color-mix(in oklab, var(--scene) 55%, #11111b) 70%
+  );
+  opacity: 0.5;
+  animation:
+    lava-drift var(--drift, 26s) ease-in-out infinite alternate,
+    lava-morph var(--morph, 11s) ease-in-out infinite alternate;
+  /* --backdrop-offset, set at random per card, starts each one at a
+     different point in its cycle. */
+  animation-delay: var(--backdrop-offset, 0s), var(--backdrop-offset, 0s);
+}
+
+.lava span:nth-child(1) {
+  width: 26%;
+  aspect-ratio: 1;
+  left: 4%;
+  top: 55%;
+  --drift: 23s;
+  --morph: 9s;
+}
+.lava span:nth-child(2) {
+  width: 20%;
+  aspect-ratio: 1;
+  left: 58%;
+  top: 60%;
+  --drift: 31s;
+  --morph: 13s;
+  animation-delay:
+    -12s,
+    -4s;
+  opacity: 0.45;
+}
+.lava span:nth-child(3) {
+  width: 15%;
+  aspect-ratio: 1;
+  left: 34%;
+  top: 70%;
+  --drift: 19s;
+  --morph: 8s;
+  animation-delay:
+    -7s,
+    -2s;
+  opacity: 0.4;
+}
+.lava span:nth-child(4) {
+  width: 13%;
+  aspect-ratio: 1;
+  left: 78%;
+  top: 10%;
+  --drift: 37s;
+  --morph: 15s;
+  animation-delay:
+    -20s,
+    -9s;
+  opacity: 0.35;
+  background: color-mix(in oklab, var(--scene) 35%, #11111b);
+}
+
+/* Blobs rise and sink like wax warming and cooling. */
+@keyframes lava-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  35% {
+    transform: translate(12%, -70%) scale(1.15);
+  }
+  70% {
+    transform: translate(-10%, -130%) scale(0.85);
+  }
+  100% {
+    transform: translate(6%, -40%) scale(1.05);
+  }
+}
+
+@keyframes lava-morph {
+  0% {
+    border-radius: 42% 58% 61% 39% / 45% 39% 61% 55%;
+  }
+  50% {
+    border-radius: 63% 37% 38% 62% / 58% 62% 38% 42%;
+  }
+  100% {
+    border-radius: 38% 62% 55% 45% / 36% 52% 48% 64%;
+  }
+}
+
+/* Water: three swells rolling past at different speeds and depths, the
+   farthest palest, with glints of light shivering on the surface above. */
+.water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.water .wave {
+  position: absolute;
+  left: 0;
+  bottom: -6%;
+  width: 200%;
+  height: var(--height);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--scene) var(--tint), #11111b),
+    #11111b
+  );
+  opacity: var(--opacity);
+  filter: blur(1.5px);
+  /* One swell per tile; two tiles per half, so sliding by half loops. */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 60 0 140 0 200 30 S 340 60 400 30 V 100 H 0 Z'/%3E%3C/svg%3E");
+  mask-size: 25% 100%;
+  mask-repeat: repeat-x;
+  animation:
+    water-roll var(--roll) linear infinite,
+    water-bob var(--bob) ease-in-out infinite alternate;
+  animation-delay: var(--backdrop-offset, 0s), var(--backdrop-offset, 0s);
+}
+
+.water .wave:nth-of-type(4) {
+  --height: 58%;
+  --tint: 58%;
+  --opacity: 0.45;
+  --roll: 48s;
+  --bob: 7s;
+}
+.water .wave:nth-of-type(5) {
+  --height: 44%;
+  --tint: 48%;
+  --opacity: 0.6;
+  --roll: 34s;
+  --bob: 5.5s;
+  animation-direction: reverse, alternate;
+}
+.water .wave:nth-of-type(6) {
+  --height: 30%;
+  --tint: 38%;
+  --opacity: 0.85;
+  --roll: 22s;
+  --bob: 4.5s;
+}
+
+.water .glint {
+  position: absolute;
+  height: 3px;
+  width: 18%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--scene) 70%, white),
+    transparent
+  );
+  filter: blur(1.5px);
+  opacity: 0;
+  animation: water-glint 6s ease-in-out infinite;
+  animation-delay: var(--backdrop-offset, 0s);
+}
+.water .glint:nth-of-type(1) {
+  left: 14%;
+  bottom: 46%;
+}
+.water .glint:nth-of-type(2) {
+  left: 52%;
+  bottom: 40%;
+  width: 12%;
+  animation-duration: 8s;
+  animation-delay: calc(-3s + var(--backdrop-offset, 0s));
+}
+.water .glint:nth-of-type(3) {
+  left: 74%;
+  bottom: 50%;
+  width: 9%;
+  animation-duration: 7s;
+  animation-delay: calc(-5s + var(--backdrop-offset, 0s));
+}
+
+@keyframes water-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Bob moves `bottom`, not transform, so it composes with the roll. */
+@keyframes water-bob {
+  from {
+    bottom: -9%;
+  }
+  to {
+    bottom: -3%;
+  }
+}
+
+@keyframes water-glint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0) scaleX(0.6);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translateX(12%) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-glow,
+  .lava span,
+  .water span,
+  .footer-author .footer-wave {
+    animation: none;
+  }
+}
