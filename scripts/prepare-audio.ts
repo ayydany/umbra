@@ -14,7 +14,7 @@
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, extname, join, relative } from "node:path";
 
 const SOURCE = "audio-src";
 const TARGET = "public/audio";
@@ -34,6 +34,16 @@ const BED_MAX_SECONDS = 90;
 const BED_LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
 /** Event Synths are calibrated to peak here (see `event-synths.ts`). */
 const EVENT_PEAK_DB = -3;
+/**
+ * Tone shaping for particular files, keyed `<soundscape>/<name>` without the
+ * extension, applied before normalizing. Kept here rather than baked into the
+ * download so it stays reproducible and easy to retune.
+ */
+const EQ: Record<string, string> = {
+  // Softens the gurgle right by the hull, keeping the surface sound.
+  "lovecraftian-dredge/water": "highshelf=f=2500:g=-6",
+};
+
 /** Drop leading and trailing silence below -60 dB. */
 const TRIM =
   "silenceremove=start_periods=1:start_threshold=-60dB," +
@@ -59,8 +69,8 @@ function duration(file: string): number {
   );
 }
 
-/** The loudest sample after trimming, in dBFS. */
-function peak(file: string): number {
+/** The loudest sample after trimming and `pre`, in dBFS. */
+function peak(file: string, pre: string): number {
   // ffmpeg reports the measurement on stderr.
   const log = spawnSync(
     "ffmpeg",
@@ -69,7 +79,7 @@ function peak(file: string): number {
       "-i",
       file,
       "-af",
-      `${TRIM},volumedetect`,
+      `${pre}${TRIM},volumedetect`,
       "-f",
       "null",
       "-",
@@ -82,10 +92,13 @@ function peak(file: string): number {
 }
 
 function filters(file: string): string {
+  const key = relative(SOURCE, file).replace(/\.[^.]+$/, "");
+  const pre = EQ[key] ? `${EQ[key]},` : "";
   if (duration(file) < EVENT_MAX_SECONDS) {
-    return `${TRIM},volume=${(EVENT_PEAK_DB - peak(file)).toFixed(2)}dB`;
+    const gain = EVENT_PEAK_DB - peak(file, pre);
+    return `${pre}${TRIM},volume=${gain.toFixed(2)}dB`;
   }
-  return `${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
+  return `${pre}${TRIM},atrim=0:${BED_MAX_SECONDS},${BED_LOUDNESS}`;
 }
 
 function upToDate(input: string, output: string): boolean {
