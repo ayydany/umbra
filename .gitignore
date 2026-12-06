@@ -1,6 +1,19 @@
+# Dependencies and build output
 node_modules/
 build/
 .react-router/
 .wrangler/
+
 # Raw audio downloads; only prepared files in public/audio are committed.
 audio-src/
+
+# Local secrets and environment (Wrangler reads .dev.vars)
+.env
+.env.*
+.dev.vars
+
+# Logs and editor/OS clutter
+*.log
+.DS_Store
+.vscode/
+.idea/
