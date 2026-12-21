@@ -32,7 +32,8 @@ const BED_LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
 const EVENT_PEAK_DB = -3;
 /**
  * Removes deep rumble. Loudness normalization barely counts it, so a
- * recording full of it comes out far too loud.
+ * recording full of it comes out far too loud. Normalizing after the cut
+ * makes what is left louder instead, so lower the Bed's `gain` to match.
  */
 const RUMBLE_CUT = "highpass=f=90:p=2,highpass=f=90:p=2";
 /**
