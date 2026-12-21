@@ -45,7 +45,7 @@ Mirror wayfinder:
 
 - Play/pause and master volume.
 - One slider per Bed and per Event, for loudness only. An Event at zero is silent; how often it happens never changes. About 4–8 sliders per Soundscape.
-- Music has one slider, next to the master volume and outside the 4–8. It is on by default, quieter than the Beds, and zero turns it off.
+- Music has one slider, next to the master volume and outside the 4–8. It is on by default, set by ear to sit level with the Beds, and zero turns it off.
 - **Mix**: slider positions are saved per Soundscape in localStorage, with "reset to default".
 - Sleep timer: fades out and stops after N minutes.
 - Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.
@@ -65,12 +65,12 @@ Mirror wayfinder:
 
 ## v1 Soundscapes
 
-| Soundscape                   | Accent | Idea                                                                                                          |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
-| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar                 |
-| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath             |
-| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks                       |
-| The Wayfarer's Glade         | green  | A sunlit spring in an enchanted forest where travellers rest: birdsong, a brook, sprites, wind chimes, a lute |
+| Soundscape                   | Accent | Idea                                                                                                                              |
+| ---------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Wizard in a Dungeon          | mauve  | Stone room, dripping water, torch crackle, distant chanting, page turns, the odd far-off roar, with slow pads and a sparse zither |
+| Lovecraftian Dredge          | teal   | Boat on black water, hull creaks, rope and chain, lapping waves, something vast moving underneath                                 |
+| Alchemist's Tower in a Storm | peach  | Rain and wind on the tower, a bubbling flask, a crackling hearth, thunder, glass clinks                                           |
+| The Wayfarer's Glade         | green  | A sunlit spring in an enchanted forest where travellers rest: birdsong, a brook, sprites, wind chimes, a lute                     |
 
 ## Audio assets
 

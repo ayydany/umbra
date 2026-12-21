@@ -14,7 +14,9 @@ export const wizardInADungeon: SoundscapeInput = {
       {
         id: "pads",
         label: "Pads",
-        phrases: [{ file: "wizard-in-a-dungeon/pad-1.webm" }],
+        phrases: [1, 2, 3, 4].map((n) => ({
+          file: `wizard-in-a-dungeon/pad-${n}.webm`,
+        })),
         gap: [16, 34],
         gain: [-16, -12],
       },
