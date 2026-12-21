@@ -58,7 +58,7 @@ Only when the user picks one ("ship v2"):
 2. Run `pnpm prepare-audio <soundscape>`, which also checks the 5 MB budget.
 3. Credit it in `src/data/credits.json` from its `sources.md`, once per source recording.
 4. Name the file in the Soundscape's data.
-5. Ask before deleting the leftover Drafts. `audio-src/` is git-ignored, so they can't be recovered.
+5. Move its Draft, and the versions it beat, to `audio-src/_shelved/<soundscape>/<sound-id>/` with their `sources.md`, so the Workbench lists only what is still open. Ask before deleting any: `audio-src/` is git-ignored, so they can't be recovered.
 
 A sound mixed from several recordings gets a script in `scripts/compose/`, with its layers in `audio-src/_layers/`, so it can be rebuilt.
 
