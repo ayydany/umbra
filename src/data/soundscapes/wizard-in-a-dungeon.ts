@@ -7,8 +7,7 @@ export const wizardInADungeon: SoundscapeInput = {
     "A vaulted stone chamber far below the keep. A torch gutters, water finds its way down the walls, and somewhere deeper the old wards hum.",
   accent: "mauve",
   room: { decay: 4.5, wet: 0.4 },
-  // A minor, over the A and E that the old wards already hum. No tunes or
-  // instruments: nobody down here is playing for company.
+  // A minor, over the A and E that the old wards already hum.
   music: {
     level: 0.5,
     parts: [
@@ -18,6 +17,15 @@ export const wizardInADungeon: SoundscapeInput = {
         phrases: [{ file: "wizard-in-a-dungeon/pad-1.webm" }],
         gap: [16, 34],
         gain: [-16, -12],
+      },
+      {
+        id: "zither",
+        label: "Zither",
+        // Only one Phrase so far, so it comes too rarely to wear thin.
+        phrases: [{ file: "wizard-in-a-dungeon/zither-1.webm" }],
+        gap: [45, 110],
+        gain: [-14, -8],
+        pan: [-0.3, 0.3],
       },
     ],
   },
