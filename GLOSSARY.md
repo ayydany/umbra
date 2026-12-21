@@ -24,16 +24,28 @@ _Avoid_: Alt, take
 A built-in sound maker, such as a drone, filtered noise or rumble, that a **Bed** or **Event** can play instead of recorded audio.
 _Avoid_: Generator, oscillator, procedural sound
 
+**Music**:
+Quiet music under a **Soundscape**'s **Beds** and **Events**, made of **Parts**.
+_Avoid_: Track, song, score, soundtrack
+
+**Part**:
+One strand of the **Music**, such as its pads, that plays its **Phrases** at its own random pace. All Parts share a key.
+_Avoid_: Layer, stem, voice, instrument
+
+**Phrase**:
+A short piece of music, one of several a **Part** picks from, never the same one twice running.
+_Avoid_: Loop, clip, motif
+
 **Draft**:
-A version of a **Bed** or **Event** still being worked on, kept out of the repo until it ships.
+A version of a **Bed**, **Event** or **Phrase** still being worked on, kept out of the repo until it ships.
 _Avoid_: WIP, candidate, take
 
 **Workbench**:
-The development-only page where any **Bed**, **Event** or **Draft** can be heard on demand.
+The development-only page where any **Bed**, **Event**, **Phrase** or **Draft** can be heard on demand.
 _Avoid_: Playground, sandbox, preview
 
 ## Listening
 
 **Mix**:
-The listener's own loudness for each **Bed** and **Event** in a **Soundscape**, remembered between visits.
+The listener's own loudness for each **Bed** and **Event** in a **Soundscape**, and for its **Music**, remembered between visits.
 _Avoid_: Preset, levels, settings

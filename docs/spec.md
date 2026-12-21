@@ -25,6 +25,9 @@ Mirror wayfinder:
 - An **Event** holds one or more **Variations**, and one is picked at random each time it plays. Each Event also has:
   - a minimum and maximum gap; the next gap is picked at random between them;
   - ranges for loudness, pitch and stereo position, from which each playback picks at random.
+- A Soundscape can have **Music**: one or more **Parts**, each with several **Phrases**. A Phrase is an audio file or a Synth, like a Variation.
+  - Parts recur independently at random gaps, so their Phrases overlap differently every time and the Music never loops. All Parts share one key, which must also suit any drone in the Soundscape.
+  - Gaps are often shorter than the Phrases, so one melts into the next. A Part never plays the same Phrase twice running.
 - Each Soundscape has a slug, a title, a short description and a Catppuccin accent.
 
 ## Audio engine
@@ -34,6 +37,7 @@ Mirror wayfinder:
 - Each Synth is calibrated (measured by rendering offline) so an Event peaks near -3 dBFS before its dB range applies. A Soundscape's dB settings therefore mean the same thing whatever makes the sound.
 - Output: master volume, then makeup gain and a limiter, then an `<audio>` element (so lock-screen controls and background playback work), falling back to the speakers directly.
 - The Event scheduler runs off the audio clock, picks the next gap within min/max, picks a Variation, and applies random loudness, pitch and stereo position.
+- The Music plays in the Soundscape's room. Its first Part comes in 2 s after the start, and a Phrase whose file loads late is played late rather than skipped.
 - **One Soundscape at a time.** Switching fades the old one out and the new one in over about 3 s.
 - Audio starts only after a user gesture. Direct links open with a big play button rather than autoplaying.
 
@@ -41,6 +45,7 @@ Mirror wayfinder:
 
 - Play/pause and master volume.
 - One slider per Bed and per Event, for loudness only. An Event at zero is silent; how often it happens never changes. About 4–8 sliders per Soundscape.
+- Music has one slider, next to the master volume and outside the 4–8. It is on by default, about 8 LU quieter than the Beds, and zero turns it off.
 - **Mix**: slider positions are saved per Soundscape in localStorage, with "reset to default".
 - Sleep timer: fades out and stops after N minutes.
 - Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.
@@ -85,6 +90,7 @@ Mirror wayfinder:
 - The dev server encodes a Draft exactly as `prepare-audio` would, so it sounds as it would once shipped. EQ and offsets for one Draft go in `scripts/encode-audio.ts`, keyed `<soundscape>/<sound-id>/<version>`.
 - Any version plays on demand: dry, in its Soundscape's room, or with the full Soundscape around it. There the sound's own random plays are silenced, and what surrounds it keeps running while versions are swapped.
 - An Event's loudness, pitch and pan can each be random, as on the site, or held low, middle or high. They start held at the middle, so comparisons are fair.
+- Music is listed whole, with every Part playing, and by Part, where each Phrase plays on demand. Drafts for a Part go in `music-<part-id>`, such as `music-pads`.
 - **Auto-replay:** the page selects and plays a Draft when it is saved, and replays the selected sound when its file, EQ, data or Synth code changes. Browsers need one click on the page first.
 - The selection is in the URL, so a link opens on a sound: `/workbench?soundscape=lovecraftian-dredge&sound=it-rises&version=draft-v2`.
 - The page never edits the repo. Shipping a Draft means moving it to `audio-src/<soundscape>/`, running `prepare-audio`, and adding its credit and data.
