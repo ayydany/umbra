@@ -28,3 +28,11 @@ phrase() {
 
 # E5 D5 B4 A4, falling to rest.
 phrase zither-1 e5:0:0:1 c5:2:1150:0.8 c5:-1:2200:0.85 c5:-3:3450:0.95
+# A4 C5 E5, rising and left hanging.
+phrase zither-2 gs4:1:0:0.95 c5:0:1200:0.85 e5:0:2500:0.75
+# C5 B4 G4 E4, falling further.
+phrase zither-3 c5:0:0:0.9 c5:-1:1100:0.8 gs4:-1:2250:0.85 e4:0:3700:0.95
+# A3 E4 B4, low and wide.
+phrase zither-4 gs3:1:0:1 e4:0:1500:0.85 c5:-1:3100:0.7
+# D5 A4, barely there.
+phrase zither-5 c5:2:0:0.85 gs4:1:1600:0.9

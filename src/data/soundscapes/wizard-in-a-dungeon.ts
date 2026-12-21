@@ -21,9 +21,10 @@ export const wizardInADungeon: SoundscapeInput = {
       {
         id: "zither",
         label: "Zither",
-        // Only one Phrase so far, so it comes too rarely to wear thin.
-        phrases: [{ file: "wizard-in-a-dungeon/zither-1.webm" }],
-        gap: [45, 110],
+        phrases: [1, 2, 3, 4, 5].map((n) => ({
+          file: `wizard-in-a-dungeon/zither-${n}.webm`,
+        })),
+        gap: [25, 70],
         gain: [-14, -8],
         pan: [-0.3, 0.3],
       },
