@@ -59,7 +59,7 @@ docs/               spec
 
 ## Work on a sound
 
-`pnpm dev`, then open <http://localhost:5173/workbench>. It plays any Bed, Event or Synth on demand: dry, in its room, or in the full Soundscape.
+`pnpm dev`, then follow the Workbench link in the header (it only shows in development). It plays any Bed, Event or Synth on demand: dry, in its room, or in the full Soundscape.
 
 1. Save a Draft as `audio-src/_drafts/<soundscape>/<sound-id>/v1.wav` (then `v2.wav`, and so on). It gets the same treatment as `prepare-audio` and plays by itself, once you have clicked something on the page.
 2. Compare versions with the number keys. Space replays and Esc stops.

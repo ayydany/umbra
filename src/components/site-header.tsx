@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useMatch } from "react-router";
 
 /** `nowPlaying` sits on the right, so the current Soundscape is one click away. */
 export function SiteHeader({ nowPlaying }: { nowPlaying?: ReactNode }) {
@@ -12,8 +12,24 @@ export function SiteHeader({ nowPlaying }: { nowPlaying?: ReactNode }) {
         >
           Umbra
         </Link>
-        {nowPlaying}
+        <div className="flex items-center gap-4">
+          {import.meta.env.DEV && <WorkbenchLink />}
+          {nowPlaying}
+        </div>
       </div>
     </header>
+  );
+}
+
+/** Opens the Workbench on the Soundscape being viewed. Development only. */
+function WorkbenchLink() {
+  const slug = useMatch("/s/:slug")?.params.slug;
+  return (
+    <Link
+      to={slug ? `/workbench?soundscape=${slug}` : "/workbench"}
+      className="text-subtext text-sm font-semibold no-underline hover:underline"
+    >
+      Workbench
+    </Link>
   );
 }

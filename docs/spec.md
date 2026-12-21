@@ -79,7 +79,7 @@ Mirror wayfinder:
 
 ## Workbench
 
-`/workbench` is where sounds are judged by ear while they are made. It exists only under `pnpm dev`: the route is left out of builds, and the dev server supplies its files.
+`/workbench` is where sounds are judged by ear while they are made. It exists only under `pnpm dev`: the route and its header link are left out of builds, and the dev server supplies its files.
 
 - **Drafts** live in `audio-src/_drafts/<soundscape>/<sound-id>/<version>.wav` (git-ignored). A sound id the Soundscape doesn't have yet is listed as new, with default settings.
 - The dev server encodes a Draft exactly as `prepare-audio` would, so it sounds as it would once shipped. EQ and offsets for one Draft go in `scripts/encode-audio.ts`, keyed `<soundscape>/<sound-id>/<version>`.
