@@ -1,4 +1,4 @@
-import { credits } from "@/data/credits";
+import { recordings } from "@/data/credits";
 
 export const meta = () => [{ title: "Credits · Umbra" }];
 
@@ -6,7 +6,7 @@ export default function Credits() {
   return (
     <article className="max-w-2xl">
       <h1 className="m-0 text-3xl font-bold tracking-[-0.03em]">Credits</h1>
-      {credits.length === 0 ? (
+      {recordings.length === 0 ? (
         <p className="text-subtext mt-4 leading-7">
           Every sound in Umbra is currently synthesized in your browser as it
           plays. Recordings, and the people who made them, will be listed here
@@ -19,9 +19,9 @@ export default function Credits() {
             recordings come from generous people who shared them freely.
           </p>
           <ul className="mt-6 grid list-none gap-3 p-0">
-            {credits.map((credit) => (
+            {recordings.map((credit) => (
               <li
-                key={`${credit.file} ${credit.source}`}
+                key={credit.source}
                 className="border-border bg-card rounded-xl border px-4 py-3"
               >
                 <a

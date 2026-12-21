@@ -15,3 +15,8 @@ export type Credit = z.infer<typeof creditSchema>;
 
 /** Who made each recorded sound, and its licence. Drives `/credits`. */
 export const credits: readonly Credit[] = z.array(creditSchema).parse(raw);
+
+/** Each recording once, however many files it is used in. */
+export const recordings: readonly Credit[] = [
+  ...new Map(credits.map((credit) => [credit.source, credit])).values(),
+];
