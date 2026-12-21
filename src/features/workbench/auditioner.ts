@@ -145,9 +145,11 @@ export class Auditioner {
     this.session = undefined;
   }
 
-  /** Drops a file that has changed on disk. */
+  /** Drops a file that has changed on disk, so the next play uses the new one. */
   forget(file: string) {
     this.files.forget(file);
+    // What surrounds the sound may be playing the old one: start it afresh.
+    if (this.session) this.session.key = "";
   }
 
   /** The running Session, replaced only if what surrounds the sound changed. */
