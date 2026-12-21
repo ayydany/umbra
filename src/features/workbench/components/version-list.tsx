@@ -24,12 +24,17 @@ export function VersionList({
           >
             <kbd className="text-subtext w-4">{i < 9 ? i + 1 : ""}</kbd>
             <span className="flex-1 font-semibold">{version.label}</span>
-            <span className="text-subtext text-xs">
-              {version.key === playing
-                ? "Playing"
-                : version.isDraft
-                  ? "Draft"
-                  : "Shipped"}
+            {version.key === playing && (
+              <span className="text-accent text-xs font-semibold">Playing</span>
+            )}
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                version.isDraft
+                  ? "bg-accent/15 text-accent"
+                  : "bg-text/10 text-subtext"
+              }`}
+            >
+              {version.isDraft ? "Draft" : "Shipped"}
             </span>
           </button>
         </li>
