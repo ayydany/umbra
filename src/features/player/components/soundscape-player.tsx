@@ -1,8 +1,8 @@
-import { useId } from "react";
+import { useId, useRef } from "react";
 
 import { Button } from "@/components/button";
 import { SceneBackdrop } from "@/components/scene-backdrop";
-import { clearMix, defaultMix, saveMix, type Mix } from "@/lib/mix";
+import { clearMix, DEFAULT_MASTER_LEVEL, saveMix, type Mix } from "@/lib/mix";
 import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
@@ -22,9 +22,18 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
     player.setLevel(soundscape, soundId, level);
   }
 
-  function reset() {
-    clearMix(soundscape.slug);
-    for (const [id, level] of Object.entries(defaultMix(soundscape))) {
+  /**
+   * Puts every Bed and Event back. The Music has a reset of its own, so
+   * turning it off lasts.
+   */
+  function resetMix() {
+    const music = mix[MUSIC_ID];
+    if (music === undefined || music === soundscape.music?.level) {
+      clearMix(soundscape.slug);
+    } else {
+      saveMix(soundscape.slug, { [MUSIC_ID]: music });
+    }
+    for (const { id, level } of [...soundscape.beds, ...soundscape.events]) {
       player.setLevel(soundscape, id, level);
     }
   }
@@ -65,12 +74,14 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
           <Slider
             label="Volume"
             value={masterLevel}
+            resetTo={DEFAULT_MASTER_LEVEL}
             onChange={player.setMasterLevel}
           />
           {soundscape.music && (
             <Slider
               label="Music"
               value={mix[MUSIC_ID] ?? 0}
+              resetTo={soundscape.music.level}
               onChange={(level) => changeLevel(MUSIC_ID, level)}
             />
           )}
@@ -97,7 +108,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
         <div className="border-border border-t px-6 pt-4 pb-6">
           <div className="flex items-center justify-between gap-4">
             <h2 className="m-0 text-lg font-bold">Mix</h2>
-            <Button variant="secondary" onClick={reset}>
+            <Button variant="secondary" onClick={resetMix}>
               Reset
             </Button>
           </div>
@@ -153,24 +164,45 @@ function SliderGroup({
 function Slider({
   label,
   value,
+  resetTo,
   onChange,
 }: {
   label: string;
   value: number;
+  /** Adds a Reset to this value, shown while the slider is anywhere else. */
+  resetTo?: number;
   onChange: (value: number) => void;
 }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
   return (
     <div className="grid gap-1.5">
       <div className="flex justify-between text-sm">
         <label htmlFor={id} className="font-semibold">
           {label}
         </label>
-        <span className="text-subtext tabular-nums">
-          {Math.round(value * 100)}
+        <span className="flex gap-3">
+          {resetTo !== undefined && value !== resetTo && (
+            <button
+              type="button"
+              aria-label={`Reset ${label.toLowerCase()}`}
+              className="text-accent -mx-2 -my-1 cursor-pointer px-2 py-1 font-semibold hover:underline"
+              onClick={() => {
+                onChange(resetTo);
+                // This button is about to go: hand its focus to the slider.
+                input.current?.focus();
+              }}
+            >
+              Reset
+            </button>
+          )}
+          <span className="text-subtext tabular-nums">
+            {Math.round(value * 100)}
+          </span>
         </span>
       </div>
       <input
+        ref={input}
         id={id}
         type="range"
         min={0}
