@@ -108,7 +108,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
         <div className="border-border border-t px-6 pt-4 pb-6">
           <div className="flex items-center justify-between gap-4">
             <h2 className="m-0 text-lg font-bold">Mix</h2>
-            <Button variant="secondary" onClick={resetMix}>
+            <Button variant="secondary" size="small" onClick={resetMix}>
               Reset
             </Button>
           </div>
@@ -181,12 +181,13 @@ function Slider({
         <label htmlFor={id} className="font-semibold">
           {label}
         </label>
-        <span className="flex gap-3">
+        <span className="flex items-center gap-3">
           {resetTo !== undefined && value !== resetTo && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="small"
               aria-label={`Reset ${label.toLowerCase()}`}
-              className="text-accent -mx-2 -my-1 cursor-pointer px-2 py-1 font-semibold hover:underline"
+              className="-my-1"
               onClick={() => {
                 onChange(resetTo);
                 // This button is about to go: hand its focus to the slider.
@@ -194,7 +195,7 @@ function Slider({
               }}
             >
               Reset
-            </button>
+            </Button>
           )}
           <span className="text-subtext tabular-nums">
             {Math.round(value * 100)}
