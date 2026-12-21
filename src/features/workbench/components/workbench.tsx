@@ -96,6 +96,10 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
   const version =
     sound.versions.find((v) => v.key === params.get("version")) ??
     sound.versions[0]!;
+  /** Whether this is what was asked for, not a stand-in for a Draft now gone. */
+  const isSelected =
+    (params.get("sound") ?? sound.id) === sound.id &&
+    (params.get("version") ?? version.key) === version.key;
 
   /** Changes whenever the version would sound different. */
   const signatureOf = (v: Version) => {
@@ -124,13 +128,14 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
 
   // Replays the selected version when its file, data or Synth code changes.
   const onChanged = useEffectEvent(() => {
+    if (!isSelected) return;
     const last = heard.current;
     heard.current = { signature, code };
     if (!last || !auto || !audition.armed) return;
     if (last.signature === signature && last.code === code) return;
     play(version);
   });
-  useEffect(() => onChanged(), [signature, code]);
+  useEffect(() => onChanged(), [signature, code, isSelected]);
 
   function choose(s: Sound, v: Version) {
     select(soundscape.slug, s.id, v.key);
