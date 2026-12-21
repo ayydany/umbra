@@ -1,5 +1,7 @@
 import {
   isFile,
+  MUSIC_ID,
+  partEvents,
   type Bed,
   type Soundscape,
   type Variation,
@@ -10,7 +12,12 @@ import { startBedSynth, type Voice } from "./bed-synths";
 import { impulseResponse, seamless } from "./buffers";
 import { playEventSynth } from "./event-synths";
 import { dbToGain, levelToGain } from "./gain";
-import { EventSchedule, type Play, type Roll } from "./schedule";
+import {
+  EventSchedule,
+  type Play,
+  type Recurring,
+  type Roll,
+} from "./schedule";
 
 const LOOKAHEAD = 2;
 const TICK_MS = 250;
@@ -19,11 +26,13 @@ const BED_LOOP_FADE = 2;
 /** Seconds to fade a single sound in or out, so it never clicks. */
 const DECLICK = 0.08;
 
-/** One Soundscape playing: its Beds, its Event schedule and its room. */
+/** One Soundscape playing: its Beds, Events, Music and room. */
 export class Session {
   private readonly output: GainNode;
   private readonly bus: GainNode;
   private readonly channels = new Map<string, GainNode>();
+  /** The Events, and the Music's Parts, which share its one channel. */
+  private readonly events: readonly Recurring[];
   private readonly voices = new Set<Voice>();
   private schedule: EventSchedule | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
@@ -54,14 +63,34 @@ export class Session {
     wet.gain.value = soundscape.room.wet;
     this.bus.connect(reverb).connect(wet).connect(this.output);
 
-    for (const sound of [...soundscape.beds, ...soundscape.events]) {
-      const level = levels[sound.id] ?? sound.level;
-      this.levels[sound.id] = level;
-      const channel = ctx.createGain();
-      channel.gain.value = levelToGain(level);
-      channel.connect(this.bus);
-      this.channels.set(sound.id, channel);
+    const { beds, events, music } = soundscape;
+    const parts = partEvents(soundscape);
+    this.events = [
+      ...events,
+      ...parts.map((part, i) => ({
+        ...part,
+        part: i === 0 ? ("lead" as const) : ("other" as const),
+      })),
+    ];
+    for (const { id, level } of [...beds, ...events]) {
+      this.addChannel(id, levels[id] ?? level);
     }
+    if (music) {
+      const channel = this.addChannel(
+        MUSIC_ID,
+        levels[MUSIC_ID] ?? music.level,
+      );
+      for (const part of parts) this.channels.set(part.id, channel);
+    }
+  }
+
+  private addChannel(id: string, level: number): GainNode {
+    this.levels[id] = level;
+    const channel = this.ctx.createGain();
+    channel.gain.value = levelToGain(level);
+    channel.connect(this.bus);
+    this.channels.set(id, channel);
+    return channel;
   }
 
   start(at: number, fade: number) {
@@ -72,11 +101,13 @@ export class Session {
       if (bed.id !== this.manualId) this.playBed(bed, at);
     }
 
-    this.schedule = new EventSchedule(
-      this.soundscape.events,
-      at,
-      (id) => id !== this.manualId && (this.levels[id] ?? 0) > 0,
+    const partIds = new Set(
+      this.events.filter((event) => event.part).map((event) => event.id),
     );
+    this.schedule = new EventSchedule(this.events, at, (id) => {
+      const level = this.levels[partIds.has(id) ? MUSIC_ID : id] ?? 0;
+      return id !== this.manualId && level > 0;
+    });
     const tick = () => {
       for (const play of this.schedule!.due(this.ctx.currentTime + LOOKAHEAD)) {
         void this.playEvent(play);
@@ -139,15 +170,19 @@ export class Session {
   }
 
   private async playEvent(play: Play) {
-    const event = this.soundscape.events.find((e) => e.id === play.eventId)!;
+    const event = this.events.find((e) => e.id === play.eventId)!;
     const variation = event.variations[play.variation]!;
     let buffer: AudioBuffer | undefined;
     if (isFile(variation)) {
       buffer = await this.files.load(variation.file).catch(() => undefined);
-      // A file that arrives too late is skipped rather than played off-beat.
-      if (!buffer || this.stopped || play.time < this.ctx.currentTime) return;
+      if (!buffer || this.stopped) return;
+      // An Event's file that arrives too late is skipped rather than played
+      // off-beat. A Phrase comes in late instead, or the Music would open
+      // with a long silence.
+      if (play.time < this.ctx.currentTime && !event.part) return;
     }
-    this.playVariation(event.id, variation, play, play.time, buffer);
+    const time = Math.max(play.time, this.ctx.currentTime);
+    this.playVariation(event.id, variation, play, time, buffer);
   }
 
   /**

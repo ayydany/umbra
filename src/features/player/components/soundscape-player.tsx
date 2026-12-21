@@ -3,7 +3,7 @@ import { useId } from "react";
 import { Button } from "@/components/button";
 import { SceneBackdrop } from "@/components/scene-backdrop";
 import { clearMix, defaultMix, saveMix, type Mix } from "@/lib/mix";
-import type { Soundscape } from "@/types/soundscape";
+import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
 import { useMasterLevel, useMix } from "../use-stored";
@@ -61,12 +61,19 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <section className="border-border bg-card shadow-card rounded-2xl border px-5 py-4">
+        <section className="border-border bg-card shadow-card grid gap-4 rounded-2xl border px-5 py-4">
           <Slider
             label="Volume"
             value={masterLevel}
             onChange={player.setMasterLevel}
           />
+          {soundscape.music && (
+            <Slider
+              label="Music"
+              value={mix[MUSIC_ID] ?? 0}
+              onChange={(level) => changeLevel(MUSIC_ID, level)}
+            />
+          )}
         </section>
         <section className="border-border bg-card shadow-card rounded-2xl border px-5 py-4">
           <SleepTimer />

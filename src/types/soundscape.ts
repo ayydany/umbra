@@ -113,6 +113,24 @@ const eventSynth = z.discriminatedUnion("type", [
     tone: z.number().positive(),
     duration: z.number().positive(),
   }),
+  z.object({
+    type: z.literal("pad"),
+    /** Hz of each note held in the chord. */
+    frequencies: z.array(z.number().positive()).min(1),
+    /** Lowpass cutoff in Hz at the height of the swell. */
+    cutoff: z.number().positive(),
+    /** Seconds to swell in and die away. */
+    duration: z.number().positive(),
+  }),
+  z.object({
+    type: z.literal("pluck"),
+    /** Hz of each note, in the order they are plucked. */
+    frequencies: z.array(z.number().positive()).min(1),
+    /** Seconds between notes, give or take a player's timing. */
+    spacing: z.number().positive(),
+    /** Seconds for each string to ring out. */
+    decay: z.number().positive(),
+  }),
 ]);
 
 /** A path under `public/audio`, such as `dungeon/drip-1.webm`. */
@@ -133,9 +151,12 @@ const bed = z.object({
   gain: z.number().max(0).default(0),
 });
 
-const event = z.object({
-  ...slider,
-  variations: z.array(z.union([file, z.object({ synth: eventSynth })])).min(1),
+const variations = z
+  .array(z.union([file, z.object({ synth: eventSynth })]))
+  .min(1);
+
+/** When each play of an Event or a Part comes, and how it varies. */
+const recurrence = {
   /** Seconds between plays: each gap is picked at random from this range. */
   gap: range,
   /** dB: each play's loudness is picked at random from this range. */
@@ -144,7 +165,23 @@ const event = z.object({
   pitch: range.default([1, 1]),
   /** -1 is hard left, 1 hard right. */
   pan: range.default([0, 0]),
+};
+
+const event = z.object({ ...slider, variations, ...recurrence });
+
+/**
+ * One strand of the Music, such as its pads. Its Phrases recur like an
+ * Event's Variations. Parts share a key, so any of them can overlap.
+ */
+const part = z.object({
+  id: slider.id,
+  label: slider.label,
+  phrases: variations,
+  ...recurrence,
 });
+
+/** The id of the Music's slider in a Mix, and the start of each Part's id. */
+export const MUSIC_ID = "music";
 
 export const ACCENTS = ["mauve", "teal", "peach", "green"] as const;
 export const BACKDROPS = ["lava", "water"] as const;
@@ -166,13 +203,24 @@ export const soundscapeSchema = z
     }),
     beds: z.array(bed),
     events: z.array(event),
+    /** Quiet music under the Beds and Events, with one slider of its own. */
+    music: z
+      .object({ level: slider.level, parts: z.array(part).min(1) })
+      .optional(),
   })
   .refine(
     (s) => {
-      const ids = [...s.beds, ...s.events].map((sound) => sound.id);
+      const ids = [
+        MUSIC_ID,
+        ...[...s.beds, ...s.events].map((sound) => sound.id),
+        ...(s.music?.parts.map((p) => `${MUSIC_ID}-${p.id}`) ?? []),
+      ];
       return new Set(ids).size === ids.length;
     },
-    { message: "Bed and Event ids must be unique within a Soundscape" },
+    {
+      message:
+        "Bed, Event and Part ids must be unique within a Soundscape, and none may be `music`",
+    },
   );
 
 export type Soundscape = z.infer<typeof soundscapeSchema>;
@@ -181,6 +229,7 @@ export type Bed = Soundscape["beds"][number];
 /** An Event; named so it doesn't shadow the DOM's `Event`. */
 export type SoundEvent = Soundscape["events"][number];
 export type Variation = SoundEvent["variations"][number];
+export type Music = NonNullable<Soundscape["music"]>;
 export type BedSynth = z.infer<typeof bedSynth>;
 export type EventSynth = z.infer<typeof eventSynth>;
 export type Accent = (typeof ACCENTS)[number];
@@ -189,4 +238,18 @@ export type Backdrop = (typeof BACKDROPS)[number];
 /** A Bed's or Event's sound kind, for code that handles both. */
 export function isFile(sound: object): sound is { file: string } {
   return "file" in sound;
+}
+
+/**
+ * A Soundscape's Parts as Events, which is how they are scheduled and played.
+ * Each id is prefixed, such as `music-pads`, and each level is the Music's.
+ */
+export function partEvents({ music }: Pick<Soundscape, "music">): SoundEvent[] {
+  if (!music) return [];
+  return music.parts.map(({ id, phrases, ...part }) => ({
+    ...part,
+    id: `${MUSIC_ID}-${id}`,
+    level: music.level,
+    variations: phrases,
+  }));
 }

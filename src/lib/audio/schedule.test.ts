@@ -108,4 +108,29 @@ describe("EventSchedule", () => {
       new Set(["drip", "chant"]),
     );
   });
+
+  it("brings the Music's lead Part in soon after the start", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const lead = { ...event({ gap: [30, 60] }), part: "lead" as const };
+      const schedule = new EventSchedule([lead], 100, always, seeded(seed));
+      expect(schedule.due(200)[0]!.time).toBe(102);
+    }
+  });
+
+  it("never plays the same Phrase of a Part twice running", () => {
+    const part = { ...event(), part: "other" as const };
+    const schedule = new EventSchedule([part], 0, always, seeded(7));
+    const picked = schedule.due(3600).map((play) => play.variation);
+    expect(new Set(picked)).toEqual(new Set([0, 1, 2]));
+    for (let i = 1; i < picked.length; i++) {
+      expect(picked[i]).not.toBe(picked[i - 1]);
+    }
+  });
+
+  it("repeats a Part's only Phrase", () => {
+    const [only] = event().variations;
+    const part = { ...event({ variations: [only!] }), part: "lead" as const };
+    const schedule = new EventSchedule([part], 0, always, seeded(8));
+    expect(schedule.due(600).every((play) => play.variation === 0)).toBe(true);
+  });
 });
