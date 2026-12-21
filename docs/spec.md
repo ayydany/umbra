@@ -45,7 +45,7 @@ Mirror wayfinder:
 
 - Play/pause and master volume.
 - One slider per Bed and per Event, for loudness only. An Event at zero is silent; how often it happens never changes. About 4–8 sliders per Soundscape.
-- Music has one slider, next to the master volume and outside the 4–8. It is on by default, about 8 LU quieter than the Beds, and zero turns it off.
+- Music has one slider, next to the master volume and outside the 4–8. It is on by default, 8 to 10 LU quieter than the Beds, and zero turns it off.
 - **Mix**: slider positions are saved per Soundscape in localStorage, with "reset to default".
 - Sleep timer: fades out and stops after N minutes.
 - Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.

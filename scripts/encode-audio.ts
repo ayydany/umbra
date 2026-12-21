@@ -43,6 +43,9 @@ const EQ: Record<string, string> = {
   "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
   // Far off across the clearing: the highs fall away with distance.
   "the-wayfarers-glade/brook": "lowpass=f=2000:p=1,highshelf=f=1000:g=-4",
+  // A steady loop as recorded: the fades make it a Phrase that melts away.
+  "wizard-in-a-dungeon/pad-1":
+    "afade=t=in:d=4:curve=qsin,afade=t=out:st=10:d=6:curve=qsin",
   // Gusts swell in rather than arrive: the recordings start abruptly.
   "the-wayfarers-glade/gust-1": "afade=t=in:d=3:curve=qsin",
   "the-wayfarers-glade/gust-2": "afade=t=in:d=3:curve=qsin",

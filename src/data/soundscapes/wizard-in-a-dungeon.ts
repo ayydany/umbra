@@ -7,42 +7,17 @@ export const wizardInADungeon: SoundscapeInput = {
     "A vaulted stone chamber far below the keep. A torch gutters, water finds its way down the walls, and somewhere deeper the old wards hum.",
   accent: "mauve",
   room: { decay: 4.5, wet: 0.4 },
-  // A minor, over the A and E that the old wards already hum.
+  // A minor, over the A and E that the old wards already hum. No tunes or
+  // instruments: nobody down here is playing for company.
   music: {
     level: 0.5,
     parts: [
       {
         id: "pads",
         label: "Pads",
-        phrases: [
-          [110, 164.8, 261.6],
-          [110, 174.6, 261.6, 329.6],
-          [110, 146.8, 220, 349.2],
-          [123.5, 164.8, 246.9, 392],
-          [110, 164.8, 246.9, 261.6],
-        ].map((frequencies) => ({
-          synth: { type: "pad", frequencies, cutoff: 1100, duration: 22 },
-        })),
-        // Shorter than a Phrase lasts, so each melts into the next.
-        gap: [14, 20],
+        phrases: [{ file: "wizard-in-a-dungeon/pad-1.webm" }],
+        gap: [16, 34],
         gain: [-16, -12],
-      },
-      {
-        id: "lute",
-        label: "Lute",
-        phrases: [
-          [440, 523.3, 659.3],
-          [659.3, 587.3, 493.9, 440],
-          [523.3, 493.9, 392],
-          [220, 329.6, 493.9],
-          [329.6, 392, 440, 329.6],
-          [587.3, 440],
-        ].map((frequencies) => ({
-          synth: { type: "pluck", frequencies, spacing: 1.1, decay: 4 },
-        })),
-        gap: [18, 44],
-        gain: [-18, -12],
-        pan: [-0.4, 0.4],
       },
     ],
   },
