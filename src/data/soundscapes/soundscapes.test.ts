@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { isFile } from "../../types/soundscape";
+import { isFile, partEvents } from "../../types/soundscape";
 
 import { credits } from "../credits";
 import { soundscapes } from "./index";
@@ -16,6 +16,7 @@ describe.each(soundscapes.map((s) => [s.title, s] as const))(
     const sounds = [
       ...soundscape.beds.map((bed) => bed.sound),
       ...soundscape.events.flatMap((event) => event.variations),
+      ...partEvents(soundscape).flatMap((part) => part.variations),
     ];
     const files = sounds.filter(isFile).map((sound) => sound.file);
 
