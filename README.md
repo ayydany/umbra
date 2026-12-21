@@ -18,6 +18,7 @@ There's no backend, no account and no third-party requests. The pages are pre-bu
 
 - **Soundscapes** are made of **Beds**, which play continuously, and **Events**, which recur at random moments with a different loudness, pitch and stereo position each time.
 - Most sounds are synthesized live with Web Audio (drips, creaks, thunder, chanting, lapping water and more), so nothing repeats exactly. Recorded files can be mixed in too.
+- A Soundscape can have quiet **Music**, built from short Phrases that overlap differently every time. It has its own slider.
 - One slider per Bed and Event. Your **Mix** is saved in the browser, with a reset.
 - Master volume, a sleep timer that fades out, and lock-screen and media-key controls.
 - Light and dark themes (Catppuccin Latte and Mocha) follow your device. Each Soundscape's card has a moving backdrop: a lava lamp, or rolling water.

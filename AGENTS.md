@@ -35,10 +35,14 @@ curl -sS -G https://freesound.org/apiv2/search/ \
 - Bring back a few different candidates per sound, each as its own version, rather than the first match.
 - Note each version's title, author, URL and licence in `sources.md` in the same folder, so it can be credited if it ships.
 
+### Music
+
+Every Phrase must fit the Music's key, because Parts overlap at random. Check a recording's notes before offering it, and match any drone in the Soundscape. Keep Phrases under 30 s, or they are encoded as Beds.
+
 ### Each round
 
 1. **Save every recorded or composed attempt as a Draft**, at `audio-src/_drafts/<soundscape>/<sound-id>/v1.wav` (or `.ogg`, `.flac`, `.mp3`). Never put an attempt straight into `public/audio`.
-   - The sound id is the Bed's or Event's `id`. An id the Soundscape doesn't have yet is listed as a new sound.
+   - The sound id is the Bed's or Event's `id`, or `music-<part-id>` for a Part of the Music. An id the Soundscape doesn't have yet is listed as a new sound.
    - Give each attempt the next number (`v2`, `v3`) instead of overwriting the last, so they can be compared.
    - Don't trim or normalize a Draft: the dev server does both, as `prepare-audio` would. EQ or an offset for one Draft goes in `scripts/encode-audio.ts`, keyed `<soundscape>/<sound-id>/<version>`.
 2. **Give the user a link to it**, with a line on what changed since the last version: `http://localhost:5173/workbench?soundscape=<soundscape>&sound=<sound-id>&version=draft-v2`. If the page is already open, the Draft plays by itself.
@@ -54,7 +58,7 @@ Only when the user picks one ("ship v2"):
 2. Run `pnpm prepare-audio <soundscape>`, which also checks the 5 MB budget.
 3. Credit it in `src/data/credits.json` from its `sources.md`, once per source recording.
 4. Name the file in the Soundscape's data.
-5. Ask before deleting the leftover Drafts. `audio-src/` is git-ignored, so they can't be recovered.
+5. Move its Draft, and the versions it beat, to `audio-src/_shelved/<soundscape>/<sound-id>/` with their `sources.md`, so the Workbench lists only what is still open. Ask before deleting any: `audio-src/` is git-ignored, so they can't be recovered.
 
 A sound mixed from several recordings gets a script in `scripts/compose/`, with its layers in `audio-src/_layers/`, so it can be rebuilt.
 

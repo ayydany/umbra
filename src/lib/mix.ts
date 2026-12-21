@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { Soundscape } from "@/types/soundscape";
+import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
-/** A Mix: the listener's level, 0..1, for each Bed and Event by id. */
+/** A Mix: the listener's level, 0..1, for each Bed, Event and the Music. */
 export type Mix = Record<string, number>;
 
 const stored = z.record(z.string(), z.number().min(0).max(1));
@@ -13,9 +13,11 @@ export const DEFAULT_MASTER_LEVEL = 0.8;
 
 /** The Soundscape's own levels. */
 export function defaultMix(soundscape: Soundscape): Mix {
-  return Object.fromEntries(
-    [...soundscape.beds, ...soundscape.events].map((s) => [s.id, s.level]),
-  );
+  const { beds, events, music } = soundscape;
+  return {
+    ...Object.fromEntries([...beds, ...events].map((s) => [s.id, s.level])),
+    ...(music && { [MUSIC_ID]: music.level }),
+  };
 }
 
 /**

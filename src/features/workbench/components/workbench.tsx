@@ -96,6 +96,10 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
   const version =
     sound.versions.find((v) => v.key === params.get("version")) ??
     sound.versions[0]!;
+  /** Whether this is what was asked for, not a stand-in for a Draft now gone. */
+  const isSelected =
+    (params.get("sound") ?? sound.id) === sound.id &&
+    (params.get("version") ?? version.key) === version.key;
 
   /** Changes whenever the version would sound different. */
   const signatureOf = (v: Version) => {
@@ -118,19 +122,20 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
       roll:
         playable.kind === "event"
           ? rollWith(playable.event, options.pins ?? pins)
-          : { gain: playable.bed.gain, pitch: 1, pan: 0 },
+          : { gain: 0, pitch: 1, pan: 0 },
     });
   }
 
   // Replays the selected version when its file, data or Synth code changes.
   const onChanged = useEffectEvent(() => {
+    if (!isSelected) return;
     const last = heard.current;
     heard.current = { signature, code };
     if (!last || !auto || !audition.armed) return;
     if (last.signature === signature && last.code === code) return;
     play(version);
   });
-  useEffect(() => onChanged(), [signature, code]);
+  useEffect(() => onChanged(), [signature, code, isSelected]);
 
   function choose(s: Sound, v: Version) {
     select(soundscape.slug, s.id, v.key);
@@ -239,9 +244,11 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h2 className="m-0 text-xl font-bold">{sound.label}</h2>
-              <p className="text-subtext mt-1 mb-0 text-xs break-all">
-                Drafts: audio-src/_drafts/{soundscape.slug}/{sound.id}/
-              </p>
+              {version.playable.kind !== "music" && (
+                <p className="text-subtext mt-1 mb-0 text-xs break-all">
+                  Drafts: audio-src/_drafts/{soundscape.slug}/{sound.id}/
+                </p>
+              )}
             </div>
             <div className="flex gap-2">
               <Button
@@ -281,7 +288,7 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
             }}
           />
 
-          {sound.kind === "event" && (
+          {version.playable.kind === "event" && (
             <div className="grid gap-3">
               {(Object.keys(PIN_LABELS) as (keyof Pins)[]).map((name) => (
                 <Choice

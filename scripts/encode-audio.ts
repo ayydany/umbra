@@ -31,18 +31,28 @@ const BED_LOUDNESS = "loudnorm=I=-18:TP=-1.5:LRA=11";
 /** Event Synths are calibrated to peak here (see `event-synths.ts`). */
 const EVENT_PEAK_DB = -3;
 /**
+ * Removes deep rumble. Loudness normalization barely counts it, so a
+ * recording full of it comes out far too loud. Normalizing after the cut
+ * makes what is left louder instead, so lower the Bed's `gain` to match.
+ */
+const RUMBLE_CUT = "highpass=f=90:p=2,highpass=f=90:p=2";
+/**
  * Tone shaping for particular files, applied after trimming and before
  * normalizing. Keyed `<soundscape>/<name>` without the extension, or
  * `<soundscape>/<sound-id>/<version>` for a Draft. Kept here rather than
  * baked into the download so it stays reproducible and easy to retune.
  */
 const EQ: Record<string, string> = {
+  "wizard-in-a-dungeon/dungeon-air": RUMBLE_CUT,
   // Softens the gurgle right by the hull, keeping the surface sound.
   "lovecraftian-dredge/water": "highshelf=f=2500:g=-6",
-  // Takes the edge off the crackle so the torch sits back in the room.
-  "wizard-in-a-dungeon/torch": "lowpass=f=3000,highshelf=f=1500:g=-6",
+  // Also takes the edge off the crackle so the torch sits back in the room.
+  "wizard-in-a-dungeon/torch": `${RUMBLE_CUT},lowpass=f=3000,highshelf=f=1500:g=-6`,
   // Far off across the clearing: the highs fall away with distance.
   "the-wayfarers-glade/brook": "lowpass=f=2000:p=1,highshelf=f=1000:g=-4",
+  // A steady loop as recorded: the fades make it a Phrase that melts away.
+  "wizard-in-a-dungeon/pad-1":
+    "afade=t=in:d=4:curve=qsin,afade=t=out:st=10:d=6:curve=qsin",
   // Gusts swell in rather than arrive: the recordings start abruptly.
   "the-wayfarers-glade/gust-1": "afade=t=in:d=3:curve=qsin",
   "the-wayfarers-glade/gust-2": "afade=t=in:d=3:curve=qsin",

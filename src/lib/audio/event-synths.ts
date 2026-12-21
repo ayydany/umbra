@@ -18,6 +18,8 @@ const CALIBRATION: Record<EventSynth["type"], number> = {
   rustle: 1.3,
   chain: 2,
   splash: 1.3,
+  pad: 1,
+  pluck: 1,
 };
 
 /**
@@ -57,6 +59,10 @@ export function playEventSynth(
       return chain(ctx, out, t, synth.count, pitch);
     case "splash":
       return splash(ctx, out, t, synth.tone * pitch, synth.duration);
+    case "pad":
+      return pad(ctx, out, t, synth, pitch);
+    case "pluck":
+      return pluck(ctx, out, t, synth, pitch);
   }
 }
 
@@ -414,4 +420,74 @@ function splash(
     end = Math.max(end, at + 0.12);
   }
   return end;
+}
+
+/**
+ * A chord that swells in and dies away. Each note is a detuned pair spread
+ * across the stereo field, entering a little apart from the others, and the
+ * whole brightens and darkens with the swell.
+ */
+function pad(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  t: number,
+  synth: Extract<EventSynth, { type: "pad" }>,
+  pitch: number,
+) {
+  const { frequencies, duration } = synth;
+  const end = t + duration;
+  const cutoff = synth.cutoff * pitch;
+  const filter = new BiquadFilterNode(ctx, { type: "lowpass", Q: 0.4 });
+  filter.frequency.setValueAtTime(cutoff * 0.35, t);
+  filter.frequency.linearRampToValueAtTime(cutoff, t + duration * 0.45);
+  filter.frequency.linearRampToValueAtTime(cutoff * 0.3, end);
+  filter.connect(out);
+
+  frequencies.forEach((note, i) => {
+    const start = t + (i ? rand(0, duration * 0.1) : 0);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, start);
+    // Higher notes sit further back, as in a small choir.
+    const peak = 0.5 / Math.sqrt(frequencies.length) / (1 + i * 0.25);
+    gain.gain.linearRampToValueAtTime(peak, t + duration * rand(0.35, 0.5));
+    gain.gain.linearRampToValueAtTime(peak * 0.6, t + duration * 0.7);
+    gain.gain.linearRampToValueAtTime(0, end);
+    gain.connect(filter);
+    for (const side of [-1, 1]) {
+      const osc = tone(ctx, "triangle", note * pitch, start, end - start);
+      osc.detune.value = side * rand(3, 6);
+      const pan = new StereoPannerNode(ctx, { pan: side * rand(0.2, 0.7) });
+      osc.connect(pan).connect(gain);
+    }
+  });
+  return end;
+}
+
+/** Notes plucked one after another on soft strings, each left to ring. */
+function pluck(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  t: number,
+  synth: Extract<EventSynth, { type: "pluck" }>,
+  pitch: number,
+) {
+  const { frequencies, spacing, decay } = synth;
+  let at = t;
+  frequencies.forEach((note, i) => {
+    if (i) at += spacing * rand(0.85, 1.2);
+    const f = note * pitch;
+    const touch = rand(0.65, 1);
+    // A string's partials: the higher ones quieter, and gone sooner.
+    [1, 2, 3, 4, 5].forEach((partial) => {
+      const length = decay / partial;
+      // A stiff string's partials run slightly sharp.
+      const sharp = Math.sqrt(1 + 0.0004 * partial * partial);
+      tone(ctx, "sine", f * partial * sharp, at, length + 0.1)
+        .connect(
+          envelope(ctx, at, 0.006, (0.5 * touch) / partial ** 1.6, length),
+        )
+        .connect(out);
+    });
+  });
+  return at + decay + 0.1;
 }

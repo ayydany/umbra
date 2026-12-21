@@ -1,14 +1,22 @@
 import type { Draft } from "@/types/draft";
 import {
   isFile,
+  MUSIC_ID,
+  partEvents,
   type Bed,
+  type Music,
   type SoundEvent,
   type Soundscape,
 } from "@/types/soundscape";
 
-/** A Bed, or an Event with exactly one Variation: what gets auditioned. */
+/**
+ * What gets auditioned: a Bed, an Event with exactly one Variation (or a Part
+ * with one Phrase), or the Music with every Part playing.
+ */
 export type Playable =
-  { kind: "bed"; bed: Bed } | { kind: "event"; event: SoundEvent };
+  | { kind: "bed"; bed: Bed }
+  | { kind: "event"; event: SoundEvent }
+  | { kind: "music"; music: Music };
 
 /** One way a Bed or Event can sound: what ships today, or a Draft. */
 export type Version = {
@@ -22,6 +30,7 @@ export type Version = {
 export type Sound = {
   id: string;
   label: string;
+  /** The group it is listed in; a Part is listed under the Music. */
   kind: Playable["kind"];
   /** Not in the Soundscape yet: only its Drafts exist. */
   isNew: boolean;
@@ -41,7 +50,10 @@ const NEW_EVENT: Omit<SoundEvent, "id" | "label" | "variations"> = {
 
 export const draftKey = (version: string) => `draft-${version}`;
 
-/** Every Bed and Event of a Soundscape, then new sounds with only Drafts. */
+/**
+ * Every Bed and Event of a Soundscape and its Music, whole and by Part, then
+ * new sounds with only Drafts.
+ */
 export function catalog(
   soundscape: Soundscape,
   allDrafts: readonly Draft[],
@@ -54,7 +66,17 @@ export function catalog(
     eventSound(event, draftsOf(event.id)),
   );
 
-  const known = new Set([...beds, ...events].map((sound) => sound.id));
+  const parts = partEvents(soundscape).map((part): Sound => ({
+    ...eventSound(part, draftsOf(part.id)),
+    kind: "music",
+  }));
+  const music = soundscape.music
+    ? [wholeMusic(soundscape.music), ...parts]
+    : [];
+
+  const known = new Set(
+    [...beds, ...events, ...music].map((sound) => sound.id),
+  );
   const newIds = new Set(
     drafts.map((d) => d.sound).filter((s) => !known.has(s)),
   );
@@ -69,7 +91,24 @@ export function catalog(
       versions: sound.versions.filter((version) => version.isDraft),
     };
   });
-  return [...beds, ...events, ...added];
+  return [...beds, ...events, ...music, ...added];
+}
+
+function wholeMusic(music: Music): Sound {
+  return {
+    id: MUSIC_ID,
+    label: "All Parts together",
+    kind: "music",
+    isNew: false,
+    versions: [
+      {
+        key: "shipped-1",
+        label: music.parts.map((part) => part.label).join(" + "),
+        isDraft: false,
+        playable: { kind: "music", music },
+      },
+    ],
+  };
 }
 
 function bedSound(bed: Bed, drafts: readonly Draft[]): Sound {
@@ -140,8 +179,9 @@ function describe(
   return [`${type} Synth`, ...values].join(" · ");
 }
 
-/** The file a version plays, if it isn't a Synth. */
+/** The one file a version plays, if it isn't a Synth or the whole Music. */
 export function fileOf(playable: Playable): string | undefined {
+  if (playable.kind === "music") return undefined;
   const sound =
     playable.kind === "bed"
       ? playable.bed.sound

@@ -85,4 +85,17 @@ describe("Mix", () => {
     saveMasterLevel(0.35);
     expect(loadMasterLevel()).toBe(0.35);
   });
+
+  it("has a level for the Music, if there is any", () => {
+    const [drip] = soundscape.events;
+    const music = {
+      level: 0.3,
+      parts: [{ ...drip!, phrases: drip!.variations }],
+    };
+    expect(defaultMix({ ...soundscape, music })).toEqual({
+      air: 0.6,
+      drip: 0.4,
+      music: 0.3,
+    });
+  });
 });
