@@ -86,3 +86,56 @@ describe("stage", () => {
     ]);
   });
 });
+
+describe("Music", () => {
+  const part = {
+    phrases: [{ synth: { type: "drip" as const, frequency: 800 } }],
+    gap: [4, 8] as [number, number],
+    gain: [-12, -6] as [number, number],
+    pitch: [1, 1] as [number, number],
+    pan: [0, 0] as [number, number],
+  };
+  const musical = {
+    ...dredge,
+    music: {
+      level: 0.4,
+      parts: [
+        { ...part, id: "pads", label: "Pads" },
+        { ...part, id: "lute", label: "Lute" },
+      ],
+    },
+  };
+  const sounds = catalog(musical, [draft("music-pads", "v1")]).filter(
+    (sound) => sound.kind === "music",
+  );
+
+  it("is listed whole, then by Part with its Drafts", () => {
+    expect(sounds.map((s) => [s.id, s.versions.length])).toEqual([
+      ["music", 1],
+      ["music-pads", 2],
+      ["music-lute", 1],
+    ]);
+  });
+
+  it("plays whole without the rest unless the full Soundscape is asked for", () => {
+    const { playable } = sounds[0]!.versions[0]!;
+    const alone = stage(musical, playable, "room");
+    expect([alone.beds, alone.events]).toEqual([[], []]);
+    expect(alone.music).toEqual(musical.music);
+    expect(stage(musical, playable, "full")).toEqual(musical);
+  });
+
+  it("takes a Part being auditioned out of the Music around it", () => {
+    const { playable } = sounds[1]!.versions[1]!;
+    const { events, music } = stage(musical, playable, "full");
+    expect(music?.parts.map((p) => p.id)).toEqual(["lute"]);
+    expect(events.at(-1)).toMatchObject({ id: "music-pads", level: 0.4 });
+    expect(stage(musical, playable, "room").music).toBeUndefined();
+  });
+
+  it("stays out of the way when another sound is heard on its own", () => {
+    const { playable } = catalog(musical, [])[0]!.versions[0]!;
+    expect(stage(musical, playable, "room").music).toBeUndefined();
+    expect(stage(musical, playable, "full").music).toEqual(musical.music);
+  });
+});

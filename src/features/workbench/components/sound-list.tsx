@@ -3,9 +3,10 @@ import type { Sound } from "../catalog";
 const GROUPS = [
   { kind: "bed", title: "Beds" },
   { kind: "event", title: "Events" },
+  { kind: "music", title: "Music" },
 ] as const;
 
-/** A Soundscape's Beds and Events, with how many Drafts each has. */
+/** A Soundscape's Beds, Events and Music, with how many Drafts each has. */
 export function SoundList({
   sounds,
   selected,
@@ -20,7 +21,9 @@ export function SoundList({
       aria-label="Sounds"
       className="border-border bg-card shadow-card grid gap-4 rounded-2xl border p-4"
     >
-      {GROUPS.map(({ kind, title }) => (
+      {GROUPS.filter(({ kind }) =>
+        sounds.some((sound) => sound.kind === kind),
+      ).map(({ kind, title }) => (
         <div key={kind}>
           <h2 className="text-subtext m-0 mb-2 px-3 text-xs font-semibold tracking-widest uppercase">
             {title}

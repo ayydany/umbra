@@ -118,7 +118,7 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
       roll:
         playable.kind === "event"
           ? rollWith(playable.event, options.pins ?? pins)
-          : { gain: playable.bed.gain, pitch: 1, pan: 0 },
+          : { gain: 0, pitch: 1, pan: 0 },
     });
   }
 
@@ -239,9 +239,11 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h2 className="m-0 text-xl font-bold">{sound.label}</h2>
-              <p className="text-subtext mt-1 mb-0 text-xs break-all">
-                Drafts: audio-src/_drafts/{soundscape.slug}/{sound.id}/
-              </p>
+              {version.playable.kind !== "music" && (
+                <p className="text-subtext mt-1 mb-0 text-xs break-all">
+                  Drafts: audio-src/_drafts/{soundscape.slug}/{sound.id}/
+                </p>
+              )}
             </div>
             <div className="flex gap-2">
               <Button
@@ -281,7 +283,7 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
             }}
           />
 
-          {sound.kind === "event" && (
+          {version.playable.kind === "event" && (
             <div className="grid gap-3">
               {(Object.keys(PIN_LABELS) as (keyof Pins)[]).map((name) => (
                 <Choice

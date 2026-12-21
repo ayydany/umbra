@@ -4,7 +4,7 @@ import { levelToGain } from "@/lib/audio/gain";
 import { createOutput } from "@/lib/audio/output";
 import type { Roll } from "@/lib/audio/schedule";
 import { Session } from "@/lib/audio/session";
-import type { Soundscape } from "@/types/soundscape";
+import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
 import { fileOf, type Playable } from "./catalog";
 
@@ -29,17 +29,43 @@ export function stage(
   playable: Playable,
   setting: Setting,
 ): Soundscape {
-  const { id } = playable.kind === "bed" ? playable.bed : playable.event;
+  const { id } = identify(playable);
   const others = <T extends { id: string }>(sounds: readonly T[]) =>
     setting === "full" ? sounds.filter((sound) => sound.id !== id) : [];
   const beds = others(soundscape.beds);
   const events = others(soundscape.events);
+  // A Part being auditioned is played by hand, as an Event, so it leaves the
+  // Music it belongs to.
+  const parts =
+    setting === "full"
+      ? (soundscape.music?.parts.filter(
+          (part) => `${MUSIC_ID}-${part.id}` !== id,
+        ) ?? [])
+      : [];
+  const music =
+    playable.kind === "music"
+      ? playable.music
+      : soundscape.music && parts.length > 0
+        ? { ...soundscape.music, parts }
+        : undefined;
   return {
     ...soundscape,
     room: setting === "dry" ? { ...soundscape.room, wet: 0 } : soundscape.room,
     beds: playable.kind === "bed" ? [...beds, playable.bed] : beds,
     events: playable.kind === "event" ? [...events, playable.event] : events,
+    music,
   };
+}
+
+function identify(playable: Playable): { id: string; level: number } {
+  switch (playable.kind) {
+    case "bed":
+      return playable.bed;
+    case "event":
+      return playable.event;
+    case "music":
+      return { id: MUSIC_ID, level: playable.music.level };
+  }
 }
 
 /**
@@ -67,7 +93,7 @@ export class Auditioner {
 
   /**
    * Plays `playable` now, cutting short whatever it replaces. Resolves once
-   * it starts, with the seconds it lasts (Infinity for a Bed), or undefined
+   * it starts, with the seconds it lasts (Infinity if it goes on), or undefined
    * if another request overtook it.
    */
   async play(
@@ -86,7 +112,11 @@ export class Auditioner {
 
     const now = this.ctx.currentTime;
     this.voice?.stop(now + CUT);
+    this.voice = undefined;
+    // The Music plays itself, so hearing it again means starting it again.
+    if (playable.kind === "music") this.endSession();
     const session = this.surround(soundscape, playable, setting);
+    if (playable.kind === "music") return Infinity;
     if (playable.kind === "bed") {
       this.voice = session.playBed(playable.bed);
       return Infinity;
@@ -107,6 +137,10 @@ export class Auditioner {
   stop() {
     this.request++;
     this.voice = undefined;
+    this.endSession();
+  }
+
+  private endSession() {
     this.session?.session.stop(this.ctx.currentTime, FADE);
     this.session = undefined;
   }
@@ -122,8 +156,7 @@ export class Auditioner {
     playable: Playable,
     setting: Setting,
   ): Session {
-    const { id, level } =
-      playable.kind === "bed" ? playable.bed : playable.event;
+    const { id, level } = identify(playable);
     const staged = stage(soundscape, playable, setting);
     const key = JSON.stringify([
       id,
@@ -131,6 +164,7 @@ export class Auditioner {
       staged.slug,
       staged.room,
       [...staged.beds, ...staged.events].filter((sound) => sound.id !== id),
+      staged.music,
     ]);
     if (this.session?.key === key) return this.session.session;
 
