@@ -43,10 +43,11 @@ src/
 ├── components/     shared UI (header, footer, button, scene backdrop)
 ├── data/           the Soundscapes and audio credits, as data
 ├── features/player the player: state, Mix storage, controls
+├── features/workbench auditioning sounds in development
 ├── lib/audio/      the Web Audio engine, Synths and Event scheduler
 ├── lib/mix.ts      saving and loading a Mix
 └── types/          the Soundscape schema (zod)
-scripts/            prepare-audio
+scripts/            prepare-audio, the Workbench's dev server plugin
 docs/               spec
 ```
 
@@ -55,6 +56,15 @@ docs/               spec
 1. Add a data file in `src/data/soundscapes/` and list it in `index.ts`.
 2. Give it 4–8 Beds and Events in total. Each makes its sound from a Synth or from audio files. The Synths are listed in `src/types/soundscape.ts`.
 3. `pnpm test` checks the data, that each audio file exists, and that each one is credited.
+
+## Work on a sound
+
+`pnpm dev`, then follow the Workbench link in the header (it only shows in development). It plays any Bed, Event or Synth on demand: dry, in its room, or in the full Soundscape.
+
+1. Save a Draft as `audio-src/_drafts/<soundscape>/<sound-id>/v1.wav` (then `v2.wav`, and so on). It gets the same treatment as `prepare-audio` and plays by itself, once you have clicked something on the page.
+2. Compare versions with the number keys. Space replays and Esc stops.
+3. Edit a Synth's settings, its code or a file's EQ, and the selected sound replays.
+4. To ship a Draft, move it to `audio-src/<soundscape>/` under its final name, along with any EQ set for it in `scripts/encode-audio.ts`, and follow the steps below.
 
 ## Add recordings
 

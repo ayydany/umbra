@@ -3,17 +3,21 @@ import type { Range, SoundEvent } from "@/types/soundscape";
 /** A source of uniform randomness in [0, 1), swappable in tests. */
 export type Random = () => number;
 
-/** One play of an Event, decided ahead of time. */
-export type Play = {
-  eventId: string;
-  /** Audio-clock seconds at which it starts. */
-  time: number;
-  variation: number;
+/** How one play of an Event sounds. */
+export type Roll = {
   /** dB. */
   gain: number;
   /** Playback-rate multiplier. */
   pitch: number;
   pan: number;
+};
+
+/** One play of an Event, decided ahead of time. */
+export type Play = Roll & {
+  eventId: string;
+  /** Audio-clock seconds at which it starts. */
+  time: number;
+  variation: number;
 };
 
 export function between([min, max]: Range, random: Random): number {

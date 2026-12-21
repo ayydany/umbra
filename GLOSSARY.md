@@ -24,6 +24,14 @@ _Avoid_: Alt, take
 A built-in sound maker, such as a drone, filtered noise or rumble, that a **Bed** or **Event** can play instead of recorded audio.
 _Avoid_: Generator, oscillator, procedural sound
 
+**Draft**:
+A version of a **Bed** or **Event** still being worked on, kept out of the repo until it ships.
+_Avoid_: WIP, candidate, take
+
+**Workbench**:
+The development-only page where any **Bed**, **Event** or **Draft** can be heard on demand.
+_Avoid_: Playground, sandbox, preview
+
 ## Listening
 
 **Mix**:

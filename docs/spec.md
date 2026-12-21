@@ -71,11 +71,25 @@ Mirror wayfinder:
 
 - Sources: Freesound and similar. CC0 preferred; CC-BY allowed with attribution.
 - `credits.json` holds each file's source URL, author and licence, and drives `/credits`.
-- `scripts/prepare-audio` uses ffmpeg to bring raw downloads to a consistent loudness, trim them, encode them, and check the budget.
+- `scripts/prepare-audio` (through `scripts/encode-audio`) uses ffmpeg to bring raw downloads to a consistent loudness, trim them, encode them, and check the budget.
 - Budget: ≤ 5 MB per Soundscape. Final files are committed to the repo; raw originals are not.
 - Format: stereo Opus in WebM at 96 kb/s. Safari decodes it consistently from 17.4; some versions refuse more than two channels, so files are always stereo.
 - v1 shipped with every sound synthesized. Recordings are now being added per Soundscape, starting with Wizard in a Dungeon.
 - `prepare-audio` treats files under 30 s as Event Variations and peak-normalizes them to -3 dBFS, like the event Synths. Longer files are Beds: loudness-normalized and cut to 90 s. The engine crossfades a recorded Bed's loop seam over 2 s when it loads it.
+
+## Workbench
+
+`/workbench` is where sounds are judged by ear while they are made. It exists only under `pnpm dev`: the route and its header link are left out of builds, and the dev server supplies its files.
+
+- **Drafts** live in `audio-src/_drafts/<soundscape>/<sound-id>/<version>.wav` (git-ignored). A sound id the Soundscape doesn't have yet is listed as new, with default settings.
+- The dev server encodes a Draft exactly as `prepare-audio` would, so it sounds as it would once shipped. EQ and offsets for one Draft go in `scripts/encode-audio.ts`, keyed `<soundscape>/<sound-id>/<version>`.
+- Any version plays on demand: dry, in its Soundscape's room, or with the full Soundscape around it. There the sound's own random plays are silenced, and what surrounds it keeps running while versions are swapped.
+- An Event's loudness, pitch and pan can each be random, as on the site, or held low, middle or high. They start held at the middle, so comparisons are fair.
+- **Auto-replay:** the page selects and plays a Draft when it is saved, and replays the selected sound when its file, EQ, data or Synth code changes. Browsers need one click on the page first.
+- The selection is in the URL, so a link opens on a sound: `/workbench?soundscape=lovecraftian-dredge&sound=it-rises&version=draft-v2`.
+- The page never edits the repo. Shipping a Draft means moving it to `audio-src/<soundscape>/`, running `prepare-audio`, and adding its credit and data.
+
+Not included yet: live controls for Synth settings, waveforms, and mixing a composed sound's layers.
 
 ## Testing
 
@@ -84,6 +98,7 @@ Vitest:
 - Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
 - Every Soundscape's data file is valid, and every audio file it names exists.
 - Saving and loading the Mix.
+- The Workbench's versions, staging and rolls, and that production has no Workbench route.
 
 Real audio output gets checked by ear. No browser tests that drive the page in v1.
 
