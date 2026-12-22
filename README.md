@@ -81,3 +81,7 @@ docs/               spec
 - The deploy uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, stored as secrets in the `production` environment, which only `main` can use.
 
 To deploy by hand from your machine (Wrangler logged in): `pnpm run deploy`.
+
+## License
+
+The code is under the [MIT License](LICENSE). The recordings in `public/audio/` come from Freesound and keep their own licenses (CC0 or CC-BY), listed with their authors in [`src/data/credits.json`](src/data/credits.json).
