@@ -25,7 +25,7 @@ There's no backend, no account and no third-party requests. The pages are pre-bu
 
 ## Requirements
 
-- Node 22+ and pnpm 12
+- Node 22.18+ and pnpm 12
 - ffmpeg, only for preparing recorded audio
 
 ## Develop

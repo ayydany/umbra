@@ -21,7 +21,7 @@ import {
   type DraftsChanged,
 } from "../src/types/draft.ts";
 
-type Encoder = typeof import("./encode-audio");
+type Encoder = typeof import("./encode-audio.ts");
 
 const DRAFTS = "audio-src/_drafts";
 const PREPARED = "public/audio";
