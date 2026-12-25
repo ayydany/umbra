@@ -19,7 +19,7 @@ The user judges by ear in the Workbench, a page that exists only under `pnpm dev
 
 ### Finding sounds on Freesound
 
-Fetch real recordings from [Freesound](https://freesound.org) during the Séance instead of asking the user to go and look. The key is in `.env` (git-ignored; never print or commit it). From the repo root:
+Fetch real recordings from [Freesound](https://freesound.org) during the Séance instead of asking the user to go and look. The key is in `.env` (git-ignored; never print or commit it). In a cloud session there is no `.env`: the network proxy adds the key to requests to `freesound.org`, so run the same command and ignore the "No such file" message. From the repo root:
 
 ```sh
 (set -a; . ./.env; set +a
