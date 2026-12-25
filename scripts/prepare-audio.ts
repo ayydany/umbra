@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 
-import { encode, isRecording } from "./encode-audio";
+import { encode, isRecording } from "./encode-audio.ts";
 
 const SOURCE = "audio-src";
 const TARGET = "public/audio";
