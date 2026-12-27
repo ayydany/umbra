@@ -1,7 +1,5 @@
 # Umbra
 
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
-
 Endless, themed ambient Soundscapes that play entirely in your browser: a wizard working in a dungeon, a boat dredging black water above something vast, an alchemist's tower in a storm. They go beyond plain rain or white noise, and none of them loops the same way twice.
 
 There's no backend, no account and no third-party requests. The pages are pre-built and served as static files.
@@ -87,3 +85,7 @@ To deploy by hand from your machine (Wrangler logged in): `pnpm run deploy`.
 ## License
 
 The code is under the [MIT License](LICENSE). The recordings in `public/audio/` come from Freesound and keep their own licenses (CC0 or CC-BY), listed with their authors in [`src/data/credits.json`](src/data/credits.json).
+
+If this helped you out, a coffee is always appreciated 😄
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
