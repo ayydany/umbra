@@ -12,7 +12,7 @@ export function SiteHeader({ nowPlaying }: { nowPlaying?: ReactNode }) {
         >
           Umbra
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           {import.meta.env.DEV && <WorkbenchLink />}
           {nowPlaying}
         </div>

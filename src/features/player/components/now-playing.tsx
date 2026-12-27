@@ -12,11 +12,11 @@ export function NowPlaying() {
   return (
     <div
       data-accent={current.accent}
-      className="border-border bg-card flex items-center gap-2 rounded-full border py-1 pr-3 pl-1"
+      className="border-border bg-card flex min-w-0 items-center gap-2 rounded-full border py-1 pr-3 pl-1"
     >
       <button
         type="button"
-        className="bg-accent text-on-accent grid h-8 w-8 cursor-pointer place-items-center rounded-full"
+        className="bg-accent text-on-accent grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full"
         aria-label={
           playing ? `Pause ${current.title}` : `Play ${current.title}`
         }
