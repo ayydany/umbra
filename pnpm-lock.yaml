@@ -188,6 +188,21 @@ importers:
       '@fontsource-variable/outfit':
         specifier: ^5.2.6
         version: 5.3.0
+      '@fontsource/astloch':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/im-fell-english-sc':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/mystery-quest':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/pirata-one':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/uncial-antiqua':
+        specifier: ^6.0.0
+        version: 6.0.0
       isbot:
         specifier: ^5
         version: 5.2.5
@@ -819,6 +834,21 @@ packages:
 
   '@fontsource-variable/outfit@5.3.0':
     resolution: {integrity: sha512-fPb5XnYK0k7SbR++HEmm4+ZqDszmLKQ+sPRUr8oQ/KNC0vy6r6hazJFe8iYozv4cqlHbvJ/JECkJWrfDodUMVQ==}
+
+  '@fontsource/astloch@6.0.0':
+    resolution: {integrity: sha512-Vc6Ae5rSapv++XRf99S0xKUKb7LEx2ar75EsJK3TAtwFiylB6XuKDfbgU4QUCNsqIdl0L4zj1aGK5gohYJ6xmg==}
+
+  '@fontsource/im-fell-english-sc@6.0.0':
+    resolution: {integrity: sha512-csH6pZuZ7nCHSV5m6Q5L8mAnyn/tNXuMBlD18PAapMkxjTrc2R6zCUVxAgquDgkS6y35vZnwVH7sWgifTxqodA==}
+
+  '@fontsource/mystery-quest@6.0.0':
+    resolution: {integrity: sha512-+/e3Zf3lNfDGkb5m4v6ZQbw+I76I1vAiLOAXngPsPjTzDND80StE/cJdKye/Sp+dDTEp+udyqf83PRXaFinJDA==}
+
+  '@fontsource/pirata-one@6.0.0':
+    resolution: {integrity: sha512-Q0zXcaxY6USjjbieVzVB29FrPaD50xQPZFd+0mFh5PrWglNYgTvn9Fgyc6lO1Vcr/AB/NuE7GJn2wsuQF3Hiyw==}
+
+  '@fontsource/uncial-antiqua@6.0.0':
+    resolution: {integrity: sha512-1ZDEQooeNSHENvgX6Ww3xlk4fBgSA/RM4nt3IO6iM2FGhFKiouT5V8KaQJRMTpBENUKRPscuLkqYXlz88o/pSA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2865,6 +2895,16 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource-variable/outfit@5.3.0': {}
+
+  '@fontsource/astloch@6.0.0': {}
+
+  '@fontsource/im-fell-english-sc@6.0.0': {}
+
+  '@fontsource/mystery-quest@6.0.0': {}
+
+  '@fontsource/pirata-one@6.0.0': {}
+
+  '@fontsource/uncial-antiqua@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

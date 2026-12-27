@@ -9,7 +9,7 @@ A named scene that the listener plays, made of **Beds** and **Events**.
 _Avoid_: Scene, preset, track, ambience
 
 **Look**:
-The moving picture and colours a **Soundscape** gives its card, and the whole website while it plays.
+The moving picture, colours and lettering a **Soundscape** gives its card, and the whole website while it plays.
 _Avoid_: Theme, skin, backdrop, background
 
 **Bed**:

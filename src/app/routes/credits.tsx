@@ -5,7 +5,7 @@ export const meta = () => [{ title: "Credits · Umbra" }];
 export default function Credits() {
   return (
     <article className="max-w-2xl">
-      <h1 className="m-0 text-3xl font-bold tracking-[-0.03em]">Credits</h1>
+      <h1 className="look-title m-0 text-3xl font-bold">Credits</h1>
       {recordings.length === 0 ? (
         <p className="text-subtext mt-4 leading-7">
           Every sound in Umbra is currently synthesized in your browser as it

@@ -1,3 +1,7 @@
+@import "@fontsource/pirata-one/400.css";
+@import "@fontsource/im-fell-english-sc/400.css";
+@import "@fontsource/mystery-quest/400.css";
+@import "@fontsource/uncial-antiqua/400.css";
 @import "./palette.css";
 @import "./portal.css";
 @import "./looks/lava.css";
@@ -32,6 +36,19 @@
   .site-look {
     opacity: 0;
   }
+}
+
+/* A heading in the lettering of the look around it. A look sets, in its own
+   block:
+
+   --title-font      the font, bundled with the site
+   --title-spacing   its letter-spacing
+   --title-adjust    its size, as a font-size-adjust */
+.look-title {
+  font-family: var(--title-font);
+  letter-spacing: var(--title-spacing);
+  font-size-adjust: var(--title-adjust);
+  text-wrap: balance;
 }
 
 /* A panel with a look of its own, whatever the rest of the site wears. */

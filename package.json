@@ -24,6 +24,11 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.2.6",
+    "@fontsource/astloch": "^6.0.0",
+    "@fontsource/im-fell-english-sc": "^6.0.0",
+    "@fontsource/mystery-quest": "^6.0.0",
+    "@fontsource/pirata-one": "^6.0.0",
+    "@fontsource/uncial-antiqua": "^6.0.0",
     "isbot": "^5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

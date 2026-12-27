@@ -30,6 +30,14 @@
   initial-value: #ccd0da;
 }
 
+/* The lettering of the plain site, and of a look that sets none. */
+:root,
+[data-look] {
+  --title-font: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --title-spacing: -0.03em;
+  --title-adjust: none;
+}
+
 /* Every look is dark, whatever the device's theme: Catppuccin Mocha, as in
    global.css, which each look then tints. */
 [data-look] {
