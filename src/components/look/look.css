@@ -60,6 +60,11 @@
   visibility: hidden;
 }
 
+/* Hidden, so not worth the work of moving. */
+.look-panel[data-open] .look-art * {
+  animation-play-state: paused;
+}
+
 /* Looks size themselves in cqw, cqh and cqmin, so one drawing suits a card
    and a whole window. */
 .look-art {
