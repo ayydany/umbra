@@ -1,6 +1,6 @@
 # Umbra
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-cba6f7?logo=buymeacoffee&logoColor=1e1e2e)](https://buymeacoffee.com/ayydany)
+<a href="https://buymeacoffee.com/ayydany"><img src="https://raw.githubusercontent.com/ayydany/ayydany/main/assets/buy-me-a-coffee.svg" height="40" alt="Buy me a coffee"></a>
 
 Endless, themed ambient Soundscapes that play entirely in your browser: a wizard working in a dungeon, a boat dredging black water above something vast, an alchemist's tower in a storm. They go beyond plain rain or white noise, and none of them loops the same way twice.
 
