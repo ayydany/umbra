@@ -13,13 +13,7 @@ export const meta = () => [
 export default function Home() {
   return (
     <>
-      <section className="mb-10 max-w-2xl">
-        <h1 className="look-title m-0 text-4xl">Somewhere else to be</h1>
-        <p className="text-subtext mt-3 mb-0 text-lg leading-7">
-          Ambient scenes that never loop the same way twice. Pick one, press
-          play, and tune the mix to taste.
-        </p>
-      </section>
+      <h1 className="look-title mt-0 mb-10 text-4xl">Somewhere else to be</h1>
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {soundscapes.map((soundscape) => (
           <SoundscapeCard key={soundscape.slug} soundscape={soundscape} />
