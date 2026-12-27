@@ -26,6 +26,18 @@
   --button-radius: 1rem 3px;
   --button-shade: inset 0 0 0 2px rgb(8 17 10 / 45%);
   --play-ring: 0 0 0 5px rgb(8 17 10 / 55%), 0 0 0 7px rgb(222 232 180 / 45%);
+  /* Its door is a gap in an old trunk, worn smooth and never quite even. */
+  --portal-shape: 58% 42% 2.5rem 1.25rem / 40% 32% 2rem 1.5rem;
+  --portal-frame:
+    repeating-linear-gradient(
+      84deg,
+      transparent 0 6px,
+      rgb(18 12 6 / 45%) 6px 7px,
+      transparent 7px 10px,
+      rgb(166 200 110 / 16%) 10px 12px
+    ),
+    linear-gradient(160deg, #6f8045, #5b4529 30%, #3b2c1a 75%, #4f6236);
+  --portal-trim: 0 0 0 2px #17110a, 0 0 0 3px rgb(166 200 110 / 35%);
 }
 
 /* The clearing: gold where the sun comes in, moss, then shade. */

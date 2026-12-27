@@ -72,6 +72,21 @@
   --button-shade: inset 0 -2px rgb(0 0 0 / 35%);
   /* A brass porthole. */
   --play-ring: 0 0 0 5px #6f5a33, 0 0 0 8px #c9a765, 0 0 0 10px #4b3c20;
+  /* Its door is a watertight hatch: brass, bolted all the way round. */
+  --portal-shape: 6rem 6rem 2rem 2rem;
+  --bolt: radial-gradient(
+    circle,
+    #f0d9a6 1.5px,
+    #4b3c20 2px 2.6px,
+    transparent 3px
+  );
+  --portal-frame:
+    var(--bolt) 0 0 / 0.75rem 1.5rem repeat-y,
+    var(--bolt) 100% 0 / 0.75rem 1.5rem repeat-y,
+    var(--bolt) 0 0 / 1.5rem 0.75rem repeat-x,
+    var(--bolt) 0 100% / 1.5rem 0.75rem repeat-x,
+    linear-gradient(135deg, #b8955a, #6f5a33 45%, #a3834c 70%, #574626);
+  --portal-trim: 0 0 0 1px #2b2212, 0 0 0 3px #8d713e;
 }
 
 /* Night over a windless sea. The horizon and the boat's waterline move to
@@ -106,6 +121,15 @@
     --horizon: 55%;
     --sea: 62.5%;
     --boat-x: 75%;
+  }
+}
+/* A portal: above the text at its foot. */
+@container (max-aspect-ratio: 1/1) and (max-height: 500px) {
+  .deep {
+    --horizon: 33%;
+    --sea: 45%;
+    --boat-x: 62%;
+    --boat: 44cqmin;
   }
 }
 /* A whole window: under the controls. */

@@ -40,6 +40,17 @@
   );
   --play-ring:
     0 0 0 5px rgb(205 220 238 / 14%), 0 0 0 6px rgb(205 220 238 / 65%);
+  /* Its door is one of the tower's windows, in an oak frame. */
+  --portal-shape: 50% 50% 4px 4px / 48% 48% 4px 4px;
+  --portal-frame:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0 5px,
+      rgb(20 12 8 / 35%) 5px 6px,
+      transparent 6px 11px
+    ),
+    linear-gradient(100deg, #a4673f, #5d3d2a 40%, #43302a);
+  --portal-trim: 0 0 0 2px #1b1311, 0 0 0 3px rgb(250 179 135 / 40%);
 }
 
 .storm {

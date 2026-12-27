@@ -53,7 +53,7 @@ Mirror wayfinder:
 
 ## Pages
 
-- `/`: a grid of Soundscape cards, each showing its Soundscape's Look.
+- `/`: the Soundscapes as portals, each a doorway onto its Look.
 - `/s/<slug>`: the player for one Soundscape, pre-built.
 - `/credits`: attribution, built from `credits.json`.
 
@@ -64,7 +64,8 @@ Mirror wayfinder:
 - Each Soundscape's accent colours its Look and sliders.
 - A **Look** is a moving picture and a set of dark colours. The Soundscape's card always wears it, and the whole website wears it while the Soundscape is playing or paused, on every page. When the sound stops, the plain site returns.
 - The Look follows what is playing, not which page is open. Switching fades from one to the next over 3 s, like the sound. The site's colours change faster, so text is never hard to read for long.
-- On the page of what is playing, the card opens up: its frame fades away and the site's own picture shows through.
+- On the home page, each card is a portal: the Look seen through a doorway made of what the place is made of. The Dungeon's is cut stone, the Dredge's a brass hatch, the Tower's an oak window frame, and the Glade's a hollow trunk. Hovering or focusing one moves the picture closer.
+- On the page of what is playing, the panel opens up: its frame fades away and the site's own picture shows through.
 - Every Look is dark, even on a device set to light: they are for sleeping as much as for working, and one version of each is easier to get right.
 
 | Look      | Worn by                      | Picture                                                                      |

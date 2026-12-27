@@ -1,0 +1,87 @@
+/* A doorway into a look. A look sets how it is built, in its own block:
+
+   --portal-shape    the corners of the opening, as a border-radius
+   --portal-frame    what the frame is made of, as a background
+   --portal-trim     lines around the frame, as box-shadows */
+.look-portal {
+  --frame: 0.75rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 26rem;
+  padding: calc(var(--frame) + 1.25rem);
+  border-radius: var(--portal-shape, 9rem 9rem 0.75rem 0.75rem);
+  background: var(--portal-frame, var(--ctp-surface));
+  color: var(--ctp-text);
+  text-shadow: 0 1px 12px var(--ctp-crust);
+  box-shadow:
+    var(--portal-trim, 0 0 0 1px var(--ctp-border)), var(--card-shadow);
+}
+
+/* The light of the place, spilling out around the frame and over the step. */
+.look-portal::before {
+  content: "";
+  position: absolute;
+  /* No wider than the page's margins, or phones would scroll sideways. */
+  inset: 8% -1rem -2.5rem;
+  z-index: -2;
+  background:
+    radial-gradient(
+      50% 2.5rem at 50% calc(100% - 2.5rem),
+      color-mix(in srgb, var(--scene) 55%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--scene) 38%, transparent) 60%,
+      transparent
+    );
+  opacity: 0.55;
+  transition: opacity 0.6s;
+}
+
+.look-portal-view {
+  position: absolute;
+  inset: var(--frame);
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--ctp-base);
+}
+
+/* Shade from the thickness of the frame, so the picture sits beyond it. */
+.look-portal-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px rgb(0 0 0 / 55%),
+    inset 0 14px 26px rgb(0 0 0 / 75%),
+    inset 0 0 34px 6px rgb(0 0 0 / 55%);
+}
+
+.look-portal .look-art {
+  transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Text gathers at the foot of the door, so it is darkest there. */
+.look-portal .look-art::after {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ctp-crust) 94%, transparent) 12%,
+    color-mix(in srgb, var(--ctp-crust) 78%, transparent) 38%,
+    transparent 66%
+  );
+}
+
+a:is(:hover, :focus-visible) > .look-portal::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible) > .look-portal .look-art {
+    scale: 1.09;
+  }
+}

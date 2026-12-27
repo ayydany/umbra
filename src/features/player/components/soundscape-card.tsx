@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { LookPanel } from "@/components/look/look-panel";
+import { LookPortal } from "@/components/look/look-portal";
 import type { Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
@@ -12,14 +12,11 @@ export function SoundscapeCard({ soundscape }: { soundscape: Soundscape }) {
   return (
     <Link
       to={`/s/${soundscape.slug}`}
-      className="group grid rounded-2xl no-underline transition hover:-translate-y-0.5"
+      className="grid rounded-2xl no-underline"
     >
-      <LookPanel
-        soundscape={soundscape}
-        className="flex min-h-64 flex-col justify-end rounded-2xl p-6"
-      >
+      <LookPortal soundscape={soundscape}>
         {isPlaying && (
-          <span className="bg-crust/75 absolute top-5 right-5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+          <span className="bg-crust/75 mb-3 self-start rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase">
             Playing
           </span>
         )}
@@ -31,7 +28,7 @@ export function SoundscapeCard({ soundscape }: { soundscape: Soundscape }) {
             {soundscape.description}
           </p>
         </div>
-      </LookPanel>
+      </LookPortal>
     </Link>
   );
 }

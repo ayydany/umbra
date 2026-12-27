@@ -58,6 +58,17 @@
   --button-shade:
     inset 0 1px rgb(255 240 230 / 22%), inset 0 -3px rgb(0 0 0 / 35%);
   --play-ring: 0 0 0 7px #2b2733, 0 0 0 9px #7d7389;
+  /* Its door is an arch of cut stones. */
+  --portal-shape: 9rem 9rem 4px 4px;
+  --portal-frame: repeating-conic-gradient(
+    from 4deg at 50% 9rem,
+    #4d4657 0 11deg,
+    #5d5568 11deg 13deg,
+    #15121b 13deg 14deg,
+    #443d4e 14deg 27deg,
+    #15121b 27deg 28deg
+  );
+  --portal-trim: 0 0 0 2px #15121b, 0 0 0 3px #7d7389;
 }
 
 /* Everything hangs off the arch: how wide it is, where it starts, and a
