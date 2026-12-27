@@ -18,11 +18,13 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  transition: opacity 3s ease-in-out;
+  /* It waits for an open panel's own picture to thin out first. */
+  transition: opacity 2.5s ease-in-out 0.5s;
 }
 
 .site-look[data-leaving] {
   opacity: 0;
+  transition: opacity 3s ease-in-out;
 }
 
 @starting-style {
@@ -38,26 +40,30 @@
   text-shadow: 0 1px 12px var(--ctp-crust);
   transition:
     translate 0.15s,
-    background-color 3s,
-    box-shadow 3s;
+    background-color 0.9s,
+    box-shadow 0.9s;
 }
 
 .look-panel .look-art {
   transition:
-    opacity 3s ease-in-out,
-    visibility 3s;
+    opacity 0.9s ease-in-out,
+    visibility 0.9s;
 }
 
-/* An open panel lets the site's own picture through: same look, no frame. */
+/* An open panel lets the site's own picture through: same look, no frame.
+   It holds on until the page around it has gone dark, so its light text
+   never sits on a light page. */
 .look-panel[data-open] {
   overflow: visible;
   background-color: transparent;
   box-shadow: none;
+  transition-delay: 0s, 0.3s, 0.3s;
 }
 
 .look-panel[data-open] .look-art {
   opacity: 0;
   visibility: hidden;
+  transition-delay: 0.3s;
 }
 
 /* Hidden, so not worth the work of moving. */
@@ -71,6 +77,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* Rounded by itself, as an open panel no longer clips it. */
+  border-radius: inherit;
   pointer-events: none;
   container-type: size;
 }
