@@ -48,7 +48,11 @@ Mirror wayfinder:
 - Music has one slider, next to the master volume and outside the 4–8. It is on by default, set by ear to sit level with the Beds, and zero turns it off.
 - **Mix**: slider positions are saved per Soundscape in localStorage, with "reset to default" for its Beds and Events.
 - Volume and Music each show a Reset of their own once moved. The Mix's reset leaves the Music alone, so turning it off lasts.
-- Sleep timer: fades out and stops after N minutes.
+- Sleep timer: stops the sound after 15, 30, 45, 60 or 90 minutes, with the last 20 seconds a fade.
+  - It says when the sound will stop, as a clock time, and how long is left. Screen readers hear the stop time when it changes, but not the countdown.
+  - "+15 min" puts the end back. The marked length is the timer's whole length, so 15 with 15 added marks 30, and a length that isn't on offer marks nothing.
+  - Cancelling, adding time or playing anything during the fade calls it off, and the volume comes back up. Playing something before the fade leaves the timer running.
+  - Pausing doesn't stop the countdown. If it ends while paused, the player simply stops.
 - Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.
 
 ## Pages
@@ -126,6 +130,7 @@ Vitest:
 - The site puts on, swaps and takes off a Look with the sound.
 - Every Soundscape's data file is valid, and every audio file it names exists.
 - Saving and loading the Mix.
+- The sleep timer with fake timers: its countdown and fade, and, through the player's page and the real engine on a stand-in for Web Audio, that nothing played during a fade is cut off.
 - The Workbench's versions, staging and rolls, and that production has no Workbench route.
 
 Real audio output gets checked by ear. No browser tests that drive the page in v1.

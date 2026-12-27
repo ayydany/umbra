@@ -12,9 +12,7 @@ import { loadMasterLevel, loadMix, saveMasterLevel } from "@/lib/mix";
 import type { Soundscape } from "@/types/soundscape";
 
 import { PlayerContext, type Player, type Status } from "./player-context";
-
-/** How long the sleep timer's fade lasts, in seconds. */
-const SLEEP_FADE = 20;
+import { SleepTimer } from "./sleep-timer";
 
 /**
  * Holds the one audio engine for the whole site, so audio keeps playing
@@ -24,31 +22,51 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const engine = useRef<Engine | undefined>(undefined);
   const [current, setCurrent] = useState<Soundscape>();
   const [status, setStatus] = useState<Status>("stopped");
-  const [sleepAt, setSleepAt] = useState<number>();
+  const [sleepTimer] = useState(() => new SleepTimer());
+
+  useEffect(
+    () =>
+      sleepTimer.control({
+        fadeOut: (seconds) => engine.current?.fadeOut(seconds),
+        fadeBackIn: () => engine.current?.fadeBackIn(),
+        stop: () => {
+          setStatus("stopped");
+          setCurrent(undefined);
+          void engine.current?.stop();
+        },
+      }),
+    [sleepTimer],
+  );
 
   // The engine module touches Web Audio, so it loads in the browser only,
   // on the first play.
   const getEngine = useCallback(async () => {
     if (!engine.current) {
       const { Engine } = await import("@/lib/audio/engine");
-      engine.current = new Engine();
-      engine.current.setMasterLevel(loadMasterLevel());
+      // A second play while this loaded may have made the engine already.
+      if (!engine.current) {
+        engine.current = new Engine();
+        engine.current.setMasterLevel(loadMasterLevel());
+      }
     }
     return engine.current;
   }, []);
 
   const play = useCallback(
     async (soundscape: Soundscape) => {
+      // Before any waiting, or the timer could still end meanwhile.
+      sleepTimer.cancelFade();
       const audio = await getEngine();
-      await audio.play(soundscape, loadMix(soundscape));
+      if (!(await audio.play(soundscape, loadMix(soundscape)))) return;
       setCurrent(soundscape);
       setStatus("playing");
     },
-    [getEngine],
+    [getEngine, sleepTimer],
   );
 
   const pause = useCallback(async () => {
-    setStatus("paused");
+    // Media keys can ask for this after everything has stopped.
+    setStatus((status) => (status === "stopped" ? status : "paused"));
     await engine.current?.pause();
   }, []);
 
@@ -66,57 +84,22 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  useSleepTimer(sleepAt, async () => {
-    setSleepAt(undefined);
-    await engine.current?.fadeOutAndStop(SLEEP_FADE);
-    setStatus("stopped");
-    setCurrent(undefined);
-  });
-
-  const setSleepTimer = useCallback((minutes: number | undefined) => {
-    setSleepAt(minutes ? Date.now() + minutes * 60_000 : undefined);
-  }, []);
-
   useMediaSession(current, status, play, pause);
 
   const value = useMemo<Player>(
     () => ({
       current,
       status,
-      sleepAt,
+      sleepTimer,
       play,
       pause,
       setMasterLevel,
       setLevel,
-      setSleepTimer,
     }),
-    [
-      current,
-      status,
-      sleepAt,
-      play,
-      pause,
-      setMasterLevel,
-      setLevel,
-      setSleepTimer,
-    ],
+    [current, status, sleepTimer, play, pause, setMasterLevel, setLevel],
   );
 
   return <PlayerContext value={value}>{children}</PlayerContext>;
-}
-
-/** Calls `onEnd` once `endAt` passes, with the fade finishing on time. */
-function useSleepTimer(endAt: number | undefined, onEnd: () => Promise<void>) {
-  const callback = useRef(onEnd);
-  useEffect(() => {
-    callback.current = onEnd;
-  });
-  useEffect(() => {
-    if (endAt === undefined) return;
-    const delay = Math.max(endAt - Date.now() - SLEEP_FADE * 1000, 0);
-    const timer = setTimeout(() => void callback.current(), delay);
-    return () => clearTimeout(timer);
-  }, [endAt]);
 }
 
 /** Lock-screen and media-key controls. */
