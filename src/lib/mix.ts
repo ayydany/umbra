@@ -1,83 +1,91 @@
+import { useMemo, useSyncExternalStore } from "react";
 import { z } from "zod";
 
-import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
+import { MUSIC_ID, sliders, type Soundscape } from "@/types/soundscape";
+
+/**
+ * The listener's levels, remembered between visits: a Mix for each
+ * Soundscape, and the master level. How and where they are stored is known
+ * only here.
+ */
 
 /** A Mix: the listener's level, 0..1, for each Bed, Event and the Music. */
 export type Mix = Record<string, number>;
 
-const stored = z.record(z.string(), z.number().min(0).max(1));
-const CHANGE = "umbra:storage";
-export const mixKey = (slug: string) => `umbra:mix:${slug}`;
-export const MASTER_KEY = "umbra:master";
 export const DEFAULT_MASTER_LEVEL = 0.8;
 
-/** The Soundscape's own levels. */
-export function defaultMix(soundscape: Soundscape): Mix {
-  const { beds, events, music } = soundscape;
-  return {
-    ...Object.fromEntries([...beds, ...events].map((s) => [s.id, s.level])),
-    ...(music && { [MUSIC_ID]: music.level }),
-  };
+const stored = z.record(z.string(), z.number().min(0).max(1));
+const mixKey = ({ slug }: Soundscape) => `umbra:mix:${slug}`;
+const MASTER_KEY = "umbra:master";
+/** Tells this tab of a change: `storage` only reaches the others. */
+const CHANGE = "umbra:storage";
+
+/**
+ * The saved Mix, laid over the Soundscape's own levels. Levels for sounds it
+ * no longer has are dropped, and new sounds get their default.
+ */
+export function loadMix(soundscape: Soundscape): Mix {
+  return mixFromJson(soundscape, localStorage.getItem(mixKey(soundscape)));
+}
+
+export function saveLevel(soundscape: Soundscape, id: string, level: number) {
+  const mix = { ...loadMix(soundscape), [id]: level };
+  write(mixKey(soundscape), JSON.stringify(mix));
 }
 
 /**
- * A saved Mix, as stored JSON, laid over the defaults. Levels for sounds the
- * Soundscape no longer has are dropped, and new sounds get their default.
+ * Puts every Bed and Event back to its default, and returns the Mix that
+ * makes. The Music is left alone, so turning it off lasts.
  */
-export function mixFromJson(soundscape: Soundscape, json: string | null): Mix {
-  const mix = defaultMix(soundscape);
-  const saved = parse(json);
-  for (const id of Object.keys(mix)) {
-    const level = saved?.[id];
-    if (level !== undefined) mix[id] = level;
-  }
-  return mix;
+export function resetMix(soundscape: Soundscape): Mix {
+  const music = loadMix(soundscape)[MUSIC_ID];
+  const isKept = music !== undefined && music !== soundscape.music?.level;
+  write(
+    mixKey(soundscape),
+    isKept ? JSON.stringify({ [MUSIC_ID]: music }) : null,
+  );
+  return loadMix(soundscape);
 }
 
-export function loadMix(soundscape: Soundscape, storage = localStorage): Mix {
-  return mixFromJson(soundscape, storage.getItem(mixKey(soundscape.slug)));
-}
-
-export function saveMix(slug: string, mix: Mix, storage = localStorage) {
-  write(storage, mixKey(slug), JSON.stringify(mix));
-}
-
-export function clearMix(slug: string, storage = localStorage) {
-  write(storage, mixKey(slug), null);
-}
-
-export function masterLevelFromString(value: string | null): number {
+export function loadMasterLevel(): number {
+  const value = localStorage.getItem(MASTER_KEY);
   const level = Number(value);
   return value !== null && level >= 0 && level <= 1
     ? level
     : DEFAULT_MASTER_LEVEL;
 }
 
-export function loadMasterLevel(storage = localStorage): number {
-  return masterLevelFromString(storage.getItem(MASTER_KEY));
-}
-
-export function saveMasterLevel(level: number, storage = localStorage) {
-  write(storage, MASTER_KEY, String(level));
+export function saveMasterLevel(level: number) {
+  write(MASTER_KEY, String(level));
 }
 
 /**
- * Calls `onChange` when a saved Mix or the master level changes, in this
- * tab or another. For `useSyncExternalStore`.
+ * The saved Mix, kept current. Pre-built pages render the defaults; the saved
+ * Mix takes over once the page is running in a browser.
  */
-export function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE, onChange);
-  };
+export function useMix(soundscape: Soundscape): Mix {
+  const json = useSyncExternalStore(
+    subscribe,
+    () => localStorage.getItem(mixKey(soundscape)),
+    () => null,
+  );
+  return useMemo(() => mixFromJson(soundscape, json), [soundscape, json]);
 }
 
-function write(storage: Storage, key: string, value: string | null) {
-  if (value === null) storage.removeItem(key);
-  else storage.setItem(key, value);
-  if (typeof window !== "undefined") window.dispatchEvent(new Event(CHANGE));
+/** The master level, kept current like `useMix`. */
+export function useMasterLevel(): number {
+  return useSyncExternalStore(
+    subscribe,
+    loadMasterLevel,
+    () => DEFAULT_MASTER_LEVEL,
+  );
+}
+
+function mixFromJson(soundscape: Soundscape, json: string | null): Mix {
+  const saved = parse(json);
+  return Object.fromEntries(
+    sliders(soundscape).map(({ id, level }) => [id, saved?.[id] ?? level]),
+  );
 }
 
 function parse(json: string | null) {
@@ -88,4 +96,20 @@ function parse(json: string | null) {
   } catch {
     return undefined;
   }
+}
+
+function write(key: string, value: string | null) {
+  if (value === null) localStorage.removeItem(key);
+  else localStorage.setItem(key, value);
+  window.dispatchEvent(new Event(CHANGE));
+}
+
+/** Hears of changes in this tab or another. */
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE, onChange);
+  };
 }

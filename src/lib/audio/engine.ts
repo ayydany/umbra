@@ -24,7 +24,8 @@ export class Engine {
   private readonly fader = new Fader(this.ctx);
   private readonly element = new Audio();
   private current: Session | undefined;
-  private masterGain = levelToGain(0.8);
+  private masterGain: number;
+  private readonly onCue: ((cue: Cue) => void) | undefined;
   private readonly files = new AudioFiles(this.ctx);
   /**
    * Counts plays and pauses. Both wait for things midway, and one that finds
@@ -33,7 +34,9 @@ export class Engine {
   private command = 0;
 
   /** `onCue` hears of every Event shortly before it plays. */
-  constructor(private readonly onCue?: (cue: Cue) => void) {
+  constructor(options: { masterLevel: number; onCue?: (cue: Cue) => void }) {
+    this.masterGain = levelToGain(options.masterLevel);
+    this.onCue = options.onCue;
     const stream = this.ctx.createMediaStreamDestination();
     this.master.connect(this.fader.node);
     this.fader.node.connect(createOutput(this.ctx, stream));

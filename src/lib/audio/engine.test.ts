@@ -20,8 +20,7 @@ describe("Engine", () => {
   beforeEach(async () => {
     vi.useFakeTimers();
     installFakeAudio();
-    engine = new Engine();
-    engine.setMasterLevel(0.5);
+    engine = new Engine({ masterLevel: 0.5 });
     await engine.play(first!, {});
     await seconds(5);
     expect(heard().gain).toBeCloseTo(FULL);

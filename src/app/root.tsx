@@ -59,9 +59,13 @@ export default function App() {
 
 /** The site wears the look of what is playing or paused, on every page. */
 function PlayingLook() {
-  const { current, status, onCue } = usePlayer();
+  const { player, current, status } = usePlayer();
   return (
-    <SiteLook soundscape={current} paused={status === "paused"} onCue={onCue} />
+    <SiteLook
+      soundscape={current}
+      paused={status === "paused"}
+      onCue={player.onCue}
+    />
   );
 }
 

@@ -4,18 +4,12 @@ import {
   useEffectEvent,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { useSearchParams } from "react-router";
 
 import { Button } from "@/components/button";
 import { findSoundscape, soundscapes } from "@/data/soundscapes";
-import {
-  DEFAULT_MASTER_LEVEL,
-  loadMasterLevel,
-  saveMasterLevel,
-  subscribe,
-} from "@/lib/mix";
+import { saveMasterLevel, useMasterLevel } from "@/lib/mix";
 import type { Draft } from "@/types/draft";
 
 import { SETTINGS, type Setting } from "../auditioner";
@@ -317,11 +311,7 @@ export function Workbench({ onPlay }: { onPlay: () => void }) {
 
 /** The site's own volume, so loudness is judged as listeners hear it. */
 function MasterLevel({ onChange }: { onChange: (level: number) => void }) {
-  const level = useSyncExternalStore(
-    subscribe,
-    () => loadMasterLevel(),
-    () => DEFAULT_MASTER_LEVEL,
-  );
+  const level = useMasterLevel();
   return (
     <label className="grid w-48 gap-1 text-sm font-semibold">
       Volume

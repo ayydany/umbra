@@ -3,12 +3,11 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { soundscapeSchema, type Soundscape } from "@/types/soundscape";
 
 import {
-  clearMix,
-  defaultMix,
   loadMasterLevel,
   loadMix,
+  resetMix,
+  saveLevel,
   saveMasterLevel,
-  saveMix,
 } from "./mix";
 
 const soundscape: Soundscape = soundscapeSchema.parse({
@@ -43,38 +42,58 @@ const soundscape: Soundscape = soundscapeSchema.parse({
   ],
 });
 
+const [drip] = soundscape.events;
+const musical: Soundscape = {
+  ...soundscape,
+  music: { level: 0.3, parts: [{ ...drip!, phrases: drip!.variations }] },
+};
+
+/** As an earlier visit left it; the key and format must stay readable. */
+const store = (json: string) => localStorage.setItem("umbra:mix:test", json);
+
 describe("Mix", () => {
   beforeEach(() => localStorage.clear());
 
   it("starts from the Soundscape's own levels", () => {
     expect(loadMix(soundscape)).toEqual({ air: 0.6, drip: 0.4 });
+    expect(loadMix(musical)).toEqual({ air: 0.6, drip: 0.4, music: 0.3 });
   });
 
-  it("remembers saved levels", () => {
-    saveMix("test", { air: 0.1, drip: 0 });
+  it("remembers each level as it is saved", () => {
+    saveLevel(soundscape, "air", 0.1);
+    saveLevel(soundscape, "drip", 0);
     expect(loadMix(soundscape)).toEqual({ air: 0.1, drip: 0 });
   });
 
   it("drops levels for sounds that are gone and defaults new ones", () => {
-    saveMix("test", { air: 0.2, retired: 0.9 });
+    store(JSON.stringify({ air: 0.2, retired: 0.9 }));
     expect(loadMix(soundscape)).toEqual({ air: 0.2, drip: 0.4 });
   });
 
-  it("ignores a corrupt saved Mix", () => {
-    localStorage.setItem("umbra:mix:test", "{not json");
-    expect(loadMix(soundscape)).toEqual(defaultMix(soundscape));
-    localStorage.setItem("umbra:mix:test", JSON.stringify({ air: 7 }));
-    expect(loadMix(soundscape)).toEqual(defaultMix(soundscape));
+  it.each(["{not json", JSON.stringify({ air: 7 })])(
+    "ignores a corrupt saved Mix: %s",
+    (json) => {
+      store(json);
+      expect(loadMix(soundscape)).toEqual({ air: 0.6, drip: 0.4 });
+    },
+  );
+
+  it("resets to the defaults, leaving nothing behind", () => {
+    saveLevel(musical, "air", 0.1);
+    expect(resetMix(musical)).toEqual({ air: 0.6, drip: 0.4, music: 0.3 });
+    expect(localStorage).toHaveLength(0);
   });
 
-  it("resets to the defaults", () => {
-    saveMix("test", { air: 0.1, drip: 0.1 });
-    clearMix("test");
-    expect(loadMix(soundscape)).toEqual(defaultMix(soundscape));
+  it("leaves the Music alone when reset, even when it is off", () => {
+    saveLevel(musical, "air", 0.1);
+    saveLevel(musical, "music", 0);
+    const mix = { air: 0.6, drip: 0.4, music: 0 };
+    expect(resetMix(musical)).toEqual(mix);
+    expect(loadMix(musical)).toEqual(mix);
   });
 
   it("keeps each Soundscape's Mix separate", () => {
-    saveMix("other", { air: 0.05 });
+    saveLevel({ ...soundscape, slug: "other" }, "air", 0.05);
     expect(loadMix(soundscape).air).toBe(0.6);
   });
 
@@ -84,18 +103,5 @@ describe("Mix", () => {
     expect(loadMasterLevel()).toBe(0);
     saveMasterLevel(0.35);
     expect(loadMasterLevel()).toBe(0.35);
-  });
-
-  it("has a level for the Music, if there is any", () => {
-    const [drip] = soundscape.events;
-    const music = {
-      level: 0.3,
-      parts: [{ ...drip!, phrases: drip!.variations }],
-    };
-    expect(defaultMix({ ...soundscape, music })).toEqual({
-      air: 0.6,
-      drip: 0.4,
-      music: 0.3,
-    });
   });
 });

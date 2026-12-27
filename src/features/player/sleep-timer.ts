@@ -31,16 +31,8 @@ export class SleepTimer {
   private current: Sleep | undefined;
   private ticking: ReturnType<typeof setInterval> | undefined;
   private readonly listeners = new Set<() => void>();
-  private sound: Sound | undefined;
 
-  /** Gives the timer the sound to act on. Returns a way to let go of it. */
-  control(sound: Sound) {
-    this.sound = sound;
-    return () => {
-      this.cancel();
-      this.sound = undefined;
-    };
-  }
+  constructor(private readonly sound: Sound) {}
 
   /** The running timer, or undefined when none is set. */
   readonly state = () => this.current;
@@ -69,7 +61,7 @@ export class SleepTimer {
   cancel() {
     const fading = this.current?.fading;
     this.change(undefined);
-    if (fading) this.sound?.fadeBackIn();
+    if (fading) this.sound.fadeBackIn();
   }
 
   /**
@@ -85,14 +77,14 @@ export class SleepTimer {
     const left = endsAt - Date.now();
     if (left <= 0) {
       this.change(undefined);
-      this.sound?.stop();
+      this.sound.stop();
       return;
     }
     const wasFading = this.current?.fading ?? false;
     const fading = left <= FADE;
     // Noticed late, the fade is shorter rather than the end later.
-    if (fading && !wasFading) this.sound?.fadeOut(left / 1000);
-    if (!fading && wasFading) this.sound?.fadeBackIn();
+    if (fading && !wasFading) this.sound.fadeOut(left / 1000);
+    if (!fading && wasFading) this.sound.fadeBackIn();
     const minutesLeft = Math.ceil(left / MINUTE);
     this.change({ length, endsAt, minutesLeft, fading });
   }
