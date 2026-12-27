@@ -68,7 +68,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main className="mx-auto w-[min(1120px,calc(100%-2rem))] flex-1 py-16">
-        <h1 className="look-title m-0 text-3xl font-bold">
+        <h1 className="look-title m-0 text-3xl">
           {notFound ? "Nothing echoes here" : "Something went wrong"}
         </h1>
         <p className="text-subtext mt-3">

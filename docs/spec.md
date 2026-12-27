@@ -82,7 +82,7 @@ Mirror wayfinder:
 
 - A Look also letters the titles: its Soundscape's on the card and the player, and every page's main heading while the site wears it. Text and controls stay in Outfit, so they are easy to read.
   - The Dungeon's is Pirata One, the Dredge's IM Fell English SC, the Tower's Mystery Quest, and the Glade's Uncial Antiqua.
-  - `.look-title` in `look.css` lists what a Look can set. One that sets nothing gets Outfit.
+  - Each Look imports its own font, so its lettering lives in one file. `.look-title` in `look.css` lists what it can set, and one that sets nothing gets Outfit.
 - A Look also makes the controls: sliders, scrollbars, panels, their buttons and the play button. The Dungeon's sliders are amethysts in a stone channel, the Dredge's a lantern on a rope, the Tower's a flask on a glass tube, and the Glade's an acorn on a branch. They work the same everywhere, by keyboard too.
   - `src/components/controls/controls.css` holds the browser-specific styling and lists what a Look can set. A Look only sets values, and anything it leaves out gets the plain site's version.
   - Firefox's scrollbar can only take a colour, touch screens keep their own scrollbar, and forced colours bring back the browser's own sliders.

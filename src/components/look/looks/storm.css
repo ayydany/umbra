@@ -1,3 +1,5 @@
+@import "@fontsource/mystery-quest/400.css";
+
 /* Storm: the top room of a crooked tower. Cold slate through the leaded
    window, warm firelight on the stone and wood around it. */
 [data-look="storm"] {
@@ -12,7 +14,6 @@
 
   /* Curled like smoke off a flask. */
   --title-font: "Mystery Quest", "Outfit Variable", serif;
-  --title-spacing: normal;
 
   /* A corked flask, sliding along a glass tube of what it is brewing. */
   --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8v5a9.5 9.5 0 1 0 6 0V8z' fill='%232a303c' stroke='%23d5e0ee' stroke-width='1.8'/%3E%3Cpath d='M8 20.5h16a8 8 0 0 1-16 0z' fill='%23ffab73'/%3E%3Ccircle cx='14' cy='23.5' r='1.2' fill='%23ffe3cc'/%3E%3Ccircle cx='18.5' cy='24.5' r='.9' fill='%23ffe3cc'/%3E%3Cpath d='M12.5 3h7v5h-7z' fill='%23a9764c'/%3E%3C/svg%3E");

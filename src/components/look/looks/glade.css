@@ -1,3 +1,5 @@
+@import "@fontsource/uncial-antiqua/400.css";
+
 /* Glade: deep green shade under old oaks, looking towards a clearing full
    of late sun, where a spring wells up and something keeps you company. */
 [data-look="glade"] {
@@ -12,7 +14,6 @@
 
   /* Rounded, from a book of old tales. */
   --title-font: "Uncial Antiqua", "Outfit Variable", serif;
-  --title-spacing: normal;
   /* It runs wide, so it is set a little smaller. */
   --title-adjust: 0.46;
 

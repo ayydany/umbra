@@ -34,8 +34,14 @@
 :root,
 [data-look] {
   --title-font: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
-  --title-spacing: -0.03em;
+  --title-spacing: normal;
   --title-adjust: none;
+}
+
+/* Outfit is set tighter in headings. Other fonts keep their own spacing. */
+:root:not([data-look]),
+[data-look="lava"] {
+  --title-spacing: -0.03em;
 }
 
 /* Every look is dark, whatever the device's theme: Catppuccin Mocha, as in
