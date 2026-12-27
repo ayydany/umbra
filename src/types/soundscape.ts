@@ -183,6 +183,9 @@ const part = z.object({
 /** The id of the Music's slider in a Mix, and the start of each Part's id. */
 export const MUSIC_ID = "music";
 
+/** A Part's id among a Soundscape's sounds, such as `music-pads`. */
+export const partId = ({ id }: { id: string }) => `${MUSIC_ID}-${id}`;
+
 export const ACCENTS = ["mauve", "teal", "peach", "green"] as const;
 export const LOOKS = ["lava", "dungeon", "deep", "storm", "glade"] as const;
 
@@ -216,7 +219,7 @@ export const soundscapeSchema = z
       const ids = [
         MUSIC_ID,
         ...[...s.beds, ...s.events].map((sound) => sound.id),
-        ...(s.music?.parts.map((p) => `${MUSIC_ID}-${p.id}`) ?? []),
+        ...(s.music?.parts.map(partId) ?? []),
       ];
       return new Set(ids).size === ids.length;
     },
@@ -244,14 +247,29 @@ export function isFile(sound: object): sound is { file: string } {
 }
 
 /**
+ * Everything the listener can turn up or down, and where each starts: every
+ * Bed and Event, and the Music as one.
+ */
+export function sliders({
+  beds,
+  events,
+  music,
+}: Pick<Soundscape, "beds" | "events" | "music">): Pick<Bed, "id" | "level">[] {
+  return [
+    ...[...beds, ...events].map(({ id, level }) => ({ id, level })),
+    ...(music ? [{ id: MUSIC_ID, level: music.level }] : []),
+  ];
+}
+
+/**
  * A Soundscape's Parts as Events, which is how they are scheduled and played.
- * Each id is prefixed, such as `music-pads`, and each level is the Music's.
+ * Each has its `partId`, and the Music's level.
  */
 export function partEvents({ music }: Pick<Soundscape, "music">): SoundEvent[] {
   if (!music) return [];
-  return music.parts.map(({ id, phrases, ...part }) => ({
+  return music.parts.map(({ phrases, ...part }) => ({
     ...part,
-    id: `${MUSIC_ID}-${id}`,
+    id: partId(part),
     level: music.level,
     variations: phrases,
   }));

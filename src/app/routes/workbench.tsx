@@ -5,11 +5,11 @@ export const meta = () => [{ title: "Workbench · Umbra" }];
 
 /** Only `pnpm dev` has this page: see `routes.ts`. */
 export default function WorkbenchRoute() {
-  const player = usePlayer();
+  const { player, status } = usePlayer();
   return (
     <Workbench
       onPlay={() => {
-        if (player.status === "playing") void player.pause();
+        if (status === "playing") void player.pause();
       }}
     />
   );

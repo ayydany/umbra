@@ -115,13 +115,18 @@ let sessions: FakeSession[] = [];
 export class FakeSession {
   stopped = false;
   start = () => {};
-  setLevel = () => {};
+  readonly levels: Record<string, number>;
 
   constructor(
     _ctx: unknown,
     readonly soundscape: Soundscape,
+    levels: Record<string, number>,
   ) {
+    this.levels = { ...levels };
     sessions.push(this);
+  }
+  setLevel(id: string, level: number) {
+    this.levels[id] = level;
   }
   stop() {
     this.stopped = true;
@@ -138,6 +143,9 @@ export function installFakeAudio() {
   vi.stubGlobal("AudioContext", FakeContext);
   vi.stubGlobal("Audio", FakeElement);
 }
+
+/** The levels of the Soundscape that started last, as it was told them. */
+export const heardLevels = () => sessions.at(-1)?.levels;
 
 /** The slugs of the Soundscapes that are running, and how loud they are. */
 export function heard(): { slugs: string[]; gain: number } {

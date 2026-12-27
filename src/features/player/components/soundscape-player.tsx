@@ -2,43 +2,29 @@ import { Button } from "@/components/button";
 import { ControlPanel } from "@/components/controls/control-panel";
 import { Slider } from "@/components/controls/slider";
 import { LookPanel } from "@/components/look/look-panel";
-import { clearMix, DEFAULT_MASTER_LEVEL, saveMix, type Mix } from "@/lib/mix";
+import {
+  DEFAULT_MASTER_LEVEL,
+  useMasterLevel,
+  useMix,
+  type Mix,
+} from "@/lib/mix";
 import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
 import { useImmersion } from "../use-immersion";
-import { useMasterLevel, useMix } from "../use-stored";
 import { PauseIcon, PlayIcon } from "./icons";
 import { SleepTimer } from "./sleep-timer";
 
 export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
-  const player = usePlayer();
+  const { player, current, status } = usePlayer();
   const mix = useMix(soundscape);
   const masterLevel = useMasterLevel();
-  const isCurrent = player.current?.slug === soundscape.slug;
-  const playing = isCurrent && player.status === "playing";
+  const isCurrent = current?.slug === soundscape.slug;
+  const playing = isCurrent && status === "playing";
   useImmersion(playing);
 
-  function changeLevel(soundId: string, level: number) {
-    saveMix(soundscape.slug, { ...mix, [soundId]: level });
-    player.setLevel(soundscape, soundId, level);
-  }
-
-  /**
-   * Puts every Bed and Event back. The Music has a reset of its own, so
-   * turning it off lasts.
-   */
-  function resetMix() {
-    const music = mix[MUSIC_ID];
-    if (music === undefined || music === soundscape.music?.level) {
-      clearMix(soundscape.slug);
-    } else {
-      saveMix(soundscape.slug, { [MUSIC_ID]: music });
-    }
-    for (const { id, level } of [...soundscape.beds, ...soundscape.events]) {
-      player.setLevel(soundscape, id, level);
-    }
-  }
+  const changeLevel = (id: string, level: number) =>
+    player.setLevel(soundscape, id, level);
 
   return (
     <div data-accent={soundscape.accent} className="grid gap-6">
@@ -115,7 +101,11 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
             <div className="border-border border-t px-6 pt-4 pb-6">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="m-0 text-lg font-bold">Mix</h2>
-                <Button variant="secondary" size="small" onClick={resetMix}>
+                <Button
+                  variant="secondary"
+                  size="small"
+                  onClick={() => player.resetMix(soundscape)}
+                >
                   Reset
                 </Button>
               </div>

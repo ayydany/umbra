@@ -9,14 +9,12 @@ const minutes = (n: number) => seconds(n * 60);
 
 describe("SleepTimer", () => {
   let timer: SleepTimer;
-  let release: () => void;
   const sound = { fadeOut: vi.fn(), fadeBackIn: vi.fn(), stop: vi.fn() };
 
   beforeEach(() => {
     vi.useFakeTimers({ now: START });
     vi.clearAllMocks();
-    timer = new SleepTimer();
-    release = timer.control(sound);
+    timer = new SleepTimer(sound);
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -108,6 +106,7 @@ describe("SleepTimer", () => {
     timer.set(15);
     timer.cancel();
     expect(timer.state()).toBeUndefined();
+    expect(vi.getTimerCount()).toBe(0);
     expect(sound.fadeBackIn).not.toHaveBeenCalled();
     minutes(20);
     expect(sound.fadeOut).not.toHaveBeenCalled();
@@ -152,12 +151,5 @@ describe("SleepTimer", () => {
     timer.add(15);
     expect(timer.state()?.minutesLeft).toBe(15);
     expect(sound.stop).not.toHaveBeenCalled();
-  });
-
-  it("is cancelled when the sound is let go", () => {
-    timer.set(15);
-    release();
-    expect(timer.state()).toBeUndefined();
-    expect(vi.getTimerCount()).toBe(0);
   });
 });

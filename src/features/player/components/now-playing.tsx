@@ -5,7 +5,7 @@ import { PauseIcon, PlayIcon } from "./icons";
 
 /** The current Soundscape, in the header, with its play/pause. */
 export function NowPlaying() {
-  const { current, status, play, pause } = usePlayer();
+  const { player, current, status } = usePlayer();
   if (!current || status === "stopped") return null;
   const playing = status === "playing";
 
@@ -20,7 +20,7 @@ export function NowPlaying() {
         aria-label={
           playing ? `Pause ${current.title}` : `Play ${current.title}`
         }
-        onClick={() => void (playing ? pause() : play(current))}
+        onClick={() => void (playing ? player.pause() : player.play(current))}
       >
         {playing ? (
           <PauseIcon className="h-4 w-4" />

@@ -30,6 +30,16 @@ Mirror wayfinder:
   - Gaps are often shorter than the Phrases, so one melts into the next. A Part never plays the same Phrase twice running.
 - Each Soundscape has a slug, a title, a short description, a Catppuccin accent and a **Look**.
 
+## Code
+
+Each of these is the one place that knows its subject. Change it there, and test it through what it exports.
+
+- **Levels:** `src/lib/mix.ts` stores the Mix and the volume, and has the hooks that show them. Nothing else touches localStorage.
+- **Sliders:** `sliders` in `src/types/soundscape.ts` lists what a listener can turn up or down. The Mix and the audio engine both follow it, so the Music counts as one sound in both.
+- **Recurring sounds:** `EventSchedule` in `src/lib/audio/schedule.ts` takes a Soundscape and says what plays when, and through which slider. It is where a Part differs from an Event.
+- **Player:** `src/features/player/player.ts` keeps the engine, the saved levels and the sleep timer in step. It has no React in it: `usePlayer` only shows its state.
+- **Session:** `src/lib/audio/session.ts` plays one Soundscape, for the site and the Workbench alike.
+
 ## Audio engine
 
 - The browser's built-in Web Audio API, with no audio library (decided "for now"; revisit if synthesis needs grow).
@@ -150,7 +160,8 @@ Vitest:
 - The site puts on, swaps and takes off a Look with the sound.
 - Events are announced as they are played, and one at zero never is. Each picture answers its own Event only.
 - Every Soundscape's data file is valid, and every audio file it names exists.
-- Saving and loading the Mix.
+- Saving, loading and resetting the Mix.
+- The player, on the real engine and a stand-in for Web Audio: levels are saved and heard together, and only where they are playing.
 - The sleep timer with fake timers: its countdown and fade, and, through the player's page and the real engine on a stand-in for Web Audio, that nothing played during a fade is cut off.
 - The Workbench's versions, staging and rolls, and that production has no Workbench route.
 

@@ -9,7 +9,8 @@ const EXTRA = 15;
 
 /** Fades the Soundscape out and stops it after a chosen number of minutes. */
 export function SleepTimer() {
-  const { sleepTimer, status } = usePlayer();
+  const { player, status } = usePlayer();
+  const { sleepTimer } = player;
   const sleep = useSyncExternalStore(
     sleepTimer.subscribe,
     sleepTimer.state,
