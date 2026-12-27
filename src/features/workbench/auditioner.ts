@@ -4,7 +4,7 @@ import { levelToGain } from "@/lib/audio/gain";
 import { createOutput } from "@/lib/audio/output";
 import type { Roll } from "@/lib/audio/schedule";
 import { Session } from "@/lib/audio/session";
-import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
+import { MUSIC_ID, partId, type Soundscape } from "@/types/soundscape";
 
 import { fileOf, type Playable } from "./catalog";
 
@@ -38,9 +38,7 @@ export function stage(
   // Music it belongs to.
   const parts =
     setting === "full"
-      ? (soundscape.music?.parts.filter(
-          (part) => `${MUSIC_ID}-${part.id}` !== id,
-        ) ?? [])
+      ? (soundscape.music?.parts.filter((part) => partId(part) !== id) ?? [])
       : [];
   const music =
     playable.kind === "music"

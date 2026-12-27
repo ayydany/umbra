@@ -1,8 +1,7 @@
 import type { Cue } from "@/types/cue";
 import {
   isFile,
-  MUSIC_ID,
-  partEvents,
+  sliders,
   type Bed,
   type Soundscape,
   type Variation,
@@ -13,12 +12,7 @@ import { startBedSynth, type Voice } from "./bed-synths";
 import { impulseResponse, seamless } from "./buffers";
 import { playEventSynth } from "./event-synths";
 import { dbToGain, levelToGain } from "./gain";
-import {
-  EventSchedule,
-  type Play,
-  type Recurring,
-  type Roll,
-} from "./schedule";
+import { EventSchedule, type Play, type Roll } from "./schedule";
 
 const LOOKAHEAD = 2;
 const TICK_MS = 250;
@@ -31,14 +25,14 @@ const DECLICK = 0.08;
 export class Session {
   private readonly output: GainNode;
   private readonly bus: GainNode;
-  private readonly channels = new Map<string, GainNode>();
-  /** The Events, and the Music's Parts, which share its one channel. */
-  private readonly events: readonly Recurring[];
+  /** One for each slider: what plays through it, and where it stands. */
+  private readonly channels = new Map<
+    string,
+    { node: GainNode; level: number }
+  >();
   private readonly voices = new Set<Voice>();
-  private schedule: EventSchedule | undefined;
   private timer: ReturnType<typeof setInterval> | undefined;
   private stopped = false;
-  private readonly levels: Record<string, number> = {};
 
   private readonly manualId: string | undefined;
   private readonly onCue: ((cue: Cue) => void) | undefined;
@@ -73,34 +67,13 @@ export class Session {
     wet.gain.value = soundscape.room.wet;
     this.bus.connect(reverb).connect(wet).connect(this.output);
 
-    const { beds, events, music } = soundscape;
-    const parts = partEvents(soundscape);
-    this.events = [
-      ...events,
-      ...parts.map((part, i) => ({
-        ...part,
-        part: i === 0 ? ("lead" as const) : ("other" as const),
-      })),
-    ];
-    for (const { id, level } of [...beds, ...events]) {
-      this.addChannel(id, levels[id] ?? level);
+    for (const slider of sliders(soundscape)) {
+      const level = levels[slider.id] ?? slider.level;
+      const node = ctx.createGain();
+      node.gain.value = levelToGain(level);
+      node.connect(this.bus);
+      this.channels.set(slider.id, { node, level });
     }
-    if (music) {
-      const channel = this.addChannel(
-        MUSIC_ID,
-        levels[MUSIC_ID] ?? music.level,
-      );
-      for (const part of parts) this.channels.set(part.id, channel);
-    }
-  }
-
-  private addChannel(id: string, level: number): GainNode {
-    this.levels[id] = level;
-    const channel = this.ctx.createGain();
-    channel.gain.value = levelToGain(level);
-    channel.connect(this.bus);
-    this.channels.set(id, channel);
-    return channel;
   }
 
   start(at: number, fade: number) {
@@ -111,15 +84,14 @@ export class Session {
       if (bed.id !== this.manualId) this.playBed(bed, at);
     }
 
-    const partIds = new Set(
-      this.events.filter((event) => event.part).map((event) => event.id),
+    const schedule = new EventSchedule(
+      this.soundscape,
+      at,
+      ({ id, sliderId }) =>
+        id !== this.manualId && this.channels.get(sliderId)!.level > 0,
     );
-    this.schedule = new EventSchedule(this.events, at, (id) => {
-      const level = this.levels[partIds.has(id) ? MUSIC_ID : id] ?? 0;
-      return id !== this.manualId && level > 0;
-    });
     const tick = () => {
-      for (const play of this.schedule!.due(this.ctx.currentTime + LOOKAHEAD)) {
+      for (const play of schedule.due(this.ctx.currentTime + LOOKAHEAD)) {
         void this.playEvent(play);
       }
     };
@@ -131,7 +103,7 @@ export class Session {
   playBed(bed: Bed, at = this.ctx.currentTime): Voice {
     const trim = this.ctx.createGain();
     trim.gain.value = 0;
-    trim.connect(this.channels.get(bed.id)!);
+    trim.connect(this.channels.get(bed.id)!.node);
     const fadeIn = (from: number) => {
       trim.gain.setValueAtTime(0, from);
       trim.gain.linearRampToValueAtTime(dbToGain(bed.gain), from + DECLICK);
@@ -180,8 +152,7 @@ export class Session {
   }
 
   private async playEvent(play: Play) {
-    const event = this.events.find((e) => e.id === play.eventId)!;
-    const variation = event.variations[play.variation]!;
+    const { event, variation } = play;
     let buffer: AudioBuffer | undefined;
     if (isFile(variation)) {
       buffer = await this.files.load(variation.file).catch(() => undefined);
@@ -192,7 +163,13 @@ export class Session {
       if (play.time < this.ctx.currentTime && !event.part) return;
     }
     const time = Math.max(play.time, this.ctx.currentTime);
-    const { end } = this.playVariation(event.id, variation, play, time, buffer);
+    const { end } = this.playVariation(
+      event.sliderId,
+      variation,
+      play,
+      time,
+      buffer,
+    );
     if (event.part) return;
     // Bluetooth headphones can be a good fraction of a second behind the
     // clock. Not every browser says by how much.
@@ -207,11 +184,12 @@ export class Session {
   }
 
   /**
-   * Plays one Variation on its Event's channel at `time`. A recorded one
-   * needs its loaded `buffer`. Returns when it ends and a way to cut it short.
+   * Plays one Variation at `time`, as loud as `sliderId` is set: its Event's
+   * id. A recorded one needs its loaded `buffer`. Returns when it ends and a
+   * way to cut it short.
    */
   playVariation(
-    eventId: string,
+    sliderId: string,
     variation: Variation,
     roll: Roll,
     time: number,
@@ -220,7 +198,7 @@ export class Session {
     const gain = this.ctx.createGain();
     gain.gain.value = dbToGain(roll.gain);
     const pan = new StereoPannerNode(this.ctx, { pan: roll.pan });
-    gain.connect(pan).connect(this.channels.get(eventId)!);
+    gain.connect(pan).connect(this.channels.get(sliderId)!.node);
 
     let end: number;
     if (isFile(variation)) {
@@ -244,11 +222,15 @@ export class Session {
     };
   }
 
-  setLevel(soundId: string, level: number) {
-    this.levels[soundId] = level;
-    this.channels
-      .get(soundId)
-      ?.gain.setTargetAtTime(levelToGain(level), this.ctx.currentTime, 0.05);
+  setLevel(sliderId: string, level: number) {
+    const channel = this.channels.get(sliderId);
+    if (!channel) return;
+    channel.level = level;
+    channel.node.gain.setTargetAtTime(
+      levelToGain(level),
+      this.ctx.currentTime,
+      0.05,
+    );
   }
 
   stop(at: number, fade: number) {
