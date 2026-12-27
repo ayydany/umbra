@@ -1,14 +1,11 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
+import { Button } from "@/components/button";
+
 import { usePlayer } from "../player-context";
 
 const OPTIONS = [15, 30, 45, 60, 90] as const;
 const EXTRA = 15;
-
-const button =
-  "min-h-11 cursor-pointer rounded-lg border px-2 text-sm font-semibold transition";
-const plain = "border-border text-text hover:bg-surface";
-const chosen = "bg-accent text-on-accent border-transparent hover:opacity-90";
 
 /** Fades the Soundscape out and stops it after a chosen number of minutes. */
 export function SleepTimer() {
@@ -60,27 +57,27 @@ export function SleepTimer() {
         className="grid max-w-sm grid-cols-[repeat(auto-fit,minmax(3rem,1fr))] gap-2"
       >
         {OPTIONS.map((minutes) => (
-          <button
+          <Button
             key={minutes}
-            type="button"
+            variant={sleep?.length === minutes ? "primary" : "secondary"}
+            size="touch"
             disabled={status === "stopped"}
             aria-pressed={sleep?.length === minutes}
-            className={`${button} ${sleep?.length === minutes ? chosen : plain} disabled:cursor-not-allowed disabled:opacity-50`}
             onClick={() => sleepTimer.set(minutes)}
           >
             {minutes}m
-          </button>
+          </Button>
         ))}
       </div>
       {isSet && (
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className={`${button} ${plain}`}
+          <Button
+            variant="secondary"
+            size="touch"
             onClick={() => sleepTimer.add(EXTRA)}
           >
             +{EXTRA} min
-          </button>
+          </Button>
           <button
             type="button"
             aria-label="Cancel sleep timer"

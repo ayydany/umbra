@@ -10,7 +10,11 @@ export type Player = {
   /** The Soundscape loaded into the engine, playing or paused. */
   current: Soundscape | undefined;
   status: Status;
-  sleepTimer: SleepTimer;
+  /** Only what a listener can do; the provider ties it to the sound. */
+  sleepTimer: Pick<
+    SleepTimer,
+    "set" | "add" | "cancel" | "state" | "subscribe"
+  >;
   play: (soundscape: Soundscape) => Promise<void>;
   pause: () => Promise<void>;
   setMasterLevel: (level: number) => void;
