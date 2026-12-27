@@ -1,0 +1,114 @@
+/* The controls: sliders, scrollbars, panels, their buttons and the big play
+   button. How browsers want them styled is dealt with here. A look says what
+   they are made of by setting any of these in its own block:
+
+   --knob, --knob-size            the slider's handle: an image, and its size
+   --track-size, --track-radius
+   --track-full, --track-empty    colours either side of the handle
+   --track-grain, --track-shade   an image over both colours, and a shadow
+   --bar, --bar-radius            the scrollbar's handle
+   --bar-color                    the same in Firefox, which only takes a colour
+   --panel-radius, --panel-trim, --panel-shade
+   --button-radius, --button-trim, --button-shade
+   --play-trim, --play-ring
+
+   The defaults sit where each is used, as the accent differs between pages. */
+
+/* Listeners who set their own colours keep their browser's own sliders. */
+@media (forced-colors: none) {
+  .control-slider {
+    --size: var(--knob-size, 1.25rem);
+    /* --level, 0..1, comes from slider.tsx. The colours meet mid-handle. */
+    --reach: calc(var(--size) / 2 + var(--level, 0) * (100% - var(--size)));
+    --none: linear-gradient(transparent, transparent);
+    --rail:
+      var(--track-grain, var(--none)),
+      linear-gradient(
+        to right,
+        var(--track-full, var(--accent)) var(--reach),
+        var(--track-empty, color-mix(in srgb, var(--ctp-text) 24%, transparent))
+          0
+      );
+    --handle: var(
+      --knob,
+      radial-gradient(
+        closest-side,
+        var(--ctp-base) 52%,
+        var(--accent) 58% 94%,
+        transparent
+      )
+    );
+    appearance: none;
+    height: 2rem;
+    margin: 0;
+    background: none;
+  }
+
+  .control-slider::-webkit-slider-runnable-track {
+    height: var(--track-size, 0.375rem);
+    border-radius: var(--track-radius, 999px);
+    background: var(--rail);
+    box-shadow: var(--track-shade, none);
+  }
+  .control-slider::-moz-range-track {
+    height: var(--track-size, 0.375rem);
+    border-radius: var(--track-radius, 999px);
+    background: var(--rail);
+    box-shadow: var(--track-shade, none);
+  }
+
+  .control-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--size);
+    height: var(--size);
+    margin-top: calc((var(--track-size, 0.375rem) - var(--size)) / 2);
+    background: var(--handle) center / contain no-repeat;
+  }
+  .control-slider::-moz-range-thumb {
+    width: var(--size);
+    height: var(--size);
+    border: 0;
+    border-radius: 0;
+    background: var(--handle) center / contain no-repeat;
+  }
+}
+
+/* The page's scrollbar. Touch screens keep theirs, which hides itself. */
+@media (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 14px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--ctp-mantle);
+  }
+  html::-webkit-scrollbar-thumb {
+    border: 3px solid var(--ctp-mantle);
+    border-radius: var(--bar-radius, 999px);
+    background: var(--bar, var(--ctp-overlay)) padding-box;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--bar-color, var(--ctp-overlay)) var(--ctp-mantle);
+  }
+}
+
+/* Panels of controls, and every shared Button. */
+[data-look] .control-panel {
+  border-radius: var(--panel-radius, 1rem);
+  background-image: var(--panel-trim, none);
+  box-shadow: var(--panel-shade, 0 0 transparent), var(--card-shadow);
+}
+[data-look] .control-button {
+  border-radius: var(--button-radius, 0.5rem);
+  background-image: var(--button-trim, none);
+  box-shadow: var(--button-shade, none);
+}
+
+/* The big play button, always in its own Soundscape's look. */
+.control-play {
+  background: var(--play-trim, none) var(--scene);
+  box-shadow:
+    var(--play-ring, 0 0 transparent),
+    0 0 60px var(--scene);
+}

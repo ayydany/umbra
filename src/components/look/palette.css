@@ -1,0 +1,53 @@
+/* Registered as colours so that they can fade. */
+@property --ctp-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4c4f69;
+}
+@property --ctp-subtext {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6c6f85;
+}
+@property --ctp-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6e9ef;
+}
+@property --ctp-base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #eff1f5;
+}
+@property --ctp-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --ctp-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ccd0da;
+}
+
+/* Every look is dark, whatever the device's theme: Catppuccin Mocha, as in
+   global.css, which each look then tints. */
+[data-look] {
+  color-scheme: dark;
+  --ctp-mauve: #cba6f7;
+  --ctp-teal: #94e2d5;
+  --ctp-peach: #fab387;
+  --ctp-green: #a6e3a1;
+  --ctp-red: #f38ba8;
+  --ctp-blue: #89b4fa;
+  --ctp-text: #cdd6f4;
+  --ctp-subtext: #bac2de;
+  --ctp-overlay: #7f849c;
+  --ctp-surface: #313244;
+  --ctp-base: #11111b;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+  --ctp-card: rgb(24 24 37 / 85%);
+  --ctp-border: rgb(205 214 244 / 18%);
+  --card-shadow: 0 18px 45px rgb(0 0 0 / 24%);
+}

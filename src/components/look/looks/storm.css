@@ -1,0 +1,525 @@
+/* Storm: the top room of a crooked tower. Cold slate through the leaded
+   window, warm firelight on the stone and wood around it. */
+[data-look="storm"] {
+  --ctp-base: #14151b;
+  --ctp-crust: #0c0d12;
+  --ctp-mantle: #181920;
+  --ctp-surface: #33323b;
+  --ctp-card: rgb(23 22 28 / 88%);
+  --ctp-border: rgb(244 205 178 / 17%);
+  --ctp-text: #e3e2ea;
+  --ctp-subtext: #d0d0db;
+
+  /* A corked flask, sliding along a glass tube of what it is brewing. */
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8v5a9.5 9.5 0 1 0 6 0V8z' fill='%232a303c' stroke='%23d5e0ee' stroke-width='1.8'/%3E%3Cpath d='M8 20.5h16a8 8 0 0 1-16 0z' fill='%23ffab73'/%3E%3Ccircle cx='14' cy='23.5' r='1.2' fill='%23ffe3cc'/%3E%3Ccircle cx='18.5' cy='24.5' r='.9' fill='%23ffe3cc'/%3E%3Cpath d='M12.5 3h7v5h-7z' fill='%23a9764c'/%3E%3C/svg%3E");
+  --knob-size: 2rem;
+  --track-size: 0.625rem;
+  --track-empty: rgb(190 210 235 / 12%);
+  --track-grain:
+    linear-gradient(rgb(255 255 255 / 45%) 12%, transparent 38%),
+    radial-gradient(
+        circle at 9px 6px,
+        rgb(255 255 255 / 45%) 1px,
+        transparent 1.6px
+      )
+      0 0 / 29px 100%;
+  --track-shade: 0 0 0 1px rgb(205 220 238 / 50%);
+  --bar: linear-gradient(to right, #6b5140, #a9764c 35%, #5a4232);
+  --bar-radius: 4px;
+  --bar-color: #a9764c;
+  /* Panels are arched like the windows; buttons are labels off a jar. */
+  --panel-radius: 1.75rem 1.75rem 4px 4px;
+  --button-radius: 0.75rem 0.75rem 3px 3px;
+  --button-shade:
+    inset 0 0 0 2px rgb(12 13 18 / 55%), inset 0 0 0 3px rgb(250 179 135 / 28%);
+  /* Light on the shoulder of a round flask. */
+  --play-trim: radial-gradient(
+    ellipse 26% 14% at 32% 20%,
+    rgb(255 255 255 / 75%),
+    transparent
+  );
+  --play-ring:
+    0 0 0 5px rgb(205 220 238 / 14%), 0 0 0 6px rgb(205 220 238 / 65%);
+  /* Its door is one of the tower's windows, in an oak frame. */
+  --portal-shape: 50% 50% 4px 4px / 48% 48% 4px 4px;
+  --portal-frame:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0 5px,
+      rgb(20 12 8 / 35%) 5px 6px,
+      transparent 6px 11px
+    ),
+    linear-gradient(100deg, #a4673f, #5d3d2a 40%, #43302a);
+  --portal-trim: 0 0 0 2px #1b1311, 0 0 0 3px rgb(250 179 135 / 40%);
+}
+
+.storm {
+  /* How high the bench top is, and the glassware on it. */
+  --storm-bench: 15.5cqh;
+  --storm-ware: 17.4cqmin;
+  position: absolute;
+  inset: 0;
+  background: #100d0e;
+}
+/* On a phone it is raised to the gap beside the play button. */
+@container (max-aspect-ratio: 3/4) {
+  .storm {
+    --storm-bench: 34cqh;
+    --storm-ware: 22cqmin;
+    --storm-side: 5%;
+  }
+}
+/* In a card the text covers the lower half, so the bench is up behind it. */
+@container (max-height: 440px) {
+  .storm {
+    --storm-bench: 54cqh;
+    --storm-ware: min(38cqh, 34cqw);
+  }
+}
+
+/* Everything beyond the glass. */
+.storm-view {
+  position: absolute;
+  inset: 0 10% var(--storm-bench);
+  overflow: hidden;
+  background: linear-gradient(#1b2432, #2b394b 50%, #42556b 72%, #6b8099);
+}
+
+/* Torn cloud, blown along by half its width, which is one tile. */
+.storm-cloud {
+  position: absolute;
+  inset: -8% 0 22%;
+  width: 400%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'%3E%3CradialGradient id='c'%3E%3Cstop stop-color='%230f1620'/%3E%3Cstop offset='.5' stop-color='%230f1620' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%230f1620' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cg fill='url(%23c)'%3E%3Cellipse cx='190' cy='70' rx='190' ry='62'/%3E%3Cellipse cx='330' cy='120' rx='170' ry='44'/%3E%3Cellipse cx='560' cy='60' rx='210' ry='70'/%3E%3Cellipse cx='690' cy='150' rx='150' ry='38'/%3E%3Cellipse cx='840' cy='90' rx='160' ry='58'/%3E%3Cellipse cx='450' cy='210' rx='130' ry='26'/%3E%3Cellipse cx='860' cy='220' rx='120' ry='24'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 50% 100%;
+  animation: storm-blow 190s linear infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.storm-cloud-low {
+  inset: 14% 0 4%;
+  width: 260%;
+  opacity: 0.7;
+  animation-duration: 97s;
+}
+
+.storm-town {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(26cqmin, 42%);
+}
+
+/* Lightning behind the clouds: one swell of cold light and a fainter echo. */
+.storm-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 65% 62% at 76% 82%,
+    rgb(190 208 230 / 68%),
+    rgb(150 176 208 / 30%) 50%,
+    transparent
+  );
+  opacity: 0;
+  animation: storm-flash 149s linear infinite;
+  animation-delay: calc(-25s + var(--look-offset, 0s));
+}
+
+/* Sheets of rain, each sliding one tile along its own slant. Ten falls make
+   one cycle, because every cycle's end wakes the main thread. */
+.storm-rain {
+  --tile: 60cqh;
+  position: absolute;
+  inset: calc(-1.4 * var(--tile)) -30cqh -20cqh;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3ClinearGradient id='r' x2='0' y2='1'%3E%3Cstop stop-color='%23c3d3e6' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23c3d3e6'/%3E%3C/linearGradient%3E%3Cg fill='url(%23r)'%3E%3Cpath d='M22 40h1.6v120h-1.6zM61 330h1.6v150h-1.6zM98 150h1.6v90h-1.6zM133 420h1.6v130h-1.6zM158 20h1.6v140h-1.6zM187 260h1.6v110h-1.6zM214 470h1.6v100h-1.6zM243 90h1.6v150h-1.6zM276 350h1.6v120h-1.6zM40 510h1.6v70h-1.6z'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / calc(var(--tile) / 2) var(--tile);
+  transform: rotate(var(--slant));
+  --ten-falls: linear(
+    0,
+    1 10%,
+    0 10%,
+    1 20%,
+    0 20%,
+    1 30%,
+    0 30%,
+    1 40%,
+    0 40%,
+    1 50%,
+    0 50%,
+    1 60%,
+    0 60%,
+    1 70%,
+    0 70%,
+    1 80%,
+    0 80%,
+    1 90%,
+    0 90%,
+    1
+  );
+  animation: storm-rain var(--fall) var(--ten-falls) infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.storm-rain-far {
+  --tile: 34cqh;
+  --slant: 13deg;
+  --fall: 13s;
+  opacity: 0.3;
+}
+.storm-rain-mid {
+  --tile: 61cqh;
+  --slant: 16deg;
+  --fall: 15s;
+  opacity: 0.44;
+}
+/* The nearest sheet comes and goes with the gusts. */
+.storm-rain-near {
+  --tile: 118cqh;
+  --slant: 20deg;
+  --fall: 17s;
+  opacity: 0.4;
+  animation:
+    storm-rain var(--fall) var(--ten-falls) infinite,
+    storm-gust 29s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+
+/* Diamond panes. */
+.storm-leads {
+  --lead: rgb(10 12 17 / 70%) 0 clamp(1px, 0.3cqmin, 2.5px);
+  --pane: clamp(15px, 5.4cqmin, 54px);
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(58deg, var(--lead), transparent 0 var(--pane)),
+    repeating-linear-gradient(-58deg, var(--lead), transparent 0 var(--pane));
+}
+
+/* A drop that slips down the glass in fits and starts, trailing water. */
+.storm-drop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(2px, 0.45cqmin, 4px);
+  height: clamp(12px, 5cqmin, 44px);
+  border-radius: 99px;
+  background: linear-gradient(transparent, rgb(190 208 228 / 30%) 92%, #c5d5e6);
+  opacity: 0;
+  animation: storm-drop var(--time) linear infinite;
+  animation-delay: calc(var(--delay) + var(--look-offset, 0s));
+}
+
+.storm-room {
+  position: absolute;
+  inset: 0 0 var(--storm-bench);
+  width: 100%;
+  height: calc(100% - var(--storm-bench));
+  overflow: visible;
+  /* As crooked as the rest of the tower. */
+  rotate: -1.3deg;
+}
+.storm-reveal {
+  fill: none;
+  stroke: #0b0b10;
+  stroke-width: clamp(4px, 2.2cqmin, 24px);
+  vector-effect: non-scaling-stroke;
+}
+.storm-wall {
+  fill: #1a181d;
+  stroke: #45464f;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.storm-wood {
+  fill: #241b18;
+}
+.storm-gaps {
+  fill: none;
+  stroke: #0c0908;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.storm-joints {
+  fill: none;
+  stroke: #09080b;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.storm-iron {
+  fill: #0b0a0d;
+}
+
+/* The hearth, out of sight to the left: its light on stone and wood, and a
+   little of it in the air. */
+.storm-firelight {
+  animation: storm-breathe 23s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.storm-hearth {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 62%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse at 0 100%,
+    color-mix(in srgb, var(--scene) 40%, transparent),
+    rgb(214 110 58 / 16%) 40%,
+    transparent 70%
+  );
+  animation: storm-breathe 31s ease-in-out infinite;
+  animation-delay: calc(-4s + var(--look-offset, 0s));
+}
+
+.storm-bench {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--storm-bench);
+  background:
+    linear-gradient(90deg, rgb(226 122 66 / 38%), transparent 60%),
+    linear-gradient(#3a2c27, #1d1614 7%, #0f0c0d 9%, #171213 40%, #0d0b0d);
+}
+
+.storm-notes {
+  position: absolute;
+  left: 15.5%;
+  bottom: var(--storm-bench);
+  height: calc(var(--storm-ware) * 0.5);
+  overflow: visible;
+}
+.storm-pages {
+  fill: #a5714c;
+}
+.storm-lines {
+  fill: none;
+  stroke: #5b3a28;
+  stroke-width: 1.5;
+}
+.storm-feather {
+  fill: #7d5f52;
+}
+@container (max-width: 700px) or (max-height: 440px) {
+  .storm-notes {
+    display: none;
+  }
+}
+
+.storm-ware {
+  position: absolute;
+  right: var(--storm-side, 13%);
+  bottom: var(--storm-bench);
+  height: var(--storm-ware);
+  aspect-ratio: 600 / 230;
+}
+.storm-ware svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.storm-solid {
+  fill: #0b0a0e;
+}
+.storm-glass {
+  fill: rgb(14 20 30 / 35%);
+  stroke: #a9bdd3;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.storm-shine {
+  fill: none;
+  stroke: #e4eef8;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.storm-liquid {
+  fill: #c9682f;
+}
+.storm-tincture {
+  fill: #3f6a66;
+}
+
+/* The lamp's light in the brew, its flame, and the bubbles. */
+.storm-simmer {
+  position: absolute;
+  left: 17.7%;
+  bottom: 24%;
+  width: 14.6%;
+  height: 24%;
+  border-radius: 20% 20% 50% 50% / 10% 10% 90% 90%;
+  background: radial-gradient(ellipse at 50% 100%, #ffd9a0, transparent 70%);
+  animation: storm-breathe 19s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.storm-flame {
+  position: absolute;
+  left: 23.8%;
+  bottom: 9%;
+  width: 2.4%;
+  height: 12%;
+  border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%;
+  background: linear-gradient(#ffb469, #ffe7bd 70%, #7fa6d6);
+  transform-origin: 50% 100%;
+  animation: storm-flame 17s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.storm-bubble {
+  position: absolute;
+  left: var(--x);
+  bottom: 26%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe6c4;
+  opacity: 0;
+  animation: storm-bubble var(--time) linear infinite;
+  animation-delay: calc(var(--delay) + var(--look-offset, 0s));
+}
+
+@keyframes storm-blow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes storm-rain {
+  from {
+    transform: rotate(var(--slant));
+  }
+  to {
+    transform: rotate(var(--slant)) translateY(var(--tile));
+  }
+}
+@keyframes storm-gust {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  35% {
+    opacity: 0.12;
+  }
+  70% {
+    opacity: 0.48;
+  }
+}
+@keyframes storm-drop {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  6%,
+  18% {
+    opacity: 0.75;
+    transform: translateY(2cqh);
+  }
+  30%,
+  41% {
+    transform: translateY(19cqh);
+  }
+  47%,
+  55% {
+    transform: translateY(25cqh);
+  }
+  66% {
+    opacity: 0.75;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateY(56cqh);
+  }
+}
+/* A second to rise, and only once every couple of minutes. */
+@keyframes storm-flash {
+  0%,
+  96.8% {
+    opacity: 0;
+  }
+  97.5% {
+    opacity: 0.65;
+  }
+  98.2% {
+    opacity: 0.2;
+  }
+  98.8% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Uneven, as fire is. */
+@keyframes storm-breathe {
+  0%,
+  26%,
+  58%,
+  100% {
+    opacity: 1;
+  }
+  11% {
+    opacity: 0.7;
+  }
+  38%,
+  44% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.68;
+  }
+  71% {
+    opacity: 0.74;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.66;
+  }
+}
+@keyframes storm-flame {
+  0%,
+  30%,
+  64%,
+  100% {
+    transform: none;
+  }
+  12%,
+  78% {
+    transform: scale(0.92, 0.84) rotate(-3deg);
+  }
+  22%,
+  55% {
+    transform: scale(1.04, 1.1) rotate(2deg);
+  }
+  42%,
+  90% {
+    transform: scale(0.96, 0.92) rotate(3deg);
+  }
+}
+/* Three rises, then a rest. */
+@keyframes storm-bubble {
+  0%,
+  17%,
+  17.1%,
+  41%,
+  41.1%,
+  58%,
+  100% {
+    opacity: 0;
+  }
+  3%,
+  15%,
+  26%,
+  39%,
+  44%,
+  56% {
+    opacity: 0.9;
+  }
+  0%,
+  17.1%,
+  41.1% {
+    transform: none;
+  }
+  17%,
+  41%,
+  58%,
+  100% {
+    transform: translateY(calc(var(--storm-ware) * -0.2));
+  }
+}

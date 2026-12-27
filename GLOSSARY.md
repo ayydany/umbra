@@ -8,6 +8,10 @@ Umbra plays endless, themed ambient scenes ("Wizard in a Dungeon", "Lovecraftian
 A named scene that the listener plays, made of **Beds** and **Events**.
 _Avoid_: Scene, preset, track, ambience
 
+**Look**:
+The moving picture and colours a **Soundscape** gives its card, and the whole website while it plays.
+_Avoid_: Theme, skin, backdrop, background
+
 **Bed**:
 A sound in a **Soundscape** that plays continuously for as long as it is playing.
 _Avoid_: Loop, layer, background

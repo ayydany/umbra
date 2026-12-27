@@ -1,0 +1,431 @@
+/* Glade: deep green shade under old oaks, looking towards a clearing full
+   of late sun, where a spring wells up and something keeps you company. */
+[data-look="glade"] {
+  --ctp-text: #f5f7e8;
+  --ctp-subtext: #dfe7cd;
+  --ctp-surface: #263a28;
+  --ctp-base: #101c13;
+  --ctp-mantle: #0c170f;
+  --ctp-crust: #08110a;
+  --ctp-card: rgb(15 27 18 / 86%);
+  --ctp-border: rgb(222 232 180 / 18%);
+
+  /* An acorn, rolled along a leafy branch. */
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 14c0 8 5 13 9 16 4-3 9-8 9-16z' fill='%23d9a94e'/%3E%3Cpath d='M11 15c0 5 2 9 4 12-4-3-6-7-6-12z' fill='%23f3d58c'/%3E%3Cpath d='M5 14c0-6 5-9 11-9s11 3 11 9c0 2-22 2-22 0z' fill='%237a5230'/%3E%3Cpath d='M8 12h16M10 9h12' stroke='%235a3a20' stroke-width='1.5'/%3E%3Cpath d='M16 5c0-2 1-3 3-4' fill='none' stroke='%237a5230' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --knob-size: 1.75rem;
+  --track-size: 0.625rem;
+  --track-full: #7fb25a;
+  --track-empty: #4a3a26;
+  --track-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M1 5c3-5 8-5 10-1-3 4-7 4-10 1zM13 6c3-5 8-5 10-1-3 4-7 5-10 1z' fill='%23f2ffd6' fill-opacity='.32'/%3E%3Cpath d='M1 5h10M13 6l10-1' stroke='%230c1a0e' stroke-opacity='.5' stroke-width='.8'/%3E%3C/svg%3E")
+    0 50% / 24px 100% repeat-x;
+  --bar: linear-gradient(to right, #4a3a26, #8a6a42 40%, #3d2f1e);
+  --bar-color: #8a6a42;
+  /* Panels and buttons are cut like leaves, pointed at two corners. */
+  --panel-radius: 2rem 6px;
+  --panel-shade: inset 0 0 0 1px rgb(222 232 180 / 8%);
+  --button-radius: 1rem 3px;
+  --button-shade: inset 0 0 0 2px rgb(8 17 10 / 45%);
+  --play-ring: 0 0 0 5px rgb(8 17 10 / 55%), 0 0 0 7px rgb(222 232 180 / 45%);
+  /* Its door is a gap in an old trunk, worn smooth and never quite even. */
+  --portal-shape: 58% 42% 2.5rem 1.25rem / 40% 32% 2rem 1.5rem;
+  --portal-frame:
+    repeating-linear-gradient(
+      84deg,
+      transparent 0 6px,
+      rgb(18 12 6 / 45%) 6px 7px,
+      transparent 7px 10px,
+      rgb(166 200 110 / 16%) 10px 12px
+    ),
+    linear-gradient(160deg, #6f8045, #5b4529 30%, #3b2c1a 75%, #4f6236);
+  --portal-trim: 0 0 0 2px #17110a, 0 0 0 3px rgb(166 200 110 / 35%);
+}
+
+/* The clearing: gold where the sun comes in, moss, then shade. */
+.glade {
+  --sway: 11s;
+  --sun: #ecd583;
+  --sunlit: #a9ab56;
+  --beam: 62%;
+  --lit: 0.45;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      58cqmax 75cqh at 84% 32%,
+      var(--sun) 0%,
+      var(--sunlit) 22%,
+      #557540 45%,
+      #29492a 72%,
+      transparent 100%
+    ),
+    linear-gradient(#1a3320, #14281a);
+}
+
+.glade > * {
+  position: absolute;
+}
+
+/* A phone has text right across the clearing, so less sun reaches it. */
+@container (max-aspect-ratio: 1) {
+  .glade {
+    --sun: #6a6b3a;
+    --sunlit: #536232;
+    --beam: 16%;
+    --lit: 0.22;
+  }
+}
+
+/* Grass in full sun, and the trees beyond it, paler the farther they are. */
+.glade .meadow {
+  inset: 56% 0 0;
+  background: radial-gradient(
+    70cqmax 22cqh at 78% 54%,
+    #b9b45c,
+    rgb(111 143 64 / 80%) 40%,
+    transparent
+  );
+}
+.glade .far-trees {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  translate: 0 -14%;
+  overflow: visible;
+}
+.glade .far-trees path:nth-of-type(1) {
+  fill: #55733c;
+  opacity: 0.6;
+}
+.glade .far-trees path:nth-of-type(2) {
+  fill: #1f3c24;
+  opacity: 0.85;
+}
+.glade .far-trees path:nth-of-type(3) {
+  fill: #a9a858;
+  opacity: var(--lit);
+}
+
+/* Shafts of sun, slanting in over the right-hand boughs. */
+.glade .shaft {
+  top: -20cqh;
+  left: calc(var(--x) * 1%);
+  width: calc(var(--width) * 1cqmin);
+  height: 135cqh;
+  rotate: 24deg;
+  transform-origin: top;
+  background: radial-gradient(
+    50% 64% at 50% 34%,
+    rgb(250 226 150 / var(--beam)),
+    rgb(240 214 130 / calc(var(--beam) * 0.45)) 45%,
+    transparent
+  );
+  opacity: 0.8;
+  animation: glade-shaft calc(var(--breath) * 1s) ease-in-out infinite alternate;
+  animation-delay: var(--look-offset, 0s);
+}
+
+/* The shade of leaves too high to see. */
+.glade .canopy {
+  inset: 0 0 auto;
+  height: 34cqmin;
+  background: linear-gradient(
+    rgb(13 29 16 / 88%),
+    rgb(13 29 16 / 70%) 45%,
+    rgb(13 29 16 / 25%) 76%,
+    transparent
+  );
+}
+
+/* The near bank, in shade, and the spring welling up in it. */
+.glade .bank {
+  inset: auto 0 0;
+  width: 100%;
+  height: 27%;
+  fill: #15301b;
+}
+.glade .spring {
+  right: 26cqmin;
+  bottom: 2cqh;
+  width: 62cqmin;
+  height: 16cqmin;
+}
+.glade .spring > * {
+  position: absolute;
+}
+.glade .water {
+  inset: 14% 5% 6%;
+  border-radius: 52% 48% 58% 42% / 46% 54% 46% 54%;
+  background: radial-gradient(
+    55% 60% at 58% 30%,
+    #d8c67c,
+    #6d8a4a 40%,
+    #1d3f2a 85%
+  );
+}
+.glade .spring svg {
+  inset: 0;
+}
+.glade .ripple {
+  inset: 15% 30% 25% 25%;
+  border: 1px solid rgb(250 236 180 / 60%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: glade-ripple 7s linear infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .ripple + .ripple {
+  animation-delay: calc(-3.5s + var(--look-offset, 0s));
+}
+.glade .glint {
+  left: 40%;
+  top: 34%;
+  width: 30%;
+  height: 3px;
+  background: radial-gradient(closest-side, #fff3c4, transparent);
+  opacity: 0.7;
+  animation: glade-glint 5s ease-in-out infinite alternate;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .glint + .glint {
+  left: 24%;
+  top: 62%;
+  width: 22%;
+  animation-duration: 6.5s;
+}
+
+/* A stag made of the light it stands in, there for a few breaths. */
+.glade .stag {
+  left: 73%;
+  bottom: 22%;
+  height: 16cqmin;
+  fill: #fff2c0;
+  opacity: 0;
+  animation: glade-stag 97s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+/* On a phone the page covers the meadow, so it stands farther back. */
+@container (max-aspect-ratio: 1) {
+  .glade .stag {
+    bottom: 33%;
+  }
+}
+.glade .antlers {
+  fill: none;
+  stroke: #fff2c0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Trunks near enough to lean on. */
+.glade .trunk {
+  left: -4cqmin;
+  top: 0;
+  width: 27cqmin;
+  height: 100%;
+  fill: #0d1a10;
+}
+.glade .bark {
+  fill: #21381f;
+}
+.glade .right-trunk {
+  left: auto;
+  right: -6cqmin;
+  scale: -1 1;
+}
+
+/* What a traveller has put down, against the right-hand trunk. */
+.glade .pack {
+  right: 12cqmin;
+  bottom: 5cqh;
+  height: 25cqmin;
+}
+
+/* Ferns either side, nodding. */
+.glade .fern {
+  left: 4cqmin;
+  bottom: -5cqmin;
+  width: 42cqmin;
+  fill: #1f4424;
+  transform-origin: 48% 100%;
+  animation: glade-sway 9s ease-in-out infinite alternate;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .fern + .fern {
+  left: auto;
+  right: -12cqmin;
+  width: 36cqmin;
+  fill: #16331c;
+  animation-duration: 12s;
+}
+
+/* Oak boughs overhead: lit through at the back, dark close by. */
+.glade .bough {
+  --leaf: #0f2413;
+  --lit: #4f7a34;
+  top: -2cqmin;
+  overflow: visible;
+  fill: var(--leaf);
+  animation: glade-sway var(--sway) ease-in-out infinite alternate;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .bough path:nth-of-type(3) {
+  fill: color-mix(in oklab, var(--leaf) 70%, var(--lit));
+}
+.glade .bough path:nth-of-type(4) {
+  fill: color-mix(in oklab, var(--leaf) 86%, var(--lit));
+}
+.glade .bough .twigs {
+  fill: none;
+  stroke: #0b170d;
+  stroke-width: 5;
+}
+.glade .ribs {
+  fill: none;
+  stroke: #0b170d;
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+.glade .left-bough {
+  left: -2cqmin;
+  width: 66cqmin;
+  transform-origin: 0 0;
+}
+.glade .right-bough {
+  right: -2cqmin;
+  width: 56cqmin;
+  transform-origin: 100% 0;
+  --sway: 14s;
+}
+.glade .far-bough {
+  --leaf: #5f7d36;
+  --lit: #b8b858;
+  right: 16cqmin;
+  width: 60cqmin;
+  transform-origin: 100% 0;
+  opacity: 0.8;
+  --sway: 8s;
+}
+
+/* Motes, turning over in the sun. */
+.glade .mote {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 0.5cqmin;
+  min-width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fbe9b0;
+  opacity: 0.5;
+  animation: glade-mote calc(var(--drift) * 1s) linear infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+
+/* Sprites: they wander, and wink out when looked at for long. */
+.glade .sprite {
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 3cqmin;
+  min-width: 14px;
+  animation: glade-wander calc(var(--drift) * 1s) ease-in-out infinite alternate;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .sprite svg {
+  display: block;
+  fill: rgb(226 250 200 / 75%);
+  animation: glade-wink calc(var(--wink) * 1s) ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.glade .sprite circle {
+  fill: #fffbe0;
+}
+
+@keyframes glade-shaft {
+  from {
+    opacity: 0.45;
+    translate: -1.5cqmin 0;
+  }
+  to {
+    opacity: 1;
+    translate: 1.5cqmin 0;
+  }
+}
+/* `transform`, because Chrome runs `rotate` and `scale` on an <svg> on the
+   main thread. */
+@keyframes glade-sway {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+@keyframes glade-ripple {
+  from {
+    opacity: 0.7;
+    scale: 0.15;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@keyframes glade-glint {
+  from {
+    opacity: 0.25;
+    scale: 0.7 1;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+@keyframes glade-stag {
+  0%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  88%,
+  93% {
+    opacity: 0.6;
+  }
+}
+@keyframes glade-mote {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.8;
+  }
+  to {
+    translate: -14cqmin 18cqmin;
+  }
+}
+@keyframes glade-wander {
+  25% {
+    translate: -8cqmin 5cqmin;
+  }
+  50% {
+    translate: 4cqmin 9cqmin;
+  }
+  75% {
+    translate: 11cqmin -2cqmin;
+  }
+  to {
+    translate: 3cqmin -8cqmin;
+  }
+}
+@keyframes glade-wink {
+  0%,
+  55%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  65%,
+  85% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}

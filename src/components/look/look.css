@@ -1,0 +1,113 @@
+@import "./palette.css";
+@import "./portal.css";
+@import "./looks/lava.css";
+@import "./looks/dungeon.css";
+@import "./looks/deep.css";
+@import "./looks/storm.css";
+@import "./looks/glade.css";
+
+/* The site changes clothes quickly, so text is never caught halfway between
+   dark and light for long. The picture behind it takes its time. */
+:root {
+  transition-property:
+    --ctp-text, --ctp-subtext, --ctp-surface, --ctp-base, --ctp-card,
+    --ctp-border;
+  transition-duration: 0.8s;
+}
+
+.site-look {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* It waits for an open panel's own picture to thin out first. */
+  transition: opacity 2.5s ease-in-out 0.5s;
+}
+
+.site-look[data-leaving] {
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+
+@starting-style {
+  .site-look {
+    opacity: 0;
+  }
+}
+
+/* A panel with a look of its own, whatever the rest of the site wears. */
+.look-panel {
+  position: relative;
+  isolation: isolate;
+  color: var(--ctp-text);
+  background: var(--ctp-base);
+  box-shadow: var(--card-shadow);
+  text-shadow: 0 1px 12px var(--ctp-crust);
+  transition:
+    background-color 0.9s,
+    box-shadow 0.9s;
+}
+
+.look-panel .look-art {
+  z-index: -1;
+  transition:
+    opacity 0.9s ease-in-out,
+    visibility 0.9s;
+}
+
+/* An open panel lets the site's own picture through: same look, no frame.
+   It holds on until the page around it has gone dark, so its light text
+   never sits on a light page. */
+.look-panel[data-open] {
+  background-color: transparent;
+  box-shadow: none;
+  transition-delay: 0.3s;
+}
+
+.look-panel[data-open] .look-art {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0.3s;
+}
+
+/* Hidden, so not worth the work of moving. */
+.look-panel[data-open] .look-art * {
+  animation-play-state: paused;
+}
+
+/* Looks size themselves in cqw, cqh and cqmin, so one drawing suits a card
+   and a whole window. */
+.look-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* It clips itself, so a panel's glowing buttons can spill over its edge. */
+  border-radius: inherit;
+  pointer-events: none;
+  container-type: size;
+}
+
+/* Keeps text readable over every picture. */
+.look-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ctp-crust) 80%, transparent),
+    transparent 85%
+  );
+}
+
+.site-look .look-art::after {
+  background: color-mix(in srgb, var(--ctp-crust) 25%, transparent);
+}
+
+/* Without motion a look is a still picture: how it is drawn before any
+   animation applies. */
+@media (prefers-reduced-motion: reduce) {
+  .look-art *,
+  .look-art *::before,
+  .look-art *::after {
+    animation: none !important;
+  }
+}

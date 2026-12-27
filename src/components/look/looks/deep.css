@@ -1,0 +1,478 @@
+[data-look="deep"] {
+  --ctp-text: #d3e4e8;
+  --ctp-subtext: #a8c0c7;
+  --ctp-surface: #17313a;
+  --ctp-base: #071219;
+  --ctp-mantle: #0a1a21;
+  --ctp-crust: #03090d;
+  --ctp-card: rgb(8 21 28 / 86%);
+  --ctp-border: rgb(148 210 213 / 17%);
+
+  /* The boat's lantern, hung on a wet rope. */
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 8a5 5 0 0 1 10 0' fill='none' stroke='%23c9a765' stroke-width='2'/%3E%3Cpath d='M9 12h14v13H9z' fill='%23ffd48a'/%3E%3Cpath d='M16 14c3 4 3 9 0 10-3-1-3-6 0-10z' fill='%23fff6dc'/%3E%3Cpath d='M11 7h10l4 5H7zM7 25h18v4H7z' fill='%23c9a765'/%3E%3Cpath d='M9.5 12v13M22.5 12v13' stroke='%238d713e' stroke-width='2'/%3E%3C/svg%3E");
+  --knob-size: 1.75rem;
+  --track-size: 0.5rem;
+  --track-empty: #4c5650;
+  --track-grain: repeating-linear-gradient(
+    115deg,
+    rgb(3 9 13 / 60%) 0 2px,
+    transparent 2px 4px,
+    rgb(255 255 255 / 22%) 4px 5px,
+    transparent 5px 8px
+  );
+  --track-shade: 0 2px 3px rgb(0 0 0 / 50%);
+  --bar: repeating-linear-gradient(-35deg, #55706f 0 5px, #263b3d 5px 8px);
+  --bar-color: #55706f;
+  /* Panels and buttons are plates off the hull, riveted on. */
+  --panel-radius: 8px;
+  --panel-trim:
+    radial-gradient(
+      circle at 9px 9px,
+      #6d8b8d 2px,
+      transparent calc(2px + 0.6px)
+    ),
+    radial-gradient(
+      circle at 9px calc(100% - 9px),
+      #6d8b8d 2px,
+      transparent calc(2px + 0.6px)
+    ),
+    radial-gradient(
+      circle at calc(100% - 9px) 9px,
+      #6d8b8d 2px,
+      transparent calc(2px + 0.6px)
+    ),
+    radial-gradient(
+      circle at calc(100% - 9px) calc(100% - 9px),
+      #6d8b8d 2px,
+      transparent calc(2px + 0.6px)
+    );
+  --panel-shade: inset 0 0 0 3px rgb(3 9 13 / 45%);
+  --button-radius: 5px;
+  --button-trim:
+    radial-gradient(
+      circle at 5px 5px,
+      rgb(160 196 196 / 75%) 1.1px,
+      transparent calc(1.1px + 0.6px)
+    ),
+    radial-gradient(
+      circle at 5px calc(100% - 5px),
+      rgb(160 196 196 / 75%) 1.1px,
+      transparent calc(1.1px + 0.6px)
+    ),
+    radial-gradient(
+      circle at calc(100% - 5px) 5px,
+      rgb(160 196 196 / 75%) 1.1px,
+      transparent calc(1.1px + 0.6px)
+    ),
+    radial-gradient(
+      circle at calc(100% - 5px) calc(100% - 5px),
+      rgb(160 196 196 / 75%) 1.1px,
+      transparent calc(1.1px + 0.6px)
+    );
+  --button-shade: inset 0 -2px rgb(0 0 0 / 35%);
+  /* A brass porthole. */
+  --play-ring: 0 0 0 5px #6f5a33, 0 0 0 8px #c9a765, 0 0 0 10px #4b3c20;
+  /* Its door is a watertight hatch: brass, bolted all the way round. */
+  --portal-shape: 6rem 6rem 2rem 2rem;
+  --bolt: radial-gradient(
+    circle,
+    #f0d9a6 1.5px,
+    #4b3c20 2px 2.6px,
+    transparent 3px
+  );
+  --portal-frame:
+    var(--bolt) 0 0 / 0.75rem 1.5rem repeat-y,
+    var(--bolt) 100% 0 / 0.75rem 1.5rem repeat-y,
+    var(--bolt) 0 0 / 1.5rem 0.75rem repeat-x,
+    var(--bolt) 0 100% / 1.5rem 0.75rem repeat-x,
+    linear-gradient(135deg, #b8955a, #6f5a33 45%, #a3834c 70%, #574626);
+  --portal-trim: 0 0 0 1px #2b2212, 0 0 0 3px #8d713e;
+}
+
+/* Night over a windless sea. The horizon and the boat's waterline move to
+   wherever the page leaves room: here, above a card's text. */
+.deep {
+  --horizon: 29%;
+  --sea: 41%;
+  --boat-x: 79%;
+  --boat: clamp(84px, 31cqmin, 320px);
+  --lamp: #ffc27d;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #050c12,
+    #0b1c24 calc(var(--horizon) * 0.6),
+    #23454b var(--horizon)
+  );
+}
+/* A wide, short panel: between the text and the play button. */
+@container (min-aspect-ratio: 2/1) {
+  .deep {
+    --horizon: 44%;
+    --sea: 72%;
+    --boat-x: 68%;
+    --boat: 64cqmin;
+  }
+}
+/* A phone: beside the play button. */
+@container (max-aspect-ratio: 1/1) {
+  .deep {
+    --horizon: 55%;
+    --sea: 62.5%;
+    --boat-x: 75%;
+  }
+}
+/* A portal: above the text at its foot. */
+@container (max-aspect-ratio: 1/1) and (max-height: 500px) {
+  .deep {
+    --horizon: 33%;
+    --sea: 45%;
+    --boat-x: 62%;
+    --boat: 44cqmin;
+  }
+}
+/* A whole window: under the controls. */
+@container (min-width: 700px) and (min-height: 500px) {
+  .deep {
+    --horizon: 57%;
+    --sea: 79.5%;
+    --boat-x: 80.5%;
+  }
+}
+
+.deep span,
+.deep div {
+  position: absolute;
+}
+
+/* The water, pale where it meets the fog and black where it is deep. */
+.deep .water {
+  inset: var(--horizon) 0 0;
+  background: linear-gradient(
+    to bottom,
+    #23454b,
+    #143239 12%,
+    #0e2a32 45%,
+    #071820
+  );
+}
+
+/* Three swells, so low that only their oily sheen gives them away. Each is
+   two equal tiles wide, so sliding by half loops. */
+.deep .swell {
+  left: 0;
+  width: 200%;
+  top: var(--top);
+  height: var(--height);
+  background: 0 0 / 50% 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%236fa9aa' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%236fa9aa' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%236fa9aa' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M20 14Q220 9 420 14Q220 18 20 14Z'/%3E%3Cpath d='M560 27Q800 20 1160 28Q820 33 560 27Z'/%3E%3Cpath d='M380 37Q520 33 640 37Q500 40 380 37Z'/%3E%3Cpath d='M160 51Q400 44 700 52Q420 57 160 51Z'/%3E%3Cpath d='M830 58Q960 54 1130 59Q980 62 830 58Z'/%3E%3Cpath d='M480 70Q640 66 860 71Q660 74 480 70Z'/%3E%3Cpath d='M40 83Q260 76 600 84Q300 89 40 83Z'/%3E%3Cpath d='M760 93Q960 88 1180 93Q980 97 760 93Z'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: var(--opacity);
+  animation: deep-roll var(--roll) linear var(--look-offset, 0s) infinite;
+  --top: calc(var(--horizon) + 1%);
+  --height: 7%;
+  --opacity: 0.35;
+  --roll: 260s;
+}
+.deep .swell + .swell {
+  --top: calc(var(--horizon) + 8%);
+  --height: 17%;
+  --opacity: 0.26;
+  --roll: 190s;
+  animation-direction: reverse;
+}
+.deep .swell + .swell + .swell {
+  --top: calc(var(--horizon) + 23%);
+  --height: 36%;
+  --opacity: 0.18;
+  --roll: 140s;
+  animation-direction: normal;
+}
+
+/* Now and then, something far too large for the frame passes beneath. */
+.deep .beast {
+  top: calc(var(--sea) - 5.5%);
+  left: 100%;
+  width: max(230cqw, 330cqh);
+  animation: deep-pass 420s linear var(--look-offset, 0s) infinite;
+}
+.deep .beast svg {
+  display: block;
+  overflow: visible;
+  fill: #01070b;
+  stroke: #01070b;
+  stroke-linejoin: round;
+}
+.deep .beast path {
+  opacity: 0.14;
+}
+/* It opens an eye on the way. */
+.deep .eye {
+  left: 8.6%;
+  top: 23%;
+  width: 2.2%;
+  aspect-ratio: 5/2;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #01070b 70%, transparent) 50% / 10% 90%
+      no-repeat,
+    radial-gradient(
+      closest-side,
+      #a9cfa8,
+      #4f8f7c 45%,
+      rgb(45 90 88 / 40%) 70%,
+      transparent
+    );
+  opacity: 0;
+  animation: deep-wake 420s ease-in-out var(--look-offset, 0s) infinite;
+}
+
+/* Everything of the boat hangs from the middle of its waterline. */
+.deep .boat {
+  left: calc(var(--boat-x) - var(--boat) / 2);
+  top: var(--sea);
+  width: var(--boat);
+  height: 0;
+  animation: deep-lift 420s ease-in-out var(--look-offset, 0s) infinite;
+}
+.deep .hull {
+  width: 100%;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  rotate: -0.7deg;
+  animation: deep-rock 60s ease-in-out var(--look-offset, 0s) infinite;
+}
+.deep .mirror {
+  width: 100%;
+  scale: 1 -0.8;
+  opacity: 0.5;
+}
+.deep .boat svg {
+  display: block;
+  overflow: visible;
+  fill: #02080b;
+}
+.deep .boat path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deep .rigging {
+  fill: none;
+  stroke: #02080b;
+  stroke-width: 1.8;
+}
+.deep .lit {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+/* Its one lamp, and the lamp's glow in the fog. */
+.deep .lamp,
+.deep .halo {
+  left: 32%;
+  top: 38%;
+  translate: -50% -50%;
+}
+.deep .lamp {
+  width: 4%;
+  aspect-ratio: 3/4;
+  border-radius: 30%;
+  background: radial-gradient(#fff3da, var(--lamp));
+}
+.deep .halo {
+  width: 130%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 194 125 / 50%),
+    rgb(255 184 110 / 17%) 28%,
+    rgb(255 184 110 / 5%) 60%,
+    transparent
+  );
+  animation: deep-gutter 60s ease-in-out var(--look-offset, 0s) infinite;
+}
+
+/* The lamp again, in broken pieces on the water. */
+.deep .streak {
+  left: 32%;
+  height: 1.1cqmin;
+  translate: -50%;
+  background: radial-gradient(
+    closest-side,
+    var(--lamp),
+    rgb(255 184 110 / 55%) 45%,
+    transparent
+  );
+  animation: deep-shimmer 60s ease-in-out var(--look-offset, 0s) infinite;
+}
+.deep .streak:nth-child(even) {
+  animation-direction: reverse;
+}
+
+/* The dredge line, going down for longer than anyone has measured. */
+.deep .line {
+  left: 95.5%;
+  top: 0;
+  width: max(3px, 0.5cqmin);
+  margin-left: -0.2cqmin;
+  height: 30cqh;
+  background: radial-gradient(50% 100% at 50% 0, #7aa8aa, transparent);
+  transform-origin: 50% 0;
+  rotate: -9deg;
+  animation: deep-sway 30s ease-in-out var(--look-offset, 0s) infinite alternate;
+}
+/* A ring spreading from where it goes in. */
+.deep .ring {
+  left: 95.5%;
+  top: 0;
+  width: 60%;
+  aspect-ratio: 7;
+  margin: -4.3% 0 0 -30%;
+  border: 1px solid #7fb3b3;
+  border-radius: 50%;
+  opacity: 0;
+  animation: deep-ring 20s ease-out var(--look-offset, 0s) infinite;
+}
+
+/* Thin fog: one bank on the horizon, one nearer than the boat. */
+.deep .fog {
+  left: -31%;
+  width: 140%;
+  top: calc(var(--horizon) - 9%);
+  height: 18%;
+  background:
+    radial-gradient(closest-side, rgb(116 160 162 / 26%), transparent) 0 40% /
+      60% 80% no-repeat,
+    radial-gradient(closest-side, rgb(116 160 162 / 30%), transparent) 90% 60% /
+      70% 70% no-repeat;
+  animation: deep-drift 97s ease-in-out var(--look-offset, 0s) infinite
+    alternate;
+}
+.deep .boat ~ .fog {
+  top: calc(var(--sea) - 6%);
+  height: 11%;
+  opacity: 0.45;
+  animation-duration: 71s;
+}
+
+@keyframes deep-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* The small motions are several uneven beats in one shared minute, not short
+   loops: every time a loop ends, the browser's main thread wakes up. */
+@keyframes deep-rock {
+  15% {
+    rotate: 0.7deg;
+  }
+  31% {
+    rotate: -0.3deg;
+  }
+  46% {
+    rotate: 0.9deg;
+  }
+  60% {
+    rotate: -0.6deg;
+  }
+  73% {
+    rotate: 0.4deg;
+  }
+  86% {
+    rotate: -0.2deg;
+  }
+}
+@keyframes deep-sway {
+  to {
+    rotate: -5deg;
+  }
+}
+@keyframes deep-gutter {
+  0%,
+  19%,
+  44%,
+  71%,
+  100% {
+    opacity: 1;
+  }
+  12%,
+  80% {
+    opacity: 0.78;
+  }
+  35%,
+  62% {
+    opacity: 0.86;
+  }
+}
+@keyframes deep-shimmer {
+  12%,
+  64% {
+    transform: translateX(8%) scaleX(0.7);
+  }
+  25%,
+  78% {
+    transform: translateX(-5%) scaleX(1.12);
+  }
+  38%,
+  90% {
+    transform: translateX(5%) scaleX(0.82);
+  }
+  51% {
+    transform: translateX(-7%);
+  }
+}
+@keyframes deep-ring {
+  from {
+    opacity: 0.4;
+    transform: scale(0.05);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes deep-drift {
+  to {
+    transform: translateX(16%);
+  }
+}
+/* One pass of about 100 s in seven minutes. */
+@keyframes deep-pass {
+  0%,
+  20% {
+    transform: none;
+  }
+  45%,
+  100% {
+    transform: translateX(calc(-100% - 100cqw));
+  }
+}
+@keyframes deep-wake {
+  0%,
+  22.5%,
+  27.5%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  24%,
+  26% {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+/* The sea rises a little with it, and the boat on top. */
+@keyframes deep-lift {
+  0%,
+  24%,
+  44%,
+  100% {
+    transform: none;
+  }
+  32% {
+    transform: translateY(-1.2cqh);
+  }
+}

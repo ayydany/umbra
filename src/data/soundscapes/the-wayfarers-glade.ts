@@ -8,6 +8,7 @@ export const theWayfarersGlade: SoundscapeInput = {
   description:
     "A spring wells up in a sunlit clearing the old forest keeps for travellers. Packs are down, boots are off, and something in the light between the trees is glad you came.",
   accent: "green",
+  look: "glade",
   // Open air: a short, light tail rather than a room.
   room: { decay: 1.6, wet: 0.12 },
   beds: [

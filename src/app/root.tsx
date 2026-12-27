@@ -9,9 +9,10 @@ import {
   type LinksFunction,
 } from "react-router";
 
+import { SiteLook } from "@/components/look/site-look";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { NowPlaying, PlayerProvider } from "@/features/player";
+import { NowPlaying, PlayerProvider, usePlayer } from "@/features/player";
 
 import type { Route } from "./+types/root";
 import stylesheet from "../styles/global.css?url";
@@ -44,6 +45,7 @@ export function Layout({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <PlayerProvider>
+      <PlayingLook />
       <div className="flex min-h-dvh flex-col">
         <SiteHeader nowPlaying={<NowPlaying />} />
         <main className="mx-auto w-[min(1120px,calc(100%-2rem))] flex-1 py-10">
@@ -53,6 +55,11 @@ export default function App() {
       </div>
     </PlayerProvider>
   );
+}
+
+/** The site wears the look of what is playing or paused, on every page. */
+function PlayingLook() {
+  return <SiteLook soundscape={usePlayer().current} />;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
