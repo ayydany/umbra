@@ -21,7 +21,7 @@ There's no backend, no account and no third-party requests. The pages are pre-bu
 - A Soundscape can have quiet **Music**, built from short Phrases that overlap differently every time. It has its own slider.
 - One slider per Bed and Event. Your **Mix** is saved in the browser, with a reset.
 - Master volume, a sleep timer that fades out, and lock-screen and media-key controls.
-- Light and dark themes (Catppuccin Latte and Mocha) follow your device. Each Soundscape's card has a moving backdrop: a lava lamp, or rolling water.
+- Each Soundscape has a **Look**, a moving picture with its own colours. It covers the whole website while the Soundscape plays. The rest of the time, light and dark themes (Catppuccin Latte and Mocha) follow your device.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ pnpm check      # format, lint, typecheck, tests, deploy dry run
 ```
 src/
 ├── app/            routes and the root layout
-├── components/     shared UI (header, footer, button, scene backdrop)
+├── components/     shared UI (header, footer, button) and the Looks
 ├── data/           the Soundscapes and audio credits, as data
 ├── features/player the player: state, Mix storage, controls
 ├── features/workbench auditioning sounds in development
@@ -56,7 +56,8 @@ docs/               spec
 
 1. Add a data file in `src/data/soundscapes/` and list it in `index.ts`.
 2. Give it 4–8 Beds and Events in total. Each makes its sound from a Synth or from audio files. The Synths are listed in `src/types/soundscape.ts`.
-3. `pnpm test` checks the data, that each audio file exists, and that each one is credited.
+3. It gets a lava lamp in its accent until you draw it a Look in `src/components/look/looks/`. The spec says what a Look needs.
+4. `pnpm test` checks the data, that each audio file exists, and that each one is credited.
 
 ## Work on a sound
 

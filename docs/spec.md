@@ -28,7 +28,7 @@ Mirror wayfinder:
 - A Soundscape can have **Music**: one or more **Parts**, each with several **Phrases**. A Phrase is an audio file or a Synth, like a Variation.
   - Parts recur independently at random gaps, so their Phrases overlap differently every time and the Music never loops. All Parts share one key, which must also suit any drone in the Soundscape.
   - Gaps are often shorter than the Phrases, so one melts into the next. A Part never plays the same Phrase twice running.
-- Each Soundscape has a slug, a title, a short description and a Catppuccin accent.
+- Each Soundscape has a slug, a title, a short description, a Catppuccin accent and a **Look**.
 
 ## Audio engine
 
@@ -53,16 +53,32 @@ Mirror wayfinder:
 
 ## Pages
 
-- `/`: a grid of Soundscape cards, each a dark card with a gradient in that Soundscape's accent.
+- `/`: a grid of Soundscape cards, each showing its Soundscape's Look.
 - `/s/<slug>`: the player for one Soundscape, pre-built.
 - `/credits`: attribution, built from `credits.json`.
 
 ## Look
 
-- Catppuccin tokens as in wayfinder: Latte for light, Mocha for dark, following the device setting, with no picker.
+- Catppuccin tokens as in wayfinder: Latte for light, Mocha for dark, following the device setting, with no picker. That is the plain site, when nothing is playing.
 - Outfit font, bundled with the site (`@fontsource-variable/outfit`).
-- Each Soundscape's accent colours its card gradient and sliders.
-- Each Soundscape picks a moving backdrop for its cards: `lava` (lava-lamp blobs, the default) or `water` (rolling swells with glints of light). Each card starts at a random point in its cycle. Motion stops for listeners who ask for reduced motion.
+- Each Soundscape's accent colours its Look and sliders.
+- A **Look** is a moving picture and a set of dark colours. The Soundscape's card always wears it, and the whole website wears it while the Soundscape is playing or paused, on every page. When the sound stops, the plain site returns.
+- The Look follows what is playing, not which page is open. Switching fades from one to the next over 3 s, like the sound. The site's colours change faster, so text is never hard to read for long.
+- On the page of what is playing, the card opens up: its frame fades away and the site's own picture shows through.
+- Every Look is dark, even on a device set to light: they are for sleeping as much as for working, and one version of each is easier to get right.
+
+| Look      | Worn by                      | Picture                                                                      |
+| --------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| `dungeon` | Wizard in a Dungeon          | Torchlight on vaulted stone, dust in the air, and a ward that comes and goes |
+| `deep`    | Lovecraftian Dredge          | A small boat on black water, and now and then something vast beneath it      |
+| `storm`   | Alchemist's Tower in a Storm | Rain on the window, a hearth, glassware on the bench, and rare lightning     |
+| `glade`   | The Wayfarer's Glade         | Sunlight through leaves, drifting motes, and sprites                         |
+| `lava`    | None: the default            | A lava lamp in the accent, until a new Soundscape has a Look of its own      |
+
+- Looks are drawn in CSS and inline SVG, sized to their container, so one drawing suits a card and a whole window. Each is a pair of files in `src/components/look/looks/`, listed in `look-backdrop.tsx`, `look.css` and `LOOKS` in `src/types/soundscape.ts`.
+- They animate only `transform` and `opacity`, which browsers can do without laying out or repainting the page, because they may run for hours on a phone.
+- Each starts at a random point in its cycle. Motion stops for listeners who ask for reduced motion, so each Look must also work as a still.
+- The picture doesn't react to the sound.
 
 ## v1 Soundscapes
 
@@ -105,6 +121,7 @@ Vitest:
 - Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
 - Every Soundscape's data file is valid, and every audio file it names exists.
 - Saving and loading the Mix.
+- The site puts on, swaps and takes off a Look with the sound.
 - The Workbench's versions, staging and rolls, and that production has no Workbench route.
 
 Real audio output gets checked by ear. No browser tests that drive the page in v1.
@@ -115,5 +132,4 @@ Real audio output gets checked by ear. No browser tests that drive the page in v
 - Timelines or story arcs within a Soundscape.
 - Event frequency controls.
 - Installable offline app (PWA).
-- Art or animation per Soundscape.
 - Theme or accent picker.
