@@ -86,6 +86,6 @@ To deploy by hand from your machine (Wrangler logged in): `pnpm run deploy`.
 
 The code is under the [MIT License](LICENSE). The recordings in `public/audio/` come from Freesound and keep their own licenses (CC0 or CC-BY), listed with their authors in [`src/data/credits.json`](src/data/credits.json).
 
-If this helped you out, a coffee is always appreciated 😄
+If this helped you out, a coffee is always appreciated.
 
 <a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="180" align="middle"></a> <a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" width="180" align="middle"></a>
