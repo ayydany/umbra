@@ -1,9 +1,329 @@
-/* Dungeon: torchlight on stone. */
+/* Dungeon: torchlight on cold, violet-grey stone. */
 [data-look="dungeon"] {
-  --ctp-base: #11111b;
+  --ctp-base: #15131c;
+  --ctp-mantle: #1b1824;
+  --ctp-crust: #0c0a11;
+  --ctp-card: rgb(25 22 32 / 88%);
+  --ctp-surface: #37323f;
+  --ctp-border: rgb(222 208 214 / 17%);
+  --ctp-text: #f0eaf1;
+  --ctp-subtext: #d8cfda;
 }
 
+/* Everything hangs off the arch: how wide it is, where it starts, and a
+   hundredth of it, which is the unit all the stone is cut in. */
 .dungeon {
+  --arch: min(105cqh, 100cqw);
+  --unit: calc(var(--arch) / 100);
+  --left: max(24cqw, 64cqw - var(--arch) / 2);
+  --torch-x: max(42px, 6.5cqw);
+  --torch-y: calc(23 * var(--unit));
   position: absolute;
   inset: 0;
+  background: linear-gradient(to bottom, #4a4559, #393546 50%, #1d1a26);
+}
+
+.dungeon > *,
+.dungeon-torchlight span,
+.dungeon-ward span,
+.dungeon-torch > * {
+  position: absolute;
+}
+
+/* The torch on the walls, breathing at two paces that never line up. */
+.dungeon-torchlight {
+  inset: 0;
+  animation: dungeon-breathe 29s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.dungeon-torchlight span {
+  inset: 0;
+  background:
+    radial-gradient(
+      circle calc(27 * var(--unit)) at var(--torch-x) var(--torch-y),
+      rgb(255 176 92 / 80%),
+      rgb(222 122 58 / 32%) 42%,
+      transparent
+    ),
+    radial-gradient(
+      circle calc(95 * var(--unit)) at var(--torch-x) var(--torch-y),
+      rgb(190 106 60 / 52%),
+      rgb(150 82 56 / 36%) 40%,
+      transparent
+    );
+  animation: dungeon-breathe 17.3s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+
+/* What the ward throws back on the stones around it when it wakes. */
+.dungeon-wardlight {
+  left: calc(var(--left) + 2 * var(--unit));
+  top: calc(-20 * var(--unit));
+  width: calc(96 * var(--unit));
+  height: calc(96 * var(--unit));
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--scene) 46%, transparent),
+    color-mix(in srgb, var(--scene) 20%, transparent) 45%,
+    transparent
+  );
+  opacity: 0.4;
+  animation: dungeon-wake 53s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+
+/* The near wall, with the arch cut out of it. */
+.dungeon-wall {
+  inset: 0 0 auto;
+  height: calc(105 * var(--unit));
+  background-size: calc(42 * var(--unit)) calc(35 * var(--unit));
+  mask:
+    linear-gradient(#000 0 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 105'%3E%3Cpath d='M0 105V50A50 50 0 0 1 100 50V105Z'/%3E%3C/svg%3E")
+      var(--left) 0 / var(--arch) auto no-repeat;
+  mask-composite: exclude;
+}
+
+/* The arch, the ribbed vault behind it and the floor. */
+.dungeon-vault {
+  left: var(--left);
+  top: 0;
+  width: var(--arch);
+  overflow: visible;
+  stroke: rgb(0 0 0 / 45%);
+  stroke-width: 0.3;
+}
+.dungeon-far-wall {
+  fill-opacity: 0.6;
+}
+.dungeon-joints {
+  fill: none;
+  stroke-width: 0.25;
+}
+
+/* The dark that gathers overhead, which also keeps the header readable. */
+.dungeon::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20cqh;
+  background: linear-gradient(rgb(0 0 0 / 45%), transparent);
+}
+
+/* The ward: two worn rings turning against each other, mostly asleep. */
+.dungeon-ward {
+  left: calc(var(--left) + 38 * var(--unit));
+  top: calc(16.5 * var(--unit));
+  width: calc(24 * var(--unit));
+  height: calc(24 * var(--unit));
+  fill: none;
+  stroke: var(--scene);
+  stroke-width: 1;
+  opacity: 0.5;
+  animation: dungeon-wake 53s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.dungeon-ward span {
+  inset: 0;
+  animation: dungeon-turn 260s linear infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.dungeon-ward span + span {
+  animation-duration: 390s;
+  animation-direction: reverse;
+}
+
+/* The torch in its iron bracket. */
+.dungeon-torch {
+  left: calc(var(--torch-x) - 6 * var(--unit));
+  top: calc(var(--torch-y) - 9 * var(--unit));
+  width: calc(12 * var(--unit));
+  height: calc(36 * var(--unit));
+}
+.dungeon-bracket {
+  left: 0;
+  top: calc(11 * var(--unit));
+  width: 100%;
+  fill: #17131a;
+  stroke: #17131a;
+}
+.dungeon-haft {
+  fill: #6b4229;
+}
+.dungeon-hot {
+  stroke: #d98246;
+}
+.dungeon-flame {
+  left: 5%;
+  top: 5%;
+  width: 90%;
+  height: 36%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 48 58'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.5' cy='.78' r='.75'%3E%3Cstop stop-color='%23fff3cf'/%3E%3Cstop offset='.34' stop-color='%23ffcb74'/%3E%3Cstop offset='.62' stop-color='%23ec7a2c' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23b8401a' stop-opacity='.35'/%3E%3C/radialGradient%3E%3Cfilter id='b' x='-.2' y='-.2' width='1.4' height='1.4'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill='url(%23g)' filter='url(%23b)' d='M22 0C20 9 29 13 27 21C31 20 31 15 30 12C36 21 36 30 32 40C28 50 12 50 9 40C5 30 11 25 12 15C15 18 15 22 16 24C20 17 17 8 22 0Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform-origin: 50% 90%;
+  animation: dungeon-lick 12.1s ease-in-out infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.dungeon-flame + .dungeon-flame {
+  scale: -0.8 0.76;
+  animation-duration: 9.7s;
+}
+.dungeon-flame + .dungeon-flame + .dungeon-flame {
+  scale: 0.5 0.55;
+  animation-duration: 14.3s;
+}
+
+/* Embers going up from it. */
+.dungeon-torch i {
+  left: 48%;
+  top: 24%;
+  width: 2px;
+  height: 2px;
+  background: #ffb765;
+  opacity: 0;
+  animation: dungeon-ember 23s linear infinite;
+  animation-delay: var(--look-offset, 0s);
+}
+.dungeon-torch i + i {
+  left: 38%;
+  animation-duration: 31s;
+}
+.dungeon-torch i + i + i {
+  left: 58%;
+  animation-duration: 41s;
+}
+
+/* Dust, seen only where it crosses the light. */
+.dungeon-dust {
+  border-radius: 50%;
+  background: #f3cfa4;
+  opacity: 0.3;
+  animation: dungeon-drift var(--drift) ease-in-out infinite;
+  animation-delay: calc(var(--start) + var(--look-offset, 0s));
+}
+
+@keyframes dungeon-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0.88;
+  }
+  11% {
+    opacity: 0.97;
+  }
+  21% {
+    opacity: 0.8;
+  }
+  27% {
+    opacity: 0.93;
+  }
+  34% {
+    opacity: 0.86;
+  }
+  48% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.82;
+  }
+  61% {
+    opacity: 0.9;
+  }
+  74% {
+    opacity: 0.76;
+  }
+  83% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.87;
+  }
+}
+
+@keyframes dungeon-wake {
+  0%,
+  46%,
+  100% {
+    opacity: 0.3;
+  }
+  62% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.75;
+  }
+  76% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes dungeon-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes dungeon-lick {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: skewX(4deg) scaleY(1.08);
+  }
+  23% {
+    transform: skewX(-3deg) scaleY(0.93);
+  }
+  37% {
+    transform: skewX(-5deg) scaleY(1.12);
+  }
+  48% {
+    transform: skewX(5deg) scaleY(1.03);
+  }
+  61% {
+    transform: skewX(1deg) scaleY(0.88);
+  }
+  74% {
+    transform: skewX(-4deg) scaleY(1.1);
+  }
+  87% {
+    transform: skewX(3deg) scaleY(0.97);
+  }
+}
+
+@keyframes dungeon-ember {
+  0%,
+  14%,
+  100% {
+    opacity: 0;
+    transform: translate(1.5cqw, -20cqh);
+  }
+  0% {
+    transform: none;
+  }
+  3% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes dungeon-drift {
+  0%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  30% {
+    opacity: 0.55;
+    transform: translate(3cqw, -4cqh);
+  }
+  60% {
+    opacity: 0.2;
+    transform: translate(2cqw, -11cqh);
+  }
+  80% {
+    opacity: 0.45;
+    transform: translate(5cqw, -8cqh);
+  }
 }
