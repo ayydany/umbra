@@ -23,7 +23,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`cursor-pointer font-bold transition disabled:cursor-wait disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`control-button cursor-pointer font-bold transition disabled:cursor-wait disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     />
   );

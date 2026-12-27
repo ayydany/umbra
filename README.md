@@ -41,7 +41,7 @@ pnpm check      # format, lint, typecheck, tests, deploy dry run
 ```
 src/
 ├── app/            routes and the root layout
-├── components/     shared UI (header, footer, button) and the Looks
+├── components/     shared UI (header, footer, controls) and the Looks
 ├── data/           the Soundscapes and audio credits, as data
 ├── features/player the player: state, Mix storage, controls
 ├── features/workbench auditioning sounds in development

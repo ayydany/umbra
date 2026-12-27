@@ -20,10 +20,8 @@ const ART: Record<Look, ComponentType> = {
 const CYCLE = 60;
 
 /**
- * A look's moving picture, filling whatever it is put in: a card or the
- * whole window. Put it first inside a positioned element that has the same
- * `data-look` and `data-accent`, and give the content `relative` so it sits
- * on top. Each one starts at a random point in its cycle, picked in the
+ * A look's moving picture, filling the panel or window it is put in, for
+ * `LookPanel` and `SiteLook` to wrap in the look's colours. Each one starts at a random point in its cycle, picked in the
  * browser so pre-built pages stay identical.
  */
 export function LookBackdrop({ look }: { look: Look }) {

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
+@import "../components/controls/controls.css";
 @import "../components/look/look.css";
 
 @theme inline {

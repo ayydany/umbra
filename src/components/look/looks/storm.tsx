@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 
 /** The wall by the window: three lancets are cut out of it. */
 const WALL =
@@ -103,6 +103,8 @@ function Town() {
 
 /** Wall and shutters, then the same shapes again in firelight. */
 function Room() {
+  // The picture can be on the page more than once.
+  const fire = useId();
   return (
     <>
       <svg
@@ -124,7 +126,7 @@ function Room() {
       >
         <defs>
           <radialGradient
-            id="storm-fire"
+            id={fire}
             gradientUnits="userSpaceOnUse"
             cx="-4"
             cy="104"
@@ -135,12 +137,8 @@ function Room() {
             <stop offset="1" stopColor="#a4502c" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <path fill="url(#storm-fire)" fillRule="evenodd" d={WALL} />
-        <path
-          fill="url(#storm-fire)"
-          fillRule="evenodd"
-          d={SHUTTERS + STRAPS}
-        />
+        <path fill={`url(#${fire})`} fillRule="evenodd" d={WALL} />
+        <path fill={`url(#${fire})`} fillRule="evenodd" d={SHUTTERS + STRAPS} />
       </svg>
     </>
   );

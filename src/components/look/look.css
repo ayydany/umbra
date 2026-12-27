@@ -1,5 +1,4 @@
 @import "./palette.css";
-@import "./controls.css";
 @import "./looks/lava.css";
 @import "./looks/dungeon.css";
 @import "./looks/deep.css";
@@ -36,16 +35,19 @@
 
 /* A panel with a look of its own, whatever the rest of the site wears. */
 .look-panel {
+  position: relative;
+  isolation: isolate;
   color: var(--ctp-text);
   background: var(--ctp-base);
+  box-shadow: var(--card-shadow);
   text-shadow: 0 1px 12px var(--ctp-crust);
   transition:
-    translate 0.15s,
     background-color 0.9s,
     box-shadow 0.9s;
 }
 
 .look-panel .look-art {
+  z-index: -1;
   transition:
     opacity 0.9s ease-in-out,
     visibility 0.9s;
@@ -55,10 +57,9 @@
    It holds on until the page around it has gone dark, so its light text
    never sits on a light page. */
 .look-panel[data-open] {
-  overflow: visible;
   background-color: transparent;
   box-shadow: none;
-  transition-delay: 0s, 0.3s, 0.3s;
+  transition-delay: 0.3s;
 }
 
 .look-panel[data-open] .look-art {
@@ -78,7 +79,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  /* Rounded by itself, as an open panel no longer clips it. */
+  /* It clips itself, so a panel's glowing buttons can spill over its edge. */
   border-radius: inherit;
   pointer-events: none;
   container-type: size;

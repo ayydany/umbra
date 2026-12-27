@@ -1,7 +1,7 @@
-import { useId, useRef, type CSSProperties } from "react";
-
 import { Button } from "@/components/button";
-import { LookBackdrop } from "@/components/look";
+import { ControlPanel } from "@/components/controls/control-panel";
+import { Slider } from "@/components/controls/slider";
+import { LookPanel } from "@/components/look/look-panel";
 import { clearMix, DEFAULT_MASTER_LEVEL, saveMix, type Mix } from "@/lib/mix";
 import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
@@ -40,15 +40,13 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
 
   return (
     <div data-accent={soundscape.accent} className="grid gap-6">
-      <section
-        data-look={soundscape.look}
-        data-accent={soundscape.accent}
+      <LookPanel
+        soundscape={soundscape}
         // While it is playing or paused, the whole site wears its look.
-        data-open={isCurrent ? "" : undefined}
-        className="look-panel shadow-card relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-14"
+        open={isCurrent}
+        className="rounded-3xl px-6 py-10 sm:px-10 sm:py-14"
       >
-        <LookBackdrop look={soundscape.look} />
-        <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
             <h1 className="m-0 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               {soundscape.title}
@@ -72,10 +70,10 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
             )}
           </button>
         </div>
-      </section>
+      </LookPanel>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <section className="control-panel border-border bg-card shadow-card grid content-start gap-4 rounded-2xl border px-5 py-4">
+        <ControlPanel className="grid content-start gap-4 px-5 py-4">
           <Slider
             label="Volume"
             value={masterLevel}
@@ -90,47 +88,49 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
               onChange={(level) => changeLevel(MUSIC_ID, level)}
             />
           )}
-        </section>
-        <section className="control-panel border-border bg-card shadow-card rounded-2xl border px-5 py-4">
+        </ControlPanel>
+        <ControlPanel className="px-5 py-4">
           <SleepTimer />
-        </section>
+        </ControlPanel>
       </div>
 
-      <details className="control-panel group border-border bg-card shadow-card rounded-2xl border">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
-          Advanced
-          <svg
-            className="text-subtext h-5 w-5 transition group-open:rotate-180"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </summary>
-        <div className="border-border border-t px-6 pt-4 pb-6">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="m-0 text-lg font-bold">Mix</h2>
-            <Button variant="secondary" size="small" onClick={resetMix}>
-              Reset
-            </Button>
+      <ControlPanel>
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
+            Advanced
+            <svg
+              className="text-subtext h-5 w-5 transition group-open:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="border-border border-t px-6 pt-4 pb-6">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="m-0 text-lg font-bold">Mix</h2>
+              <Button variant="secondary" size="small" onClick={resetMix}>
+                Reset
+              </Button>
+            </div>
+            <SliderGroup
+              title="Always there"
+              sounds={soundscape.beds}
+              mix={mix}
+              onChange={changeLevel}
+            />
+            <SliderGroup
+              title="Now and then"
+              sounds={soundscape.events}
+              mix={mix}
+              onChange={changeLevel}
+            />
           </div>
-          <SliderGroup
-            title="Always there"
-            sounds={soundscape.beds}
-            mix={mix}
-            onChange={changeLevel}
-          />
-          <SliderGroup
-            title="Now and then"
-            sounds={soundscape.events}
-            mix={mix}
-            onChange={changeLevel}
-          />
-        </div>
-      </details>
+        </details>
+      </ControlPanel>
     </div>
   );
 }
@@ -162,63 +162,6 @@ function SliderGroup({
           />
         ))}
       </div>
-    </div>
-  );
-}
-
-function Slider({
-  label,
-  value,
-  resetTo,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  /** Adds a Reset to this value, shown while the slider is anywhere else. */
-  resetTo?: number;
-  onChange: (value: number) => void;
-}) {
-  const id = useId();
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <div className="grid gap-1.5">
-      <div className="flex justify-between text-sm">
-        <label htmlFor={id} className="font-semibold">
-          {label}
-        </label>
-        <span className="flex items-center gap-3">
-          {resetTo !== undefined && value !== resetTo && (
-            <Button
-              variant="secondary"
-              size="small"
-              aria-label={`Reset ${label.toLowerCase()}`}
-              className="-my-1"
-              onClick={() => {
-                onChange(resetTo);
-                // This button is about to go: hand its focus to the slider.
-                input.current?.focus();
-              }}
-            >
-              Reset
-            </Button>
-          )}
-          <span className="text-subtext tabular-nums">
-            {Math.round(value * 100)}
-          </span>
-        </span>
-      </div>
-      <input
-        ref={input}
-        id={id}
-        type="range"
-        min={0}
-        max={1}
-        step={0.01}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{ "--level": value } as CSSProperties}
-        className="w-full cursor-pointer"
-      />
     </div>
   );
 }

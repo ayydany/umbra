@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { findSoundscape } from "@/data/soundscapes";
 
-import { SiteLook } from ".";
+import { SiteLook } from "./site-look";
 
 const dungeon = findSoundscape("wizard-in-a-dungeon")!;
 const dredge = findSoundscape("lovecraftian-dredge")!;
