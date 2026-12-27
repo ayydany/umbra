@@ -1,3 +1,4 @@
+import type { Cue } from "@/types/cue";
 import {
   isFile,
   MUSIC_ID,
@@ -39,9 +40,13 @@ export class Session {
   private stopped = false;
   private readonly levels: Record<string, number> = {};
 
+  private readonly manualId: string | undefined;
+  private readonly onCue: ((cue: Cue) => void) | undefined;
+
   /**
    * `manualId` names a Bed or Event that stays silent until it is played by
-   * hand, with `playBed` or `playVariation`.
+   * hand, with `playBed` or `playVariation`. `onCue` hears of every Event
+   * that is about to play by itself, up to `LOOKAHEAD` seconds before.
    */
   constructor(
     private readonly ctx: AudioContext,
@@ -49,8 +54,13 @@ export class Session {
     levels: Record<string, number>,
     destination: AudioNode,
     private readonly files: AudioFiles,
-    private readonly manualId?: string,
+    options: {
+      manualId?: string;
+      onCue?: ((cue: Cue) => void) | undefined;
+    } = {},
   ) {
+    this.manualId = options.manualId;
+    this.onCue = options.onCue;
     this.output = ctx.createGain();
     this.output.connect(destination);
     this.bus = ctx.createGain();
@@ -182,7 +192,18 @@ export class Session {
       if (play.time < this.ctx.currentTime && !event.part) return;
     }
     const time = Math.max(play.time, this.ctx.currentTime);
-    this.playVariation(event.id, variation, play, time, buffer);
+    const { end } = this.playVariation(event.id, variation, play, time, buffer);
+    if (event.part) return;
+    // Bluetooth headphones can be a good fraction of a second behind the
+    // clock. Not every browser says by how much.
+    const latency = this.ctx.outputLatency || 0;
+    this.onCue?.({
+      eventId: event.id,
+      startsIn: time - this.ctx.currentTime + latency,
+      duration: end - time,
+      gain: play.gain,
+      pan: play.pan,
+    });
   }
 
   /**

@@ -20,6 +20,10 @@ _Avoid_: Loop, layer, background
 A short sound in a **Soundscape** that recurs at random moments, varying in loudness, pitch and stereo position each time.
 _Avoid_: One-shot, sfx, trigger
 
+**Cue**:
+Word that an **Event** is about to be heard, which part of the **Look** may move in time with.
+_Avoid_: Trigger, signal, notification
+
 **Variation**:
 One of several interchangeable takes of an **Event**, one of which is picked at random each time the **Event** recurs.
 _Avoid_: Alt, take

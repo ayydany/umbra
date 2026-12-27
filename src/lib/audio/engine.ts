@@ -1,3 +1,4 @@
+import type { Cue } from "@/types/cue";
 import type { Soundscape } from "@/types/soundscape";
 
 import { AudioFiles } from "./audio-files";
@@ -31,7 +32,8 @@ export class Engine {
    */
   private command = 0;
 
-  constructor() {
+  /** `onCue` hears of every Event shortly before it plays. */
+  constructor(private readonly onCue?: (cue: Cue) => void) {
     const stream = this.ctx.createMediaStreamDestination();
     this.master.connect(this.fader.node);
     this.fader.node.connect(createOutput(this.ctx, stream));
@@ -75,6 +77,7 @@ export class Engine {
       levels,
       this.master,
       this.files,
+      { onCue: this.onCue },
     );
     this.current.start(now, CROSSFADE);
     return true;

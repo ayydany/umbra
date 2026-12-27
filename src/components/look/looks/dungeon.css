@@ -189,6 +189,18 @@
   animation: dungeon-wake 53s ease-in-out infinite;
   animation-delay: var(--look-offset, 0s);
 }
+/* Chanting wakes it, and it settles as the echo dies away. */
+@media (prefers-reduced-motion: no-preference) {
+  .dungeon-wardlight[data-cue],
+  .dungeon-ward[data-cue] {
+    opacity: 0.3;
+  }
+}
+.dungeon-wardlight[data-cue="on"],
+.dungeon-ward[data-cue="on"] {
+  animation: dungeon-chant calc(var(--cue-for) + 3s) ease-in-out var(--cue-in)
+    both var(--cue-state, running);
+}
 .dungeon-ward span {
   inset: 0;
   animation: dungeon-turn 260s linear infinite;
@@ -321,6 +333,22 @@
     opacity: 0.75;
   }
   76% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes dungeon-chant {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  45% {
+    opacity: 0.75;
+  }
+  65% {
     opacity: 0.95;
   }
 }

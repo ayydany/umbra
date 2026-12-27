@@ -117,6 +117,28 @@
   }
 }
 
+/* While something plays and nobody touches anything, only the picture, the
+   title and the play button are left: see `useImmersion`. What recedes is
+   only see-through, so keyboards and screen readers still find it. */
+.recedes {
+  transition:
+    opacity 0.4s ease-out,
+    pointer-events 0s 0.4s allow-discrete;
+}
+.site-header {
+  transition: border-color 0.4s ease-out;
+}
+[data-immersed] .recedes {
+  opacity: 0;
+  /* The tap that brings controls back must not press one of them. */
+  pointer-events: none;
+  transition: opacity 1.6s ease-in-out;
+}
+[data-immersed] .site-header {
+  border-color: transparent;
+  transition-duration: 1.6s;
+}
+
 /* The footer's wave: the hand waves when the author's name is hovered or
    focused, as in kinpool. */
 .footer-wave {

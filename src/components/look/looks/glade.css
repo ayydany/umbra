@@ -210,6 +210,10 @@
   animation: glade-stag 97s ease-in-out infinite;
   animation-delay: var(--look-offset, 0s);
 }
+.glade .stag[data-cue="on"] {
+  animation: glade-stag-sung max(var(--cue-for), 8s) ease-in-out var(--cue-in)
+    both var(--cue-state, running);
+}
 /* On a phone the page covers the meadow, so it stands farther back. */
 @container (max-aspect-ratio: 1) {
   .glade .stag {
@@ -345,6 +349,17 @@
 .glade .sprite circle {
   fill: #fffbe0;
 }
+/* Without motion they stay as they are drawn, and nothing is heard of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .glade .sprite [data-cue] {
+    opacity: 0;
+  }
+}
+/* Gone before the next can be heard, 10 s later at the soonest. */
+.glade .sprite [data-cue="on"] {
+  animation: glade-appear clamp(4s, var(--cue-for), 7s) ease-in-out
+    var(--cue-in) both var(--cue-state, running);
+}
 
 @keyframes glade-shaft {
   from {
@@ -396,6 +411,16 @@
     opacity: 0.6;
   }
 }
+@keyframes glade-stag-sung {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.6;
+  }
+}
 @keyframes glade-mote {
   0%,
   100% {
@@ -421,6 +446,18 @@
   }
   to {
     translate: 3cqmin -8cqmin;
+  }
+}
+@keyframes glade-appear {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  12%,
+  60% {
+    opacity: 1;
+    transform: none;
   }
 }
 @keyframes glade-wink {

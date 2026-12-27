@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 
+import type { OnCue } from "@/types/cue";
 import type { Soundscape } from "@/types/soundscape";
 
 import type { SleepTimer } from "./sleep-timer";
@@ -15,6 +16,8 @@ export type Player = {
     SleepTimer,
     "set" | "add" | "cancel" | "state" | "subscribe"
   >;
+  /** Hears of every Event shortly before it plays. */
+  onCue: OnCue;
   play: (soundscape: Soundscape) => Promise<void>;
   pause: () => Promise<void>;
   setMasterLevel: (level: number) => void;

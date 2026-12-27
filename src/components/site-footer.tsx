@@ -5,7 +5,7 @@ export function SiteFooter() {
   const year = new Date().getUTCFullYear();
 
   return (
-    <footer className="border-border text-subtext mt-8 border-t py-6 text-sm">
+    <footer className="recedes border-border text-subtext mt-8 border-t py-6 text-sm">
       <div className="mx-auto flex w-[min(1120px,calc(100%-2rem))] flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <p className="m-0 inline-flex shrink-0 flex-wrap items-center gap-1.5">
           <span>Made with</span>

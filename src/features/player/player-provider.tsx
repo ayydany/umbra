@@ -9,6 +9,7 @@ import {
 
 import type { Engine } from "@/lib/audio/engine";
 import { loadMasterLevel, loadMix, saveMasterLevel } from "@/lib/mix";
+import type { Cue, OnCue } from "@/types/cue";
 import type { Soundscape } from "@/types/soundscape";
 
 import { PlayerContext, type Player, type Status } from "./player-context";
@@ -23,6 +24,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<Soundscape>();
   const [status, setStatus] = useState<Status>("stopped");
   const [sleepTimer] = useState(() => new SleepTimer());
+  const [cueListeners] = useState(() => new Set<(cue: Cue) => void>());
 
   useEffect(
     () =>
@@ -45,12 +47,22 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       const { Engine } = await import("@/lib/audio/engine");
       // A second play while this loaded may have made the engine already.
       if (!engine.current) {
-        engine.current = new Engine();
+        engine.current = new Engine((cue) =>
+          cueListeners.forEach((listener) => listener(cue)),
+        );
         engine.current.setMasterLevel(loadMasterLevel());
       }
     }
     return engine.current;
-  }, []);
+  }, [cueListeners]);
+
+  const onCue = useCallback<OnCue>(
+    (listener) => {
+      cueListeners.add(listener);
+      return () => void cueListeners.delete(listener);
+    },
+    [cueListeners],
+  );
 
   const play = useCallback(
     async (soundscape: Soundscape) => {
@@ -91,12 +103,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       current,
       status,
       sleepTimer,
+      onCue,
       play,
       pause,
       setMasterLevel,
       setLevel,
     }),
-    [current, status, sleepTimer, play, pause, setMasterLevel, setLevel],
+    [current, status, sleepTimer, onCue, play, pause, setMasterLevel, setLevel],
   );
 
   return <PlayerContext value={value}>{children}</PlayerContext>;

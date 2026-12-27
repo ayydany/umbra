@@ -6,6 +6,7 @@ import { clearMix, DEFAULT_MASTER_LEVEL, saveMix, type Mix } from "@/lib/mix";
 import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
 import { usePlayer } from "../player-context";
+import { useImmersion } from "../use-immersion";
 import { useMasterLevel, useMix } from "../use-stored";
 import { PauseIcon, PlayIcon } from "./icons";
 import { SleepTimer } from "./sleep-timer";
@@ -16,6 +17,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
   const masterLevel = useMasterLevel();
   const isCurrent = player.current?.slug === soundscape.slug;
   const playing = isCurrent && player.status === "playing";
+  useImmersion(playing);
 
   function changeLevel(soundId: string, level: number) {
     saveMix(soundscape.slug, { ...mix, [soundId]: level });
@@ -72,65 +74,67 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
         </div>
       </LookPanel>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <ControlPanel className="grid content-start gap-4 px-5 py-4">
-          <Slider
-            label="Volume"
-            value={masterLevel}
-            resetTo={DEFAULT_MASTER_LEVEL}
-            onChange={player.setMasterLevel}
-          />
-          {soundscape.music && (
+      <div className="recedes grid gap-6">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ControlPanel className="grid content-start gap-4 px-5 py-4">
             <Slider
-              label="Music"
-              value={mix[MUSIC_ID] ?? 0}
-              resetTo={soundscape.music.level}
-              onChange={(level) => changeLevel(MUSIC_ID, level)}
+              label="Volume"
+              value={masterLevel}
+              resetTo={DEFAULT_MASTER_LEVEL}
+              onChange={player.setMasterLevel}
             />
-          )}
-        </ControlPanel>
-        <ControlPanel className="px-5 py-4">
-          <SleepTimer />
+            {soundscape.music && (
+              <Slider
+                label="Music"
+                value={mix[MUSIC_ID] ?? 0}
+                resetTo={soundscape.music.level}
+                onChange={(level) => changeLevel(MUSIC_ID, level)}
+              />
+            )}
+          </ControlPanel>
+          <ControlPanel className="px-5 py-4">
+            <SleepTimer />
+          </ControlPanel>
+        </div>
+
+        <ControlPanel>
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
+              Advanced
+              <svg
+                className="text-subtext h-5 w-5 transition group-open:rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div className="border-border border-t px-6 pt-4 pb-6">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="m-0 text-lg font-bold">Mix</h2>
+                <Button variant="secondary" size="small" onClick={resetMix}>
+                  Reset
+                </Button>
+              </div>
+              <SliderGroup
+                title="Always there"
+                sounds={soundscape.beds}
+                mix={mix}
+                onChange={changeLevel}
+              />
+              <SliderGroup
+                title="Now and then"
+                sounds={soundscape.events}
+                mix={mix}
+                onChange={changeLevel}
+              />
+            </div>
+          </details>
         </ControlPanel>
       </div>
-
-      <ControlPanel>
-        <details className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
-            Advanced
-            <svg
-              className="text-subtext h-5 w-5 transition group-open:rotate-180"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </summary>
-          <div className="border-border border-t px-6 pt-4 pb-6">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="m-0 text-lg font-bold">Mix</h2>
-              <Button variant="secondary" size="small" onClick={resetMix}>
-                Reset
-              </Button>
-            </div>
-            <SliderGroup
-              title="Always there"
-              sounds={soundscape.beds}
-              mix={mix}
-              onChange={changeLevel}
-            />
-            <SliderGroup
-              title="Now and then"
-              sounds={soundscape.events}
-              mix={mix}
-              onChange={changeLevel}
-            />
-          </div>
-        </details>
-      </ControlPanel>
     </div>
   );
 }

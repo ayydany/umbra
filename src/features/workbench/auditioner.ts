@@ -172,14 +172,9 @@ export class Auditioner {
 
     const now = this.ctx.currentTime;
     this.session?.session.stop(now, FADE);
-    const session = new Session(
-      this.ctx,
-      staged,
-      {},
-      this.master,
-      this.files,
-      id,
-    );
+    const session = new Session(this.ctx, staged, {}, this.master, this.files, {
+      manualId: id,
+    });
     session.start(now, FADE);
     this.session = { key, session };
     return session;

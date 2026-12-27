@@ -1,4 +1,8 @@
-import { useId, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
+
+import type { Cue } from "@/types/cue";
+
+import { useCue } from "../cues";
 
 /** The wall by the window: three lancets are cut out of it. */
 const WALL =
@@ -53,7 +57,7 @@ export function Storm() {
     <div className="storm">
       <div className="storm-view">
         <span className="storm-cloud" />
-        <span className="storm-flash" />
+        <Lightning />
         <span className="storm-cloud storm-cloud-low" />
         <Town />
         <span className="storm-rain storm-rain-far" />
@@ -75,6 +79,27 @@ export function Storm() {
       <Ware />
     </div>
   );
+}
+
+/** dB above which thunder is near enough for its lightning to be seen. */
+const NEAR = -8;
+/** Milliseconds between flashes, at the very least. */
+const DARK = 60_000;
+
+/** Picks the thunder that flashes: only what is near, and never often. */
+function rareFlashes() {
+  let last = -Infinity;
+  return ({ gain }: Cue) => {
+    const now = performance.now();
+    if (gain < NEAR || now - last < DARK) return false;
+    last = now;
+    return true;
+  };
+}
+
+function Lightning() {
+  const [isSeen] = useState(rareFlashes);
+  return <span className="storm-flash" {...useCue("thunder", isSeen)} />;
 }
 
 /** The crag, the town's roofs, and a neighbouring tower as crooked as this. */
