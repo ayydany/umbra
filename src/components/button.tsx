@@ -6,8 +6,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants = {
-  primary: "bg-accent text-on-accent hover:opacity-90",
-  secondary: "border-border bg-card text-text border hover:bg-surface",
+  primary: "control-button bg-accent text-on-accent hover:opacity-90",
+  secondary:
+    "control-button border-border bg-card text-text border hover:bg-surface",
 };
 
 const sizes = {
@@ -23,7 +24,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`control-button cursor-pointer font-bold transition disabled:cursor-wait disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`cursor-pointer font-bold transition disabled:cursor-wait disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     />
   );
