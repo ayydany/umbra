@@ -1,0 +1,9 @@
+/* Dungeon: torchlight on stone. */
+[data-look="dungeon"] {
+  --ctp-base: #11111b;
+}
+
+.dungeon {
+  position: absolute;
+  inset: 0;
+}

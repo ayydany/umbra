@@ -184,7 +184,7 @@ const part = z.object({
 export const MUSIC_ID = "music";
 
 export const ACCENTS = ["mauve", "teal", "peach", "green"] as const;
-export const BACKDROPS = ["lava", "water"] as const;
+export const LOOKS = ["lava", "dungeon", "deep", "storm", "glade"] as const;
 
 export const soundscapeSchema = z
   .object({
@@ -192,8 +192,11 @@ export const soundscapeSchema = z
     title: z.string().min(1),
     description: z.string().min(1),
     accent: z.enum(ACCENTS),
-    /** What moves behind its card: wax rising and sinking, or rolling water. */
-    backdrop: z.enum(BACKDROPS).default("lava"),
+    /**
+     * What its card shows, and the whole website while it plays. The lava
+     * lamp stands in until a Soundscape has a look of its own.
+     */
+    look: z.enum(LOOKS).default("lava"),
     /** The space everything sounds in. */
     room: z.object({
       /** Seconds of reverb tail. */
@@ -233,7 +236,7 @@ export type Music = NonNullable<Soundscape["music"]>;
 export type BedSynth = z.infer<typeof bedSynth>;
 export type EventSynth = z.infer<typeof eventSynth>;
 export type Accent = (typeof ACCENTS)[number];
-export type Backdrop = (typeof BACKDROPS)[number];
+export type Look = (typeof LOOKS)[number];
 
 /** A Bed's or Event's sound kind, for code that handles both. */
 export function isFile(sound: object): sound is { file: string } {

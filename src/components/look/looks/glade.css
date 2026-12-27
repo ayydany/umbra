@@ -1,0 +1,9 @@
+/* Glade: sunlight through leaves. */
+[data-look="glade"] {
+  --ctp-base: #11111b;
+}
+
+.glade {
+  position: absolute;
+  inset: 0;
+}

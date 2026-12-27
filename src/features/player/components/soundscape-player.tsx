@@ -1,7 +1,7 @@
 import { useId, useRef } from "react";
 
 import { Button } from "@/components/button";
-import { SceneBackdrop } from "@/components/scene-backdrop";
+import { LookBackdrop } from "@/components/look";
 import { clearMix, DEFAULT_MASTER_LEVEL, saveMix, type Mix } from "@/lib/mix";
 import { MUSIC_ID, type Soundscape } from "@/types/soundscape";
 
@@ -40,14 +40,20 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
 
   return (
     <div data-accent={soundscape.accent} className="grid gap-6">
-      <section className="scene shadow-card relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-14">
-        <SceneBackdrop kind={soundscape.backdrop} />
+      <section
+        data-look={soundscape.look}
+        data-accent={soundscape.accent}
+        // While it is playing or paused, the whole site wears its look.
+        data-open={isCurrent ? "" : undefined}
+        className="look-panel shadow-card relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-14"
+      >
+        <LookBackdrop look={soundscape.look} />
         <div className="relative flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
             <h1 className="m-0 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
               {soundscape.title}
             </h1>
-            <p className="mt-4 mb-0 leading-7 text-[#bac2de]">
+            <p className="text-subtext mt-4 mb-0 leading-7">
               {soundscape.description}
             </p>
           </div>

@@ -1,0 +1,97 @@
+@import "./palette.css";
+@import "./looks/lava.css";
+@import "./looks/dungeon.css";
+@import "./looks/deep.css";
+@import "./looks/storm.css";
+@import "./looks/glade.css";
+
+/* The site changes clothes quickly, so text is never caught halfway between
+   dark and light for long. The picture behind it takes its time. */
+:root {
+  transition-property:
+    --ctp-text, --ctp-subtext, --ctp-surface, --ctp-base, --ctp-card,
+    --ctp-border;
+  transition-duration: 0.8s;
+}
+
+.site-look {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  transition: opacity 3s ease-in-out;
+}
+
+.site-look[data-leaving] {
+  opacity: 0;
+}
+
+@starting-style {
+  .site-look {
+    opacity: 0;
+  }
+}
+
+/* A panel with a look of its own, whatever the rest of the site wears. */
+.look-panel {
+  color: var(--ctp-text);
+  background: var(--ctp-base);
+  text-shadow: 0 1px 12px var(--ctp-crust);
+  transition:
+    translate 0.15s,
+    background-color 3s,
+    box-shadow 3s;
+}
+
+.look-panel .look-art {
+  transition:
+    opacity 3s ease-in-out,
+    visibility 3s;
+}
+
+/* An open panel lets the site's own picture through: same look, no frame. */
+.look-panel[data-open] {
+  overflow: visible;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.look-panel[data-open] .look-art {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Looks size themselves in cqw, cqh and cqmin, so one drawing suits a card
+   and a whole window. */
+.look-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+/* Keeps text readable over every picture. */
+.look-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ctp-crust) 80%, transparent),
+    transparent 85%
+  );
+}
+
+.site-look .look-art::after {
+  background: color-mix(in srgb, var(--ctp-crust) 25%, transparent);
+}
+
+/* Without motion a look is a still picture: how it is drawn before any
+   animation applies. */
+@media (prefers-reduced-motion: reduce) {
+  .look-art *,
+  .look-art *::before,
+  .look-art *::after {
+    animation: none !important;
+  }
+}

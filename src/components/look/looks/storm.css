@@ -1,0 +1,9 @@
+/* Storm: rain on the shutters. */
+[data-look="storm"] {
+  --ctp-base: #11111b;
+}
+
+.storm {
+  position: absolute;
+  inset: 0;
+}

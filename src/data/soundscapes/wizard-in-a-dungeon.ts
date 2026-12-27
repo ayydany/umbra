@@ -6,6 +6,7 @@ export const wizardInADungeon: SoundscapeInput = {
   description:
     "A vaulted stone chamber far below the keep. A torch gutters, water finds its way down the walls, and somewhere deeper the old wards hum.",
   accent: "mauve",
+  look: "dungeon",
   room: { decay: 4.5, wet: 0.4 },
   // A minor, over the A and E that the old wards already hum.
   music: {

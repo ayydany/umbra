@@ -6,6 +6,7 @@ export const alchemistsTowerInAStorm: SoundscapeInput = {
   description:
     "The top room of a crooked tower. Rain drives against the shutters, the hearth is banked high, and something on the bench is quietly coming to the boil.",
   accent: "peach",
+  look: "storm",
   room: { decay: 1.8, wet: 0.22 },
   beds: [
     {
