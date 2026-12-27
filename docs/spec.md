@@ -119,9 +119,9 @@ Not included yet: live controls for Synth settings, waveforms, and mixing a comp
 Vitest:
 
 - Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
+- The site puts on, swaps and takes off a Look with the sound.
 - Every Soundscape's data file is valid, and every audio file it names exists.
 - Saving and loading the Mix.
-- The site puts on, swaps and takes off a Look with the sound.
 - The Workbench's versions, staging and rolls, and that production has no Workbench route.
 
 Real audio output gets checked by ear. No browser tests that drive the page in v1.
