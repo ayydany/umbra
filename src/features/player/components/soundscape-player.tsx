@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, type CSSProperties } from "react";
 
 import { Button } from "@/components/button";
 import { LookBackdrop } from "@/components/look";
@@ -59,8 +59,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
           </div>
           <button
             type="button"
-            className="scene-glow grid h-24 w-24 shrink-0 cursor-pointer place-items-center rounded-full text-[#11111b] shadow-[0_0_60px_var(--scene)] transition hover:scale-105"
-            style={{ background: "var(--scene)" }}
+            className="scene-glow control-play grid h-24 w-24 shrink-0 cursor-pointer place-items-center rounded-full text-[#11111b] transition hover:scale-105"
             aria-label={playing ? "Pause" : "Play"}
             onClick={() =>
               void (playing ? player.pause() : player.play(soundscape))
@@ -76,7 +75,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <section className="border-border bg-card shadow-card grid gap-4 rounded-2xl border px-5 py-4">
+        <section className="control-panel border-border bg-card shadow-card grid content-start gap-4 rounded-2xl border px-5 py-4">
           <Slider
             label="Volume"
             value={masterLevel}
@@ -92,12 +91,12 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
             />
           )}
         </section>
-        <section className="border-border bg-card shadow-card rounded-2xl border px-5 py-4">
+        <section className="control-panel border-border bg-card shadow-card rounded-2xl border px-5 py-4">
           <SleepTimer />
         </section>
       </div>
 
-      <details className="group border-border bg-card shadow-card rounded-2xl border">
+      <details className="control-panel group border-border bg-card shadow-card rounded-2xl border">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-bold [&::-webkit-details-marker]:hidden">
           Advanced
           <svg
@@ -217,6 +216,7 @@ function Slider({
         step={0.01}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        style={{ "--level": value } as CSSProperties}
         className="w-full cursor-pointer"
       />
     </div>

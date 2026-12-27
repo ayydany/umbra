@@ -1,4 +1,5 @@
 @import "./palette.css";
+@import "./controls.css";
 @import "./looks/lava.css";
 @import "./looks/dungeon.css";
 @import "./looks/deep.css";

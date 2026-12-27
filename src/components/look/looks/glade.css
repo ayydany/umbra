@@ -9,6 +9,23 @@
   --ctp-crust: #08110a;
   --ctp-card: rgb(15 27 18 / 86%);
   --ctp-border: rgb(222 232 180 / 18%);
+
+  /* An acorn, rolled along a leafy branch. */
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 14c0 8 5 13 9 16 4-3 9-8 9-16z' fill='%23d9a94e'/%3E%3Cpath d='M11 15c0 5 2 9 4 12-4-3-6-7-6-12z' fill='%23f3d58c'/%3E%3Cpath d='M5 14c0-6 5-9 11-9s11 3 11 9c0 2-22 2-22 0z' fill='%237a5230'/%3E%3Cpath d='M8 12h16M10 9h12' stroke='%235a3a20' stroke-width='1.5'/%3E%3Cpath d='M16 5c0-2 1-3 3-4' fill='none' stroke='%237a5230' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --knob-size: 1.75rem;
+  --track-size: 0.625rem;
+  --track-full: #7fb25a;
+  --track-empty: #4a3a26;
+  --track-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M1 5c3-5 8-5 10-1-3 4-7 4-10 1zM13 6c3-5 8-5 10-1-3 4-7 5-10 1z' fill='%23f2ffd6' fill-opacity='.32'/%3E%3Cpath d='M1 5h10M13 6l10-1' stroke='%230c1a0e' stroke-opacity='.5' stroke-width='.8'/%3E%3C/svg%3E")
+    0 50% / 24px 100% repeat-x;
+  --bar: linear-gradient(to right, #4a3a26, #8a6a42 40%, #3d2f1e);
+  --bar-color: #8a6a42;
+  /* Panels and buttons are cut like leaves, pointed at two corners. */
+  --panel-radius: 2rem 6px;
+  --panel-shade: inset 0 0 0 1px rgb(222 232 180 / 8%);
+  --button-radius: 1rem 3px;
+  --button-shade: inset 0 0 0 2px rgb(8 17 10 / 45%);
+  --play-ring: 0 0 0 5px rgb(8 17 10 / 55%), 0 0 0 7px rgb(222 232 180 / 45%);
 }
 
 /* The clearing: gold where the sun comes in, moss, then shade. */

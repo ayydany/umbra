@@ -9,6 +9,37 @@
   --ctp-border: rgb(244 205 178 / 17%);
   --ctp-text: #e3e2ea;
   --ctp-subtext: #d0d0db;
+
+  /* A corked flask, sliding along a glass tube of what it is brewing. */
+  --knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8v5a9.5 9.5 0 1 0 6 0V8z' fill='%232a303c' stroke='%23d5e0ee' stroke-width='1.8'/%3E%3Cpath d='M8 20.5h16a8 8 0 0 1-16 0z' fill='%23ffab73'/%3E%3Ccircle cx='14' cy='23.5' r='1.2' fill='%23ffe3cc'/%3E%3Ccircle cx='18.5' cy='24.5' r='.9' fill='%23ffe3cc'/%3E%3Cpath d='M12.5 3h7v5h-7z' fill='%23a9764c'/%3E%3C/svg%3E");
+  --knob-size: 2rem;
+  --track-size: 0.625rem;
+  --track-empty: rgb(190 210 235 / 12%);
+  --track-grain:
+    linear-gradient(rgb(255 255 255 / 45%) 12%, transparent 38%),
+    radial-gradient(
+        circle at 9px 6px,
+        rgb(255 255 255 / 45%) 1px,
+        transparent 1.6px
+      )
+      0 0 / 29px 100%;
+  --track-shade: 0 0 0 1px rgb(205 220 238 / 50%);
+  --bar: linear-gradient(to right, #6b5140, #a9764c 35%, #5a4232);
+  --bar-radius: 4px;
+  --bar-color: #a9764c;
+  /* Panels are arched like the windows; buttons are labels off a jar. */
+  --panel-radius: 1.75rem 1.75rem 4px 4px;
+  --button-radius: 0.75rem 0.75rem 3px 3px;
+  --button-shade:
+    inset 0 0 0 2px rgb(12 13 18 / 55%), inset 0 0 0 3px rgb(250 179 135 / 28%);
+  /* Light on the shoulder of a round flask. */
+  --play-trim: radial-gradient(
+    ellipse 26% 14% at 32% 20%,
+    rgb(255 255 255 / 75%),
+    transparent
+  );
+  --play-ring:
+    0 0 0 5px rgb(205 220 238 / 14%), 0 0 0 6px rgb(205 220 238 / 65%);
 }
 
 .storm {
