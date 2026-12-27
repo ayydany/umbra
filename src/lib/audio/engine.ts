@@ -1,11 +1,14 @@
 import type { Soundscape } from "@/types/soundscape";
 
 import { AudioFiles } from "./audio-files";
+import { Fader } from "./fader";
 import { levelToGain } from "./gain";
 import { createOutput } from "./output";
 import { Session } from "./session";
 
 const CROSSFADE = 3;
+/** Seconds to come back up from a fade that was called off. */
+const FADE_BACK = 1.5;
 
 /**
  * Plays one Soundscape at a time through Web Audio. Switching fades the old
@@ -16,14 +19,22 @@ const CROSSFADE = 3;
 export class Engine {
   private readonly ctx = new AudioContext({ latencyHint: "playback" });
   private readonly master = this.ctx.createGain();
+  /** Apart from `master`, so the volume can move during a fade. */
+  private readonly fader = new Fader(this.ctx);
   private readonly element = new Audio();
   private current: Session | undefined;
   private masterGain = levelToGain(0.8);
   private readonly files = new AudioFiles(this.ctx);
+  /**
+   * Counts plays and pauses. Both wait for things midway, and one that finds
+   * a newer command when it wakes up must do nothing more.
+   */
+  private command = 0;
 
   constructor() {
     const stream = this.ctx.createMediaStreamDestination();
-    this.master.connect(createOutput(this.ctx, stream));
+    this.master.connect(this.fader.node);
+    this.fader.node.connect(createOutput(this.ctx, stream));
     this.element.srcObject = stream.stream;
   }
 
@@ -31,11 +42,32 @@ export class Engine {
     return this.current?.soundscape.slug;
   }
 
-  /** Must run from a user gesture: browsers block audio otherwise. */
-  async play(soundscape: Soundscape, levels: Record<string, number>) {
-    await this.resume();
-    if (this.current?.soundscape.slug === soundscape.slug) return;
+  /**
+   * Must run from a user gesture: browsers block audio otherwise. Returns
+   * whether it went ahead: a pause or another play may overtake it.
+   */
+  async play(
+    soundscape: Soundscape,
+    levels: Record<string, number>,
+  ): Promise<boolean> {
+    const command = ++this.command;
+    await this.ctx.resume();
+    await this.element.play().catch(() => {
+      // A pause that overtakes this play also ends up here.
+      if (command !== this.command) return;
+      // Without the element (some browsers refuse a MediaStream source),
+      // play straight to the speakers instead.
+      this.fader.node.disconnect();
+      this.fader.node.connect(createOutput(this.ctx, this.ctx.destination));
+    });
+    if (command !== this.command) return false;
+
     const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setTargetAtTime(this.masterGain, now, 0.1);
+    if (this.current?.soundscape.slug === soundscape.slug) return true;
+    // Whatever stopped last may have been faded out first.
+    if (!this.current) this.fader.fadeTo(1, 0);
     this.current?.stop(now, CROSSFADE);
     this.current = new Session(
       this.ctx,
@@ -45,44 +77,34 @@ export class Engine {
       this.files,
     );
     this.current.start(now, CROSSFADE);
-  }
-
-  async resume() {
-    await this.ctx.resume();
-    await this.element.play().catch(() => {
-      // Without the element (some browsers refuse a MediaStream source),
-      // play straight to the speakers instead.
-      this.master.disconnect();
-      this.master.connect(createOutput(this.ctx, this.ctx.destination));
-    });
-    const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setTargetAtTime(this.masterGain, now, 0.1);
+    return true;
   }
 
   async pause() {
+    const command = ++this.command;
     const now = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setTargetAtTime(0, now, 0.08);
     await new Promise((resolve) => setTimeout(resolve, 400));
+    if (command !== this.command) return;
     this.element.pause();
     await this.ctx.suspend();
   }
 
-  /** Fades everything out over `seconds`, then stops. */
-  async fadeOutAndStop(seconds: number) {
-    const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0, now + seconds);
-    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
-    this.stop();
-    await this.pause();
+  /** Fades everything to silence over `seconds`. It keeps running, unheard. */
+  fadeOut(seconds: number) {
+    this.fader.fadeTo(0, seconds);
   }
 
-  stop() {
+  /** Calls off a `fadeOut`, bringing the sound back up from where it got to. */
+  fadeBackIn() {
+    this.fader.fadeTo(1, FADE_BACK);
+  }
+
+  async stop() {
     this.current?.stop(this.ctx.currentTime, 0.2);
     this.current = undefined;
+    await this.pause();
   }
 
   setMasterLevel(level: number) {
