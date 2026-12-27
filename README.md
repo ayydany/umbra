@@ -1,8 +1,15 @@
-# Umbra
+<h1><img src="docs/images/banner.webp" alt="Umbra" width="100%"></h1>
 
 Endless, themed ambient Soundscapes that play entirely in your browser: a wizard working in a dungeon, a boat dredging black water above something vast, an alchemist's tower in a storm. They go beyond plain rain or white noise, and none of them loops the same way twice.
 
 There's no backend, no account and no third-party requests. The pages are pre-built and served as static files.
+
+![The home page: four Soundscapes, each seen through a doorway of its own](docs/images/home.webp)
+
+|                                                                  |                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------- |
+| ![Wizard in a Dungeon, playing](docs/images/dungeon.webp)        | ![Lovecraftian Dredge, playing](docs/images/dredge.webp) |
+| ![Alchemist's Tower in a Storm, playing](docs/images/tower.webp) | ![The Wayfarer's Glade, playing](docs/images/glade.webp) |
 
 | Setting             | Value                                         |
 | ------------------- | --------------------------------------------- |
@@ -21,11 +28,11 @@ There's no backend, no account and no third-party requests. The pages are pre-bu
 - A Soundscape can have quiet **Music**, built from short Phrases that overlap differently every time. It has its own slider.
 - One slider per Bed and Event. Your **Mix** is saved in the browser, with a reset.
 - Master volume, a sleep timer that fades out, and lock-screen and media-key controls.
-- Each Soundscape has a **Look**, a moving picture with its own colours. It covers the whole website while the Soundscape plays. The rest of the time, light and dark themes (Catppuccin Latte and Mocha) follow your device.
+- Each Soundscape has a **Look**, a moving picture with its own colours and lettering. It covers the whole website while the Soundscape plays. The rest of the time, light and dark themes (Catppuccin Latte and Mocha) follow your device.
 
 ## Requirements
 
-- Node 22.18+ and pnpm 12
+- Node 22.19+ and pnpm 12
 - ffmpeg, only for preparing recorded audio
 
 ## Develop
@@ -49,7 +56,7 @@ src/
 ├── lib/mix.ts      saving and loading a Mix
 └── types/          the Soundscape schema (zod)
 scripts/            prepare-audio, the Workbench's dev server plugin
-docs/               spec
+docs/               spec, and the pictures in this README
 ```
 
 ## Add a Soundscape
@@ -91,4 +98,4 @@ If this helped you out, a coffee is always appreciated.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The recordings in `public/audio/` come from Freesound and keep their own licenses (CC0 or CC-BY), listed with their authors in [`src/data/credits.json`](src/data/credits.json).
+The code is under the [MIT License](LICENSE). The recordings in `public/audio/` come from Freesound and keep their own licenses (CC0 or CC-BY), listed with their authors in [`src/data/credits.json`](src/data/credits.json). The fonts are under the [SIL Open Font License](https://openfontlicense.org).

@@ -48,7 +48,7 @@ export function SoundscapePlayer({ soundscape }: { soundscape: Soundscape }) {
       >
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <h1 className="m-0 text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+            <h1 className="look-title m-0 text-4xl sm:text-5xl">
               {soundscape.title}
             </h1>
             <p className="text-subtext mt-4 mb-0 leading-7">

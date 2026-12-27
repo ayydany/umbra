@@ -21,9 +21,7 @@ export function SoundscapeCard({ soundscape }: { soundscape: Soundscape }) {
           </span>
         )}
         <div>
-          <h2 className="m-0 text-2xl font-bold tracking-[-0.02em]">
-            {soundscape.title}
-          </h2>
+          <h2 className="look-title m-0 text-2xl">{soundscape.title}</h2>
           <p className="text-subtext mt-2 mb-0 line-clamp-3 text-sm leading-6">
             {soundscape.description}
           </p>

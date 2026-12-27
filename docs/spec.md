@@ -64,7 +64,7 @@ Mirror wayfinder:
 ## Look
 
 - Catppuccin tokens as in wayfinder: Latte for light, Mocha for dark, following the device setting, with no picker. That is the plain site, when nothing is playing.
-- Outfit font, bundled with the site (`@fontsource-variable/outfit`).
+- Fonts are bundled with the site, from Fontsource, and all are under the SIL Open Font License. Outfit sets everything but the name in the header, which is in Astloch, and the headings of a Look with lettering of its own.
 - Each Soundscape's accent colours its Look and sliders.
 - A **Look** is a moving picture and a set of dark colours. The Soundscape's card always wears it, and the whole website wears it while the Soundscape is playing or paused, on every page. When the sound stops, the plain site returns.
 - The Look follows what is playing, not which page is open. Switching fades from one to the next over 3 s, like the sound. The site's colours change faster, so text is never hard to read for long.
@@ -80,6 +80,9 @@ Mirror wayfinder:
 | `glade`   | The Wayfarer's Glade         | Sunlight through leaves, drifting motes, and sprites                         |
 | `lava`    | None: the default            | A lava lamp in the accent, until a new Soundscape has a Look of its own      |
 
+- A Look also letters the titles: its Soundscape's on the card and the player, and every page's main heading while the site wears it. Text and controls stay in Outfit, so they are easy to read.
+  - The Dungeon's is Pirata One, the Dredge's IM Fell English SC, the Tower's Mystery Quest, and the Glade's Uncial Antiqua.
+  - Each Look imports its own font, so its lettering lives in one file. `.look-title` in `look.css` lists what it can set, and one that sets nothing gets Outfit.
 - A Look also makes the controls: sliders, scrollbars, panels, their buttons and the play button. The Dungeon's sliders are amethysts in a stone channel, the Dredge's a lantern on a rope, the Tower's a flask on a glass tube, and the Glade's an acorn on a branch. They work the same everywhere, by keyboard too.
   - `src/components/controls/controls.css` holds the browser-specific styling and lists what a Look can set. A Look only sets values, and anything it leaves out gets the plain site's version.
   - Firefox's scrollbar can only take a colour, touch screens keep their own scrollbar, and forced colours bring back the browser's own sliders.

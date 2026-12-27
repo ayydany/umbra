@@ -34,6 +34,19 @@
   }
 }
 
+/* A heading in the lettering of the look around it. A look imports its font
+   at the top of its own file, and sets in its own block:
+
+   --title-font      the font
+   --title-adjust    its size, as a font-size-adjust, if it needs one */
+.look-title {
+  font-family: var(--title-font);
+  font-weight: 700;
+  letter-spacing: var(--title-spacing);
+  font-size-adjust: var(--title-adjust);
+  text-wrap: balance;
+}
+
 /* A panel with a look of its own, whatever the rest of the site wears. */
 .look-panel {
   position: relative;

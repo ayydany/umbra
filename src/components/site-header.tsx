@@ -7,7 +7,7 @@ export function SiteHeader({ nowPlaying }: { nowPlaying?: ReactNode }) {
     <header className="border-border border-b py-5">
       <div className="mx-auto flex w-[min(1120px,calc(100%-2rem))] items-center justify-between gap-6">
         <Link
-          className="text-text text-lg font-extrabold tracking-[-0.04em] no-underline"
+          className="text-text font-brand text-3xl leading-none font-bold no-underline"
           to="/"
         >
           Umbra

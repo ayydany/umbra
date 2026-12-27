@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
+@import "@fontsource/astloch/700.css";
 @import "../components/controls/controls.css";
 @import "../components/look/look.css";
 
@@ -22,6 +23,8 @@
   --color-on-accent: var(--ctp-base);
   --shadow-card: var(--card-shadow);
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  /* For the name alone: its "s" reads as an 8, so it can't set a heading. */
+  --font-brand: "Astloch", "Outfit Variable", serif;
 }
 
 /* Catppuccin Latte for light and Mocha for dark, following the device.
