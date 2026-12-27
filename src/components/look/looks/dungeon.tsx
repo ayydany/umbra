@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { useCue } from "../cues";
+
 /*
  * The stonework is only shadow: joints, and stones darker than their
  * neighbours. The colour is light falling on the layers beneath it, so when
@@ -224,12 +226,13 @@ const DUST = [
 
 /** A vaulted chamber by torchlight, with an old ward turning at its end. */
 export function Dungeon() {
+  const chanting = useCue("distant-chanting");
   return (
     <div className="dungeon">
       <div className="dungeon-torchlight">
         <span />
       </div>
-      <span className="dungeon-wardlight" />
+      <span className="dungeon-wardlight" {...chanting} />
 
       <span className="dungeon-wall" style={{ backgroundImage: WALL }} />
       <svg className="dungeon-vault" viewBox="0 0 100 105">
@@ -243,7 +246,7 @@ export function Dungeon() {
         <path className="dungeon-joints" d={FAR_WALL + FLAGS} />
       </svg>
 
-      <div className="dungeon-ward">
+      <div className="dungeon-ward" {...chanting}>
         <span>
           <svg viewBox="-50 -50 100 100">
             <circle

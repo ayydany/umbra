@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { useCue } from "../cues";
+
 /** A quadratic curve: from, control, to. */
 type Curve = readonly [number, number, number, number, number, number];
 
@@ -210,6 +212,49 @@ const SPRITES = [
   [13, 58, 47, 23],
 ] as const;
 
+/** The sprite nearest to where a sound comes from, `pan` being -1 to 1. */
+const nearestSprite = (pan: number) =>
+  SPRITES.toSorted(
+    ([a], [b]) => Math.abs(a - 50 - pan * 50) - Math.abs(b - 50 - pan * 50),
+  )[0];
+
+/** Something small and bright that winks in when it is heard. */
+function Sprite({ sprite }: { sprite: (typeof SPRITES)[number] }) {
+  const [x, y, drift, wink] = sprite;
+  const cue = useCue("sprites", ({ pan }) => nearestSprite(pan) === sprite);
+  return (
+    <span
+      className="sprite"
+      style={
+        {
+          "--x": x,
+          "--y": y,
+          "--drift": drift,
+          "--wink": wink,
+        } as CSSProperties
+      }
+    >
+      <svg viewBox="0 0 40 40" {...cue}>
+        <path d="M20 21Q4 2 5 14T20 21Q36 2 35 14T20 21Q8 24 11 32T20 21Q32 24 29 32T20 21Z" />
+        <circle cx="20" cy="20" r="3.2" />
+      </svg>
+    </span>
+  );
+}
+
+/** Something in the light between the trees, there while the grove sings. */
+function Stag() {
+  return (
+    <svg className="stag" viewBox="0 0 120 140" {...useCue("the-grove-sings")}>
+      <path d="M12 50l5-6q8-3 13-9l5-2 11-5-4 9q5 14 14 20 18 6 36 3 13 0 15 11 1 4 3 6l-4 2q0 9-3 14l-1 13 4 28h-4l-6-27-1-12-1 12 1 27h-4l-3-28q1-10-3-15-12 4-26 1l-1 15 2 27h-4l-4-26-1-13-5 11-1 12 4 7-3 2-6-9 3-15q0-7-1-12-9-8-10-20-1-10-6-16-7 1-13 1z" />
+      <path
+        className="antlers"
+        d="M33 38Q30 22 18 14M31 27Q22 26 14 28M27 20Q28 12 26 4M36 37Q42 22 56 16M40 27Q50 28 58 27M47 20Q46 10 50 3"
+      />
+    </svg>
+  );
+}
+
 /** Deep shade under old oaks, looking towards a sunlit clearing. */
 export function Glade() {
   return (
@@ -225,14 +270,7 @@ export function Glade() {
         <path d={sunlitSides(NEARER_TREES)} />
       </svg>
 
-      {/* Something in the light between the trees. */}
-      <svg className="stag" viewBox="0 0 120 140">
-        <path d="M12 50l5-6q8-3 13-9l5-2 11-5-4 9q5 14 14 20 18 6 36 3 13 0 15 11 1 4 3 6l-4 2q0 9-3 14l-1 13 4 28h-4l-6-27-1-12-1 12 1 27h-4l-3-28q1-10-3-15-12 4-26 1l-1 15 2 27h-4l-4-26-1-13-5 11-1 12 4 7-3 2-6-9 3-15q0-7-1-12-9-8-10-20-1-10-6-16-7 1-13 1z" />
-        <path
-          className="antlers"
-          d="M33 38Q30 22 18 14M31 27Q22 26 14 28M27 20Q28 12 26 4M36 37Q42 22 56 16M40 27Q50 28 58 27M47 20Q46 10 50 3"
-        />
-      </svg>
+      <Stag />
 
       {SHAFTS.map(([x, width, breath]) => (
         <span
@@ -279,24 +317,8 @@ export function Glade() {
           style={{ "--x": x, "--y": y, "--drift": drift } as CSSProperties}
         />
       ))}
-      {SPRITES.map(([x, y, drift, wink]) => (
-        <span
-          key={x}
-          className="sprite"
-          style={
-            {
-              "--x": x,
-              "--y": y,
-              "--drift": drift,
-              "--wink": wink,
-            } as CSSProperties
-          }
-        >
-          <svg viewBox="0 0 40 40">
-            <path d="M20 21Q4 2 5 14T20 21Q36 2 35 14T20 21Q8 24 11 32T20 21Q32 24 29 32T20 21Z" />
-            <circle cx="20" cy="20" r="3.2" />
-          </svg>
-        </span>
+      {SPRITES.map((sprite) => (
+        <Sprite key={sprite[0]} sprite={sprite} />
       ))}
 
       {["left", "right"].map((side) => (

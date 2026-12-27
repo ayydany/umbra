@@ -99,6 +99,14 @@
   container-type: size;
 }
 
+/* What moves with a sound waits for it: see `useCue`. */
+.look-art [data-cue="off"] {
+  animation: none !important;
+}
+.site-look[data-paused] {
+  --cue-state: paused;
+}
+
 /* Keeps text readable over every picture. */
 .look-art::after {
   content: "";

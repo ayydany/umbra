@@ -99,7 +99,7 @@
 .deep {
   --horizon: 29%;
   --sea: 41%;
-  --boat-x: 79%;
+  --boat-x: 79cqw;
   --boat: clamp(84px, 31cqmin, 320px);
   --lamp: #ffc27d;
   position: absolute;
@@ -116,7 +116,7 @@
   .deep {
     --horizon: 44%;
     --sea: 72%;
-    --boat-x: 68%;
+    --boat-x: 68cqw;
     --boat: 64cqmin;
   }
 }
@@ -125,7 +125,7 @@
   .deep {
     --horizon: 55%;
     --sea: 62.5%;
-    --boat-x: 75%;
+    --boat-x: 75cqw;
   }
 }
 /* A portal: above the text at its foot. */
@@ -133,7 +133,7 @@
   .deep {
     --horizon: 33%;
     --sea: 45%;
-    --boat-x: 62%;
+    --boat-x: 62cqw;
     --boat: 44cqmin;
   }
 }
@@ -142,7 +142,7 @@
   .deep {
     --horizon: 57%;
     --sea: 79.5%;
-    --boat-x: 80.5%;
+    --boat-x: 80.5cqw;
   }
 }
 
@@ -200,6 +200,20 @@
   left: 100%;
   width: max(230cqw, 330cqh);
   animation: deep-pass 420s linear var(--look-offset, 0s) infinite;
+}
+/* With "It rises", its eye is under the boat as the sound breaks, and it
+   sinks again with the last of it. */
+.deep .beast[data-cue="on"] {
+  animation: deep-rise var(--cue-for) linear var(--cue-in) both
+    var(--cue-state, running);
+}
+.deep .eye[data-cue="on"] {
+  animation: deep-glare var(--cue-for) ease-in-out var(--cue-in) both
+    var(--cue-state, running);
+}
+.deep .boat[data-cue="on"] {
+  animation: deep-heave var(--cue-for) ease-in-out var(--cue-in) both
+    var(--cue-state, running);
 }
 .deep .beast svg {
   display: block;
@@ -467,6 +481,54 @@
   26% {
     opacity: 0.75;
     transform: none;
+  }
+}
+/* The recording breaks 62% of the way through: see dredge-beast.sh. The eye
+   is 9.7% of the way along the shape. */
+@keyframes deep-rise {
+  0% {
+    transform: none;
+  }
+  62% {
+    transform: translate(calc(var(--boat-x) - 100cqw - 9.7%), 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(calc(var(--boat-x) - 100cqw - 14.6%), 1cqh);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--boat-x) - 100cqw - 20%), 5cqh);
+  }
+}
+@keyframes deep-glare {
+  0%,
+  54%,
+  84%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  61%,
+  74% {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+@keyframes deep-heave {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  64% {
+    transform: translateY(-1.2cqh);
+  }
+  76% {
+    transform: translateY(0.4cqh);
+  }
+  87% {
+    transform: translateY(-0.3cqh);
   }
 }
 /* The sea rises a little with it, and the boat on top. */

@@ -1,3 +1,5 @@
+import { useCue } from "../cues";
+
 /** The lamp's light on the water: how far down each streak lies, and its
     width and strength in %. */
 const STREAKS = [
@@ -39,10 +41,11 @@ function Hull() {
 
 /** A lamplit boat on black water, a trench below, and what lives in it. */
 export function Deep() {
+  const rising = useCue("it-rises");
   return (
     <div className="deep">
       <span className="water" />
-      <div className="beast">
+      <div className="beast" {...rising}>
         <svg viewBox="0 0 1000 200">
           {SOFTNESS.map((width) => (
             <path
@@ -52,13 +55,13 @@ export function Deep() {
             />
           ))}
         </svg>
-        <span className="eye" />
+        <span className="eye" {...rising} />
       </div>
       <span className="swell" />
       <span className="swell" />
       <span className="swell" />
       <span className="fog" />
-      <div className="boat">
+      <div className="boat" {...rising}>
         <span className="line" />
         <span className="ring" />
         <div className="mirror">

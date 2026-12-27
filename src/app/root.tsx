@@ -59,7 +59,10 @@ export default function App() {
 
 /** The site wears the look of what is playing or paused, on every page. */
 function PlayingLook() {
-  return <SiteLook soundscape={usePlayer().current} />;
+  const { current, status, onCue } = usePlayer();
+  return (
+    <SiteLook soundscape={current} paused={status === "paused"} onCue={onCue} />
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

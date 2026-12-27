@@ -89,7 +89,20 @@ Mirror wayfinder:
 - Looks are drawn in CSS and inline SVG, sized to their container, so one drawing suits a card and a whole window. Each is a pair of files in `src/components/look/looks/`, listed in `look-backdrop.tsx`, `look.css` and `LOOKS` in `src/types/soundscape.ts`.
 - They animate only `transform` and `opacity`, which browsers can do without laying out or repainting the page, because they may run for hours on a phone.
 - Each starts at a random point in its cycle. Motion stops for listeners who ask for reduced motion, so each Look must also work as a still.
-- The picture doesn't react to the sound.
+- Some Events have a picture that plays in time with them, on the site's Look only. Most sounds are better left unseen.
+
+  | Event            | Picture                                                                           |
+  | ---------------- | --------------------------------------------------------------------------------- |
+  | Thunder          | Lightning, brightest just before the thunder: only when it is loud, so near by    |
+  | It rises         | The vast shape comes under the boat, opens its eye as the sound breaks, and sinks |
+  | Sprites          | The sprite nearest to where the sound comes from winks in and out                 |
+  | The grove sings  | The stag made of light, for as long as the singing                                |
+  | Distant chanting | The ward brightens, and settles as the echo dies away                             |
+  - The engine announces each Event with a **Cue**, up to 2 s ahead, saying when it will be heard, for how long, how loud and from where. It doesn't know about Looks, and a Look only knows the ids of the Events it shows (`useCue` in `src/components/look/cues.ts`).
+  - An Event at zero has no Cues, so its picture stays dark: the Mix changes what is seen too.
+  - Lightning is at least a minute apart, however often the thunder is near.
+  - Pausing holds these pictures still, and they carry on with the sound.
+  - Cards have no sound to follow, so there the same pictures come and go on their own. With reduced motion, nothing moves in either.
 
 ## v1 Soundscapes
 
@@ -131,6 +144,7 @@ Vitest:
 
 - Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
 - The site puts on, swaps and takes off a Look with the sound.
+- Events are announced as they are played, and one at zero never is. Each picture answers its own Event only.
 - Every Soundscape's data file is valid, and every audio file it names exists.
 - Saving and loading the Mix.
 - The sleep timer with fake timers: its countdown and fade, and, through the player's page and the real engine on a stand-in for Web Audio, that nothing played during a fade is cut off.

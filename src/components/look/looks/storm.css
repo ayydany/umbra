@@ -129,6 +129,12 @@
   animation-delay: calc(-25s + var(--look-offset, 0s));
 }
 
+/* Light outruns sound: it is brightest most of a second before the thunder. */
+.storm-flash[data-cue="on"] {
+  animation: storm-strike 4.8s linear max(0s, var(--cue-in) - 1.8s) both
+    var(--cue-state, running);
+}
+
 /* Sheets of rain, each sliding one tile along its own slant. Ten falls make
    one cycle, because every cycle's end wakes the main thread. */
 .storm-rain {
@@ -447,6 +453,22 @@
   }
   100% {
     opacity: 0;
+  }
+}
+/* The same, without the wait. */
+@keyframes storm-strike {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.65;
+  }
+  44% {
+    opacity: 0.2;
+  }
+  63% {
+    opacity: 0.36;
   }
 }
 /* Uneven, as fire is. */
