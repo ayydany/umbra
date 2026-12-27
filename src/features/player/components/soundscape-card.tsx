@@ -18,7 +18,7 @@ export function SoundscapeCard({ soundscape }: { soundscape: Soundscape }) {
     >
       <LookBackdrop look={soundscape.look} />
       {isPlaying && (
-        <span className="absolute top-5 right-5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+        <span className="bg-crust/75 absolute top-5 right-5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase">
           Playing
         </span>
       )}

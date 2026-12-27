@@ -17,6 +17,7 @@
   --sun: #ecd583;
   --sunlit: #a9ab56;
   --beam: 62%;
+  --lit: 0.45;
   position: absolute;
   inset: 0;
   background:
@@ -38,9 +39,10 @@
 /* A phone has text right across the clearing, so less sun reaches it. */
 @container (max-aspect-ratio: 1) {
   .glade {
-    --sun: #7d7d44;
-    --sunlit: #627239;
-    --beam: 21%;
+    --sun: #6a6b3a;
+    --sunlit: #536232;
+    --beam: 16%;
+    --lit: 0.22;
   }
 }
 
@@ -71,7 +73,7 @@
 }
 .glade .far-trees path:nth-of-type(3) {
   fill: #a9a858;
-  opacity: 0.45;
+  opacity: var(--lit);
 }
 
 /* Shafts of sun, slanting in over the right-hand boughs. */
