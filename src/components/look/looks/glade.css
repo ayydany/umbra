@@ -220,14 +220,6 @@
     bottom: 33%;
   }
 }
-/* On a laptop too: between the text and the play button, where the panels
-   start. */
-@container (min-width: 1100px) and (min-height: 500px) and (max-height: 900px) {
-  .glade .stag {
-    left: 62%;
-    bottom: calc(100% - 26rem);
-  }
-}
 .glade .antlers {
   fill: none;
   stroke: #fff2c0;

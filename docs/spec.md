@@ -53,6 +53,9 @@ Mirror wayfinder:
   - "+15 min" puts the end back. The marked length is the timer's whole length, so 15 with 15 added marks 30, and a length that isn't on offer marks nothing.
   - Cancelling, adding time or playing anything during the fade calls it off, and the volume comes back up. Playing something before the fade leaves the timer running.
   - Pausing doesn't stop the countdown. If it ends while paused, the player simply stops.
+- On the page of what is playing, the controls, footer and right side of the header fade away after 3 s in which the listener does nothing. The picture, the name Umbra, the title, the description and the play button stay.
+  - Moving the mouse, tapping, scrolling or pressing a key brings them back. They stay while the mouse rests on them or the keyboard is on one, and whenever the sound is paused.
+  - They are only see-through, so screen readers still find them. The tap that brings them back never presses one.
 - Media Session API: lock-screen and media-key play/pause, with the Soundscape's title.
 
 ## Pages
@@ -143,6 +146,7 @@ Not included yet: live controls for Synth settings, waveforms, and mixing a comp
 Vitest:
 
 - Event scheduler with a fake clock: gaps stay within min/max, Variations get picked, a slider at zero means silence.
+- The controls recede when the listener is idle, and return when they act.
 - The site puts on, swaps and takes off a Look with the sound.
 - Events are announced as they are played, and one at zero never is. Each picture answers its own Event only.
 - Every Soundscape's data file is valid, and every audio file it names exists.
