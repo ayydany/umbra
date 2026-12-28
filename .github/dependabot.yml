@@ -1,0 +1,17 @@
+version: 2
+
+# Security fixes only, grouped into one pull request. The limit of 0 turns off
+# routine version updates and does not affect security updates.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: fix
+      include: scope
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
