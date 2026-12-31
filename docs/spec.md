@@ -13,7 +13,7 @@ Mirror wayfinder:
 
 - React Router with `ssr: false`, every page pre-built at build time.
 - Tailwind v4, TypeScript, pnpm, zod.
-- A Cloudflare Worker that serves static assets only (`assets.directory: ./build/client`), with `umbra.ayydany.com` as its custom domain.
+- A Cloudflare Worker that serves static assets only (`assets.directory: ./build/client`), with `umbra.ayydany.com` as its custom domain. `public/_headers` lets browsers keep the files in `assets/` for a year, since their names change with their content.
 - A `check` script: prettier, eslint, typecheck, vitest, and `wrangler deploy --dry-run`.
 - Copy from kinpool/wayfinder rather than sharing a package: the Catppuccin CSS tokens, `site-header`, `site-footer`, `button`.
 
